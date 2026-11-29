@@ -124,13 +124,6 @@ public class UserScheduleRepoAPI implements UserScheduleRepository {
                 locations);
     }
 
-    private String getStringOrNull(JsonObject row, String key) {
-        if (!row.has(key) || row.get(key).isJsonNull()) {
-            return null;
-        }
-        return row.get(key).getAsString();
-    }
-
     private JsonObject eventToJson(Event event, UUID scheduleId) {
 
         JsonObject row = new JsonObject();
@@ -153,6 +146,13 @@ public class UserScheduleRepoAPI implements UserScheduleRepository {
 
         return row;
 
+    }
+
+    private String getStringOrNull(JsonObject row, String key) {
+        if (!row.has(key) || row.get(key).isJsonNull()) { // AI genorated line
+            return null;
+        }
+        return row.get(key).getAsString();
     }
 
 }
