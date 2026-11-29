@@ -24,7 +24,7 @@ public class UserSchedule implements Schedule {
     private final IcsImporter icsImporter;
 
     public UserSchedule(UUID userId) {
-        this(UUID.randomUUID(), userId, new ArrayList<>());
+        this(UUID.randomUUID(), userId, new ArrayList<>()); // Ai generated line
     }
 
     public UserSchedule(UUID id, UUID userId, List<Event> events) {
