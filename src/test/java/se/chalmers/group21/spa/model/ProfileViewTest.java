@@ -39,7 +39,7 @@ public class ProfileViewTest {
 
 
 
-            // Skapa en testanvändare i Memory
+            // Skapa testanvändare i Memory
 
             User testUser = new User("Anna");
             User testUser2 = new User("Bosse");
