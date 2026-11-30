@@ -2,6 +2,7 @@ package se.chalmers.group21.spa.model.entities;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 import java.util.UUID;
 
 /**
@@ -9,7 +10,8 @@ import java.util.UUID;
  * board. It also handles operations such as addning, removning and reordering task lists. When moving tasks it
  * validates that tasks are moved to a valid list within the board.
  *
- * Methods genereated by AI: reorderTaskList(UUID listId, int newPosition), moveTask(Task task, UUID targetListId)
+ * Methods genereated by AI: reorderTaskList(UUID listId, int newPosition), moveTask(Task task, UUID targetListId),
+ * findList(UUID listId)
  * @author Thyra Öfvertsröm
  */
 
@@ -45,6 +47,12 @@ public class Board {
     public List<TaskList> getTaskLists(){
         return List.copyOf(taskLists);
     }
+    //AI
+    public Optional<TaskList> findList(UUID listId) {
+        return taskLists.stream()
+                .filter(list -> list.getId().equals(listId))
+                .findFirst();
+    }
 
     //AI
     public void moveTask(Task task, UUID targetListId) {
@@ -57,16 +65,15 @@ public class Board {
                     "Task does not belong to this board");
         }
 
-        if (!containsList(targetListId)) {
-            throw new IllegalArgumentException(
-                    "Target list does not belong to this board");
-        }
+        TaskList target = findList(targetListId).orElseThrow(() ->
+                new IllegalArgumentException("Target list does not belong to this board"));
+
         task.changeListId(targetListId);
+        task.changeStatus(target.getStatus());
     }
 
     public boolean containsList(UUID listId) {
-        return taskLists.stream()
-                .anyMatch(list -> list.getId().equals(listId));
+        return findList(listId).isPresent();
     }
 
     //AI

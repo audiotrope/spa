@@ -157,3 +157,9 @@
     -fx-padding: 0;
     -fx-background-insets: 0;
 }
+
+.list-column:drop-target {
+    -fx-border-color: #6B46A8;
+    -fx-border-width: 2;
+    -fx-border-radius: 20;
+}

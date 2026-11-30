@@ -2,6 +2,7 @@ package se.chalmers.group21.spa.model;
 
 import org.junit.jupiter.api.Test;
 import se.chalmers.group21.spa.model.entities.TaskList;
+import se.chalmers.group21.spa.model.enums.Status;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
@@ -14,7 +15,7 @@ import static org.junit.jupiter.api.Assertions.assertNotNull;
 public class TaskListTest {
     @Test
     void testCreateTaskList(){
-        TaskList taskList = new TaskList("Test", 0);
+        TaskList taskList = new TaskList("Test", 0, Status.TODO);
 
         assertNotNull(taskList);
         assertEquals("Test", taskList.getTitle());
@@ -22,7 +23,7 @@ public class TaskListTest {
 
     @Test
     void testRenameTaskList(){
-        TaskList taskList = new TaskList("Test", 0);
+        TaskList taskList = new TaskList("Test", 0, Status.TODO);
         taskList.rename("done");
 
         assertEquals("done", taskList.getTitle());
@@ -30,7 +31,7 @@ public class TaskListTest {
 
     @Test
     void testReoderTaskList(){
-        TaskList taskList = new TaskList("Test", 0);
+        TaskList taskList = new TaskList("Test", 0, Status.TODO);
         int newPosition = 2;
         taskList.reorder(newPosition);
 

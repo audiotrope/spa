@@ -1,5 +1,7 @@
 package se.chalmers.group21.spa.model.entities;
 
+import se.chalmers.group21.spa.model.enums.Status;
+
 import java.util.UUID;
 
 /**
@@ -12,11 +14,16 @@ public class TaskList {
     private String title;
     private final UUID id;
     private Integer position;
+    private final Status status;
 
-    public TaskList(String title, Integer position){
+    public TaskList(String title, Integer position, Status status){
         this.title = title;
         this.id = UUID.randomUUID();
         this.position = position;
+        this.status = status;
+    }
+    public Status getStatus(){
+        return status;
     }
 
     public void rename(String title){
