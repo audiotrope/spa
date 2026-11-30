@@ -36,7 +36,7 @@ public class Task {
 
     public Task(String title, String description, LocalDate deadline, TaskType type, UUID ownerId, UUID boardId, UUID listId){
         this.id = UUID.randomUUID();
-        this.title = title;
+        this.title = requireValidTitle(title);
         this.description = description;
         this.status = Status.TODO;
         this.deadline = deadline;
@@ -56,6 +56,13 @@ public class Task {
             throw new IllegalArgumentException("Title cannot be empty");
         }
         this.title = title;
+    }
+
+    private static String requireValidTitle(String title){
+        if (title == null || title.isBlank()){
+            throw new IllegalArgumentException("Title cannot be empty");
+        }
+        return title;
     }
     public void changeStatus(Status status){
         this.status = status;
@@ -85,11 +92,16 @@ public class Task {
     }
 
     public boolean overDeadline(){
-        return deadline != null && !deadline.isAfter(LocalDate.now());
+        return !isDone() && deadline != null && !deadline.isAfter(LocalDate.now());
     }
 
     public boolean isDeadlineSoon(){
-        return deadline != null && deadline.isAfter(LocalDate.now()) && !deadline.isAfter(LocalDate.now().plusDays(3));
+        return !isDone() && deadline != null && deadline.isAfter(LocalDate.now())
+                && !deadline.isAfter(LocalDate.now().plusDays(3));
+    }
+
+    private boolean isDone(){
+        return status == Status.DONE;
     }
 
     public Set<TaskAssignment> getAssignments() {

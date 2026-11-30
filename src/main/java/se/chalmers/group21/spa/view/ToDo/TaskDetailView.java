@@ -32,7 +32,7 @@ public class TaskDetailView extends StackPane {
     private StackPane host;
     private Function<TaskDetailResult, Optional<String>> onSave = result -> Optional.empty();
 
-    public TaskDetailView(TaskDetailViewModel viewModel, List<AssigneeOption> assigneeOptions) {
+    public TaskDetailView(String headingText, TaskDetailViewModel viewModel, List<AssigneeOption> assigneeOptions) {
         getStyleClass().add("overlay-backdrop");
         setAlignment(Pos.CENTER);
         setMaxSize(Double.MAX_VALUE, Double.MAX_VALUE);
@@ -51,7 +51,7 @@ public class TaskDetailView extends StackPane {
         errorLabel.getStyleClass().add("error-label");
         errorLabel.setWrapText(true);
 
-        getChildren().add(createPanel(assigneeOptions));
+        getChildren().add(createPanel(headingText, assigneeOptions));
     }
 
     public void setOnSave(Function<TaskDetailResult, Optional<String>> onSave) {
@@ -70,8 +70,8 @@ public class TaskDetailView extends StackPane {
         }
     }
 
-    private VBox createPanel(List<AssigneeOption> assigneeOptions) {
-        Label heading = new Label("Edit task");
+    private VBox createPanel(String headingText, List<AssigneeOption> assigneeOptions) {
+        Label heading = new Label(headingText);
         heading.getStyleClass().add("detail-heading");
 
         VBox panel = new VBox(14);

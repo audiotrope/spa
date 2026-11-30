@@ -7,10 +7,7 @@ import se.chalmers.group21.spa.model.entities.Task;
 import se.chalmers.group21.spa.model.enums.Status;
 
 import java.time.LocalDate;
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Set;
-import java.util.UUID;
+import java.util.*;
 
 /**
  * This class handles the application's task related operations. It creates, updates and deletes both personal and
@@ -19,7 +16,7 @@ import java.util.UUID;
  * retrieving the tasks. To store and retrieve tasks it uses the task repository.
  *
  * Methods genereated by AI: createGroupTask(String title,String description, LocalDate deadline, UUID boardId, UUID listId, Set<UUID> assignedUserIds),
- * getTaskById(UUID taskId),
+ * getTaskById(UUID taskId), getTasksByListId(UUID listId), DEADLINE_ORDER
  * @author Thyra Öfverström
 
  */
@@ -46,6 +43,18 @@ public class TaskManager {
         task.changeStatus(status);
         task.changeDeadline(deadline);
         taskRepository.save(task);
+    }
+
+    //AI
+    private static final Comparator<Task> DEADLINE_ORDER =
+            Comparator.comparing((Task task) -> task.getStatus() == Status.DONE)
+                    .thenComparing(Task::getDeadline, Comparator.nullsLast(Comparator.naturalOrder()))
+                    .thenComparing(Task::getTitle);
+    //AI
+    public List<Task> getTasksByListId(UUID listId) {
+        return taskRepository.findByListId(listId).stream()
+                .sorted(DEADLINE_ORDER)
+                .toList();
     }
 
     //AI
@@ -89,10 +98,6 @@ public class TaskManager {
         Task task = getTaskById(taskId);
         task.changeStatus(status);
         taskRepository.save(task);
-    }
-
-    public List<Task> getTasksByListId(UUID listId) {
-        return taskRepository.findByListId(listId);
     }
 
     public List<Task> getPersonalTasks(UUID userId) {
