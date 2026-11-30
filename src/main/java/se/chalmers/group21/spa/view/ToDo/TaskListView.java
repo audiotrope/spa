@@ -20,8 +20,15 @@ import java.util.Optional;
 import java.util.UUID;
 import java.util.function.Consumer;
 
+/**
+ * The structure of this file was originally created by AI as a mockup. It has afterwards been changed by me to fit
+ * our application.
+ * This file handles the view for a tasklist as a VBox.
+ * @author Thyra Öfverström
+ */
+
 public class TaskListView extends VBox {
-    private static final int COLOR_COUNT = 4;   // must match the number of .list-color-N classes in the CSS
+    private static final int COLOR_COUNT = 4;
 
     private final Label countLabel = new Label();
     private final Label emptyLabel = new Label("No tasks yet");
