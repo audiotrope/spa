@@ -49,6 +49,7 @@ public class UserRepoAPI implements UserRepository {
     }
 
 
+
     private User findUser(String path) {
         try {
             String body = supabase.get(path);

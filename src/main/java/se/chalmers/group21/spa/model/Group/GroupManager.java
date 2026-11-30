@@ -51,4 +51,6 @@ public class GroupManager {
     public HashMap<Group, String> getGroupsForUser(User user) {
         return repo.findGroupsByUser(user);
     }
+
+
 }

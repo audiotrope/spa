@@ -8,7 +8,7 @@ import java.util.*;
 
 
 public class User {
-    private final String username;
+    private String username;
     private final UUID userId;
     private final ArrayList<String> courses;
     private final ArrayList<Group> groups;
@@ -40,10 +40,13 @@ public class User {
     public void createGroup(String groupname){
         Group group = new Group(groupname, this);
         groups.add(group);
-
     }
     public String getUsername(){
         return username;
+    }
+
+    public void changeUsername(String newUsername){
+        this.username = newUsername;
     }
 
     @Override
