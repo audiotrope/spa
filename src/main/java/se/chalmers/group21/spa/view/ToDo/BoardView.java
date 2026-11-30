@@ -10,7 +10,7 @@ import java.util.List;
  * The structure of this file was originally created by AI as a mockup. It has afterwards been changed by me to fit
  * our application.
  * This file handles the view for a group board containing four task lists as the design suggestion.
- * For the design of the card the file uses resourses-view-taskborad.css.
+ * The view is a GridPane. Task and Tasklists are VBox so the board creates a grid that has VBoxes in it.
  * @author Thyra Öfverström
  */
 

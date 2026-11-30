@@ -19,7 +19,6 @@ import se.chalmers.group21.spa.model.Memory.InMemoryTask;
 import se.chalmers.group21.spa.model.User.User;
 import se.chalmers.group21.spa.model.entities.Board;
 import se.chalmers.group21.spa.model.entities.TaskList;
-import se.chalmers.group21.spa.model.enums.Status;
 import se.chalmers.group21.spa.view.ToDo.BoardView;
 
 import java.time.LocalDate;
