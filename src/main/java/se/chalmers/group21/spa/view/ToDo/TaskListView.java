@@ -36,11 +36,6 @@ public class TaskListView extends VBox {
         updateState();
     }
 
-    public void addCard(TaskCardView card) {
-        cardBox.getChildren().add(card);
-        updateState();
-    }
-
     private void updateState() {
         int count = cardBox.getChildren().size();
         countLabel.setText(String.valueOf(count));

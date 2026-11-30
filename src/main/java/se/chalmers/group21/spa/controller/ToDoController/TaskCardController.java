@@ -25,11 +25,17 @@ public class TaskCardController {
         this.taskDetailController = taskDetailController;
     }
 
-    public TaskCardView createView(Task task) {
+    public TaskCardView createView(Task task, Runnable onSaved) {
         TaskCardView view = new TaskCardView(toViewModel(task));
-        view.setOnClicked(id ->
-                taskDetailController.openEdit(id, saved -> view.update(toViewModel(saved))));
+        view.setOnClicked(id -> taskDetailController.openEdit(id, saved -> {
+            view.update(toViewModel(saved));
+            onSaved.run();
+        }));
         return view;
+    }
+
+    public TaskCardView createView(Task task) {
+        return createView(task, () -> { });
     }
 
     private TaskCardViewModel toViewModel(Task task) {

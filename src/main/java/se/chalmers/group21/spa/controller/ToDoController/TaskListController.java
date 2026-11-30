@@ -28,18 +28,18 @@ public class TaskListController {
     }
 
     public TaskListView createView(UUID boardId, TaskList taskList) {
+        UUID listId = taskList.getId();
         TaskListView view = new TaskListView(toViewModel(taskList));
-        view.setCards(createCards(taskList.getId()));
+        refresh(view, listId);
         view.setOnAddClicked(() ->
-                taskDetailController.openCreate(boardId, taskList.getId(),
-                        task -> view.addCard(taskCardController.createView(task))));
+                taskDetailController.openCreate(boardId, listId, task -> refresh(view, listId)));
         return view;
     }
 
-    private List<TaskCardView> createCards(UUID listId) {
-        return taskManager.getTasksByListId(listId).stream()
-                .map(taskCardController::createView)
-                .toList();
+    private void refresh(TaskListView view, UUID listId) {
+        view.setCards(taskManager.getTasksByListId(listId).stream()
+                .map(task -> taskCardController.createView(task, () -> refresh(view, listId)))
+                .toList());
     }
 
     private TaskListViewModel toViewModel(TaskList taskList) {

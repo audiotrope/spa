@@ -92,11 +92,16 @@ public class Task {
     }
 
     public boolean overDeadline(){
-        return deadline != null && !deadline.isAfter(LocalDate.now());
+        return !isDone() && deadline != null && !deadline.isAfter(LocalDate.now());
     }
 
     public boolean isDeadlineSoon(){
-        return deadline != null && deadline.isAfter(LocalDate.now()) && !deadline.isAfter(LocalDate.now().plusDays(3));
+        return !isDone() && deadline != null && deadline.isAfter(LocalDate.now())
+                && !deadline.isAfter(LocalDate.now().plusDays(3));
+    }
+
+    private boolean isDone(){
+        return status == Status.DONE;
     }
 
     public Set<TaskAssignment> getAssignments() {
