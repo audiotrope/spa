@@ -1,16 +1,21 @@
 package se.chalmers.group21.spa.controller.ProfilePageControllers;
 
 import se.chalmers.group21.spa.model.User.User;
+import se.chalmers.group21.spa.model.User.UserManager;
 import se.chalmers.group21.spa.view.SettingsView;
 
 public class SettingsController {
 
     private final User user;
     private final SettingsView view;
+    private final UserManager manager;
+    private final Runnable onUsernameChanged;
 
-    public SettingsController(User user, SettingsView view) {
+    public SettingsController(User user, SettingsView view, UserManager manager, Runnable onUsernameChanged) {
         this.user = user;
         this.view = view;
+        this.manager = manager;
+        this.onUsernameChanged = onUsernameChanged;
 
         view.setUsername(user.getUsername());
 
@@ -18,16 +23,15 @@ public class SettingsController {
     }
 
     private void updateUsername() {
-        String newUsername = view.getUsernameInput();
-
-        if (newUsername == null || newUsername.isBlank()) {
-            view.setFeedback("Username cannot be empty!");
-            return;
+        try {
+            User updated = manager.changeUsername(user.getUserId(), view.getUsernameInput());
+            user.changeUsername(updated.getUsername());
+            view.setFeedback("Username updated!");
+            onUsernameChanged.run();
+        } catch (IllegalArgumentException e) {
+            view.setFeedback(e.getMessage());
+        } catch (RuntimeException e) {
+            view.setFeedback("Could not update username. Try again.");
         }
-
-        // Dummy-metod tills vidare TODO
-        System.out.println("New username: " + newUsername);
-
-        view.setFeedback("Username updated! \nThis will take 2-10 bank days to change");
     }
 }

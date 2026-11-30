@@ -25,4 +25,9 @@ public class InMemoryUserRepository implements UserRepository {
                 .filter(u -> u.getUsername().equals(username))
                 .findFirst().orElse(null);
     }
+
+    @Override
+    public void updateUsername(UUID user, String newUsername) {
+        users.get(user).changeUsername(newUsername);
+    }
 }

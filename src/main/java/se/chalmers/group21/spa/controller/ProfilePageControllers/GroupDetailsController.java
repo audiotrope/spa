@@ -6,6 +6,8 @@ import se.chalmers.group21.spa.model.Interfaces.GroupRepository;
 import se.chalmers.group21.spa.model.User.User;
 import se.chalmers.group21.spa.view.GroupsView;
 
+import java.util.Map;
+
 public class GroupDetailsController {
     private GroupsView view;
     private User user;
@@ -21,8 +23,10 @@ public class GroupDetailsController {
 
     public void updateView(){
 
-        for (Group group :manager.getGroupsForUser(user).keySet()){
-            view.setGroupDetails(group.getGroupName(), group.getMembers().get(user).toString());
+        for (Map.Entry<Group, String> entry :manager.getGroupsForUser(user).entrySet()){
+            Group group = entry.getKey();
+            String role = entry.getValue();
+            view.setGroupDetails(group.getGroupName(),role);
         }
         /*
         for (Group group: user.groups){

@@ -19,19 +19,20 @@ public class UserManager {
         repo.saveUser(user);
         return user;
     }
-    public void changeUsername(UUID id, String newName) {
+    public User changeUsername(UUID id, String newName) {
         User user = repo.findUserById(id);
         if (user == null) {
             throw new IllegalArgumentException("Användaren finns inte");
         }
         if (newName == null || newName.isBlank()) {
-            throw new IllegalArgumentException("Gruppnamn får inte vara tomt");
+            throw new IllegalArgumentException("Användarnamnet får inte vara tomt");
         }
+        String trimmed = newName.trim();
         if (repo.findByUsername(newName) != null ){
             throw  new IllegalArgumentException("Användarnamnet är upptaget");
         }
-        user.changeUsername(newName);
-        repo.saveUser(user);
+        repo.updateUsername(id, trimmed);
+        return repo.findUserById(id);
     }
     public User findByUsername(String username){
         return repo.findByUsername(username);

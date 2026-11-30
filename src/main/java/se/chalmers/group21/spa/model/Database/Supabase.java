@@ -52,6 +52,11 @@ public class Supabase implements GroupRepository, UserRepository {
     }
 
     @Override
+    public void updateUsername(UUID user, String newUsername) {
+
+    }
+
+    @Override
     public void saveUser(User User) {
 
     }

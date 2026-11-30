@@ -10,11 +10,11 @@ import java.util.UUID;
 public class Group {
     private final UUID groupId;
     private String groupName;
-    private HashMap<User, Roles> getMembers;
+    private HashMap<User, Roles> members;
 
     public Group(String name, User creator){
-        this.getMembers = new HashMap<>();
-        getMembers.put(creator, Roles.ADMIN);
+        this.members = new HashMap<>();
+        members.put(creator, Roles.ADMIN);
 
         this.groupId = UUID.randomUUID();
         this.groupName = name;
@@ -22,7 +22,7 @@ public class Group {
         creator.addGroupToUser(this);
     }
     public Group(String name){
-        this.getMembers = new HashMap<>();
+        this.members = new HashMap<>();
         this.groupId = UUID.randomUUID();
         this.groupName = name;
     }
@@ -36,17 +36,17 @@ public class Group {
     }
 
     public void addMember(User newMember){
-        if (!getMembers.containsKey(newMember)) {
-            getMembers.put(newMember, Roles.MEMBER);
+        if (!members.containsKey(newMember)) {
+            members.put(newMember, Roles.MEMBER);
             newMember.addGroupToUser(this);
         }
 
     }
 
     public void removeMember(User memberToRemove){
-        if(getMembers.get(memberToRemove) == Roles.ADMIN){
-            for(User user : getMembers.keySet()){
-                if (getMembers.get(user)==Roles.MEMBER){
+        if(members.get(memberToRemove) == Roles.ADMIN){
+            for(User user : members.keySet()){
+                if (members.get(user)==Roles.MEMBER){
                     changeRole(memberToRemove, user, Roles.ADMIN);
                     break;
 
@@ -54,22 +54,25 @@ public class Group {
             }
 
         }
-        getMembers.remove(memberToRemove);
+        members.remove(memberToRemove);
     }
 
     public Map<User, Roles> getMembers(){
-        return Map.copyOf(getMembers);
+        System.out.println("OG MEMBERS" + members);
+        System.out.println("NEW MEMBERS" + Map.copyOf(members));
+        return Map.copyOf(members);
+
     }
 
     boolean isAdmin(User user){
-        return getMembers.get(user) == Roles.ADMIN;
+        return members.get(user) == Roles.ADMIN;
     }
 
     public void changeRole(User currentUser, User userToChange, Roles role) {
-        if (getMembers.containsKey(currentUser) && getMembers.containsKey(userToChange)) {
+        if (members.containsKey(currentUser) && members.containsKey(userToChange)) {
             if (isAdmin(currentUser)) {
-                getMembers.remove(userToChange);
-                getMembers.put(userToChange, role);
+                members.remove(userToChange);
+                members.put(userToChange, role);
             }
         }
     }

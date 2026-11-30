@@ -15,7 +15,7 @@ public class UserDetailsController {
 
     }
 
-    private void updateView(){
+    void updateView(){
         view.setUserDetails(
                 user.getUsername(),
                 user.getUserId().toString()

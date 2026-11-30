@@ -16,6 +16,7 @@ import se.chalmers.group21.spa.model.Memory.InMemoryUserRepository;
 import se.chalmers.group21.spa.model.RepositorysForAPI_and_JDBC.GroupRepoAPI;
 import se.chalmers.group21.spa.model.RepositorysForAPI_and_JDBC.UserRepoAPI;
 import se.chalmers.group21.spa.model.User.User;
+import se.chalmers.group21.spa.model.User.UserManager;
 
 import java.util.concurrent.CountDownLatch;
 
@@ -30,26 +31,42 @@ public class ProfileViewTest {
             // Skapar Test med användare från Supabase
 
             SupabaseClient supabase = new SupabaseClient();
-            UserRepository userRepo = new InMemoryUserRepository();
-            GroupRepository groupRepo = new InMemoryGroupRepo(userRepo);
+            UserRepository userRepo = new UserRepoAPI(supabase);
+            GroupRepository groupRepo = new GroupRepoAPI(supabase);
 
             GroupManager groupManager = new GroupManager(groupRepo);
+            UserManager userManager = new UserManager(userRepo);
             //User found = userRepo.findByUsername("Anna");
+            userManager.createUser("Anna");
+            User Anna = userManager.findByUsername("Anna");
+            System.out.println(Anna);
+            groupManager.createGroup("Grupp 1", Anna);
+
+            //System.out.println(userManager.findByUsername("Anna").getUserId());
+
+
 
 
 
 
             // Skapa testanvändare i Memory
-
+/*
             User testUser = new User("Anna");
+
             User testUser2 = new User("Bosse");
+
             Group testGroup = new Group("Bassarna", testUser);
+
             Group testGroup2 = new Group("Pansar", testUser2);
             Group testGroup3 = new Group("asdasd", testUser2);
             Group testGroup4 = new Group("Test4", testUser);
             testGroup3.addMember(testUser);
             testGroup2.addMember(testUser);
             testGroup.addMember(testUser2);
+
+ */
+
+
             //System.out.println(testUser.groups);
 
 
@@ -57,7 +74,7 @@ public class ProfileViewTest {
 
             // Skapa controllern
             ProfileController controller =
-                    new ProfileController(testUser, groupManager);
+                    new ProfileController(Anna, groupManager, userManager);
 
             // Hämta viewn från controllern
             Scene scene = new Scene(

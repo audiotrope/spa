@@ -123,6 +123,7 @@ public class ProfileView {
         return settingsView;
     }
 
+
     public String getStylesheet() {
         return getClass()
                 .getResource("/css/theme.css")

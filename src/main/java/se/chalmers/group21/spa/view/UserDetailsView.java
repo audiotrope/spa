@@ -39,6 +39,7 @@ public class UserDetailsView extends VBox{
                 + "    \"-fx-text-fill: black;\"");
         nameLabel.setText(username);
         userIdLabel.setText("User-ID: " + userId);
+
     }
 
 
