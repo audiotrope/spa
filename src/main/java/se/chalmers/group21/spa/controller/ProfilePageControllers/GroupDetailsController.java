@@ -22,7 +22,7 @@ public class GroupDetailsController {
     public void updateView(){
 
         for (Group group :manager.getGroupsForUser(user).keySet()){
-            view.setGroupDetails(group.groupName, group.members.get(user).toString());
+            view.setGroupDetails(group.getGroupName(), group.getMembers().get(user).toString());
         }
         /*
         for (Group group: user.groups){

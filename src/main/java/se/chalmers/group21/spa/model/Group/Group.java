@@ -4,16 +4,17 @@ import se.chalmers.group21.spa.model.User.User;
 import se.chalmers.group21.spa.model.enums.Roles;
 
 import java.util.HashMap;
+import java.util.Map;
 import java.util.UUID;
 
 public class Group {
     private final UUID groupId;
-    public String groupName;
-    public HashMap<User, Roles> members;
+    private String groupName;
+    private HashMap<User, Roles> getMembers;
 
     public Group(String name, User creator){
-        this.members = new HashMap<>();
-        members.put(creator, Roles.ADMIN);
+        this.getMembers = new HashMap<>();
+        getMembers.put(creator, Roles.ADMIN);
 
         this.groupId = UUID.randomUUID();
         this.groupName = name;
@@ -21,7 +22,7 @@ public class Group {
         creator.addGroupToUser(this);
     }
     public Group(String name){
-        this.members = new HashMap<>();
+        this.getMembers = new HashMap<>();
         this.groupId = UUID.randomUUID();
         this.groupName = name;
     }
@@ -30,18 +31,22 @@ public class Group {
         return groupId;
     }
 
+    public String getGroupName(){
+        return groupName;
+    }
+
     public void addMember(User newMember){
-        if (!members.containsKey(newMember)) {
-            members.put(newMember, Roles.MEMBER);
+        if (!getMembers.containsKey(newMember)) {
+            getMembers.put(newMember, Roles.MEMBER);
             newMember.addGroupToUser(this);
         }
 
     }
 
     public void removeMember(User memberToRemove){
-        if(members.get(memberToRemove) == Roles.ADMIN){
-            for(User user : members.keySet()){
-                if (members.get(user)==Roles.MEMBER){
+        if(getMembers.get(memberToRemove) == Roles.ADMIN){
+            for(User user : getMembers.keySet()){
+                if (getMembers.get(user)==Roles.MEMBER){
                     changeRole(memberToRemove, user, Roles.ADMIN);
                     break;
 
@@ -49,22 +54,22 @@ public class Group {
             }
 
         }
-        members.remove(memberToRemove);
+        getMembers.remove(memberToRemove);
     }
 
-    public HashMap<User, Roles> getMembers(){
-        return members;
+    public Map<User, Roles> getMembers(){
+        return Map.copyOf(getMembers);
     }
 
     boolean isAdmin(User user){
-        return members.get(user) == Roles.ADMIN;
+        return getMembers.get(user) == Roles.ADMIN;
     }
 
     public void changeRole(User currentUser, User userToChange, Roles role) {
-        if (members.containsKey(currentUser) && members.containsKey(userToChange)) {
+        if (getMembers.containsKey(currentUser) && getMembers.containsKey(userToChange)) {
             if (isAdmin(currentUser)) {
-                members.remove(userToChange);
-                members.put(userToChange, role);
+                getMembers.remove(userToChange);
+                getMembers.put(userToChange, role);
             }
         }
     }

@@ -4,10 +4,7 @@ package se.chalmers.group21.spa.model.User;
 import se.chalmers.group21.spa.model.Group.Group;
 import se.chalmers.group21.spa.model.entities.TaskAssignment;
 
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Objects;
-import java.util.UUID;
+import java.util.*;
 
 
 public class User {
@@ -72,7 +69,7 @@ public class User {
         groups.add(group);
     }
     public List<Group> getUsersGroups(){
-        return groups;
+        return List.copyOf(groups);
     }
 
     public void removeCourse (String course){

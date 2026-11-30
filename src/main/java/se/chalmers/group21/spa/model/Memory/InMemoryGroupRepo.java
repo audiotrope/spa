@@ -20,7 +20,7 @@ public class InMemoryGroupRepo implements GroupRepository{
     @Override
     public void save(Group group) {
         if (findGroupById(group.getGroupCode()) != null){
-            throw new IllegalArgumentException("group already exists" + group.groupName);
+            throw new IllegalArgumentException("group already exists" + group.getGroupName());
         }
         groups.add(group);
     }

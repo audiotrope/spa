@@ -32,11 +32,11 @@ public class GroupRepoAPI implements GroupRepository {
     public void save(Group group) {
         String json = gson.toJson(Map.of(
                 "id", group.getGroupCode().toString(),
-                "name", group.groupName
+                "name", group.getGroupName()
                 ));
         try {
             supabase.post("groups", json);
-            for (Map.Entry<User, Roles> entry : group.members.entrySet()) {
+            for (Map.Entry<User, Roles> entry : group.getMembers().entrySet()) {
                 addMember(group.getGroupCode(), entry.getKey(), entry.getValue());
             }
 
@@ -142,7 +142,7 @@ public class GroupRepoAPI implements GroupRepository {
 
 
             if (group != null) {
-                String role = group.members.get(user).toString();
+                String role = group.getMembers().get(user).toString();
                 groupsAndRole.put(group,role);
             }
         }
