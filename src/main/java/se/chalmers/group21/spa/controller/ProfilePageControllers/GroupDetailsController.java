@@ -22,7 +22,7 @@ public class GroupDetailsController {
     }
 
     public void updateView(){
-
+        view.clearGroups();
         for (Map.Entry<Group, String> entry :manager.getGroupsForUser(user).entrySet()){
             Group group = entry.getKey();
             String role = entry.getValue();
