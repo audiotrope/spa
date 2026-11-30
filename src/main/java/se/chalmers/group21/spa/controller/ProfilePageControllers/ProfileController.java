@@ -12,6 +12,7 @@ public class ProfileController {
     private final UserDetailsController userDetailsController;
     private final GroupDetailsController groupDetailsController;
     private final GroupManager groupManager;
+    private final SettingsController settingsController;
 
     public ProfileController(User loggedInUser,GroupManager groupManager) {
         profileView = new ProfileView();
@@ -24,6 +25,11 @@ public class ProfileController {
                 loggedInUser,
                 profileView.getUserDetailsView()
         );
+
+         settingsController = new SettingsController(
+                        loggedInUser,
+                        profileView.getSettingsView()
+                );
 
         //profileView.setUserDetailsView(userDetailsView);
 

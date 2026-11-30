@@ -1,59 +1,150 @@
-/* --Colours-- */
 
-.root{-fx-background-color: #1C2228;}
+/* -- Colours -- */
+
+.root {
+    -fx-background-color: #F3F0FA;
+}
 
 .label {
-    -fx-text-fill: #E8E8E8;
+    -fx-text-fill: #332846;
     -fx-font-family: "Arial";
 }
-/* --Fonts-- */
+
+/* -- Fonts -- */
+
+.main-title {
+    -fx-font-family: "Arial";
+    -fx-font-size: 50px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #7546B5;
+}
 
 .title {
-    -fx-font-family: "Black Ops One";
+    -fx-font-family: "Arial";
     -fx-font-size: 28px;
     -fx-font-weight: bold;
+    -fx-text-fill: #7546B5;
 }
+
+.title-dark {
+    -fx-font-family: "Arial";
+    -fx-font-size: 28px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #332846;
+}
+
 .subtitle {
     -fx-font-size: 20px;
     -fx-font-weight: bold;
+    -fx-text-fill: #332846;
 }
 
 .body-text {
     -fx-font-size: 14px;
+    -fx-text-fill: #756B85;
 }
 
-/* --Details-- */
+/* -- Details -- */
 
+/* Main profile box - lavender */
 .profile-details {
-    -fx-background-color: #394B3F;
-    -fx-background-radius: 15px;
-    -fx-padding: 20px;
+    -fx-background-color: #E9E0F9;
+    -fx-background-radius: 30px;
+    -fx-padding: 30px;
 }
 
-.sub-category1{
-    -fx-background-color: #697C70;
-    -fx-background-radius: 15px;
+.group-details {
+    -fx-background-color: #E9E0F9;
+    -fx-background-radius: 30px;
+    -fx-padding: 10px;
+}
+
+/* About box - mint green */
+.sub-category1 {
+    -fx-background-color: #E0F1E7;
+    -fx-background-radius: 30px;
     -fx-padding: 20px;
     -fx-spacing: 10px;
 }
+
+/* Groups box - peach */
 .sub-category2 {
-    -fx-background-color: #C5A45D;
-    -fx-background-radius: 15px;
+    -fx-background-color: #F9E7D9;
+    -fx-background-radius: 30px;
     -fx-padding: 20px;
     -fx-spacing: 10px;
-
 }
 
+/* Settings box - light blue */
 .primary-box {
-    -fx-background-color: #394B59;
-    -fx-background-radius: 15px;
+    -fx-background-color: #E7ECF8;
+    -fx-background-radius: 30px;
     -fx-padding: 20px;
     -fx-spacing: 10px;
 }
+
+/* -- Accent text -- */
 
 .accent-text {
-    -fx-text-fill: #C5A45D;
+    -fx-text-fill: #7546B5;
 }
+
 .accent-text-dark {
-    -fx-text-fill: #394B3F;
+    -fx-text-fill: #332846;
+}
+
+/* -- Scroll Pane -- */ /* Ai created this custom scroll pane */
+
+
+.groups-scroll {
+    -fx-background-color: transparent;
+    -fx-background: transparent;
+    -fx-border-color: transparent;
+    -fx-padding: 0;
+}
+
+.groups-scroll > .viewport {
+    -fx-background-color: transparent;
+}
+
+.groups-scroll > .corner {
+    -fx-background-color: transparent;
+}
+
+/* Själva scrollbaren */
+.groups-scroll .scroll-bar:vertical {
+    -fx-background-color: transparent;
+    -fx-pref-width: 8px;
+
+    -fx-padding: 2px;
+}
+
+/* Scrollindikatorn / handtaget */
+.groups-scroll .scroll-bar:vertical .thumb {
+    -fx-background-color: #F9E7D9;
+    -fx-background-radius: 10px;
+
+}
+
+/* Bakgrunden bakom handtaget */
+.groups-scroll .scroll-bar:vertical .track {
+    -fx-background-color: transparent;
+}
+
+/* Ta bort pilarna */
+.groups-scroll .scroll-bar .increment-button,
+.groups-scroll .scroll-bar .decrement-button {
+    -fx-background-color: transparent;
+    -fx-padding: 0;
+}
+
+.groups-scroll .scroll-bar .increment-arrow,
+.groups-scroll .scroll-bar .decrement-arrow {
+    -fx-shape: "";
+    -fx-padding: 0;
+}
+
+/* Lite ljusare när man hovrar */
+.groups-scroll .scroll-bar:vertical .thumb:hover {
+    -fx-background-color: #9A78D0;
 }
