@@ -20,6 +20,8 @@ import java.util.UUID;
  * Methods genereated by AI: assignUser(UUID userId),
  * createPersonal(String title, String description, LocalDate deadline, UUID ownerId),
  *createGroup(String title, String description, LocalDate deadline, UUID boardId, UUID listId, Set<UUID> assignedUserIds)
+ * restore(UUID id, String title, String description, Status status, LocalDate deadline, TaskType type, UUID ownerId,
+ * UUID boardId, UUID listId, Set<UUID> assignedUserIds).
  * @author Thyra Öfverström
  */
 

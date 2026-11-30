@@ -10,7 +10,7 @@ import java.util.*;
  * validates that tasks are moved to a valid list within the board.
  *
  * Methods genereated by AI: reorderTaskList(UUID listId, int newPosition), moveTask(Task task, UUID targetListId),
- * findList(UUID listId)
+ * findList(UUID listId), restore(UUID id, UUID groupId, List<TaskList> taskLists)
  * @author Thyra Öfvertsröm
  */
 

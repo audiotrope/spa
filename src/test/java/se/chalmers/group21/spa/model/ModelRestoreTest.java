@@ -14,6 +14,12 @@ import java.util.UUID;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
+/**
+ * This class handles the tests of the logic to restore objects from the database
+ * without them getting new IDs ect. This file is written by AI.
+ * @author Thyra Öfverström
+ */
+
 class ModelRestoreTest {
 
     @Test

@@ -6,9 +6,17 @@ import javafx.scene.layout.RowConstraints;
 
 import java.util.List;
 
+/**
+ * The structure of this file was originally created by AI as a mockup. It has afterwards been changed by me to fit
+ * our application.
+ * This file handles the view for a group board containing four task lists as the design suggestion.
+ * For the design of the card the file uses resourses-view-taskborad.css.
+ * @author Thyra Öfverström
+ */
+
 public class BoardView extends GridPane {
     private static final int MAX_LISTS = 4;
-    private static final double[] COLUMN_WIDTHS = {36, 36, 28};   // percent of the width
+    private static final double[] COLUMN_WIDTHS = {36, 36, 28};
 
     public BoardView() {
         setHgap(20);

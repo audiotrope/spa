@@ -10,6 +10,13 @@ import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 
+/**
+ * The structure of this file was originally created by AI as a mockup. It has afterwards been changed by me to fit
+ * our application.
+ *
+ * @author Thyra Öfverström
+ */
+
 public class BoardController {
     private final BoardManager boardManager;
     private final TaskListController taskListController;

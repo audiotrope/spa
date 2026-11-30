@@ -16,6 +16,12 @@ import java.util.UUID;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
+/**
+ * This class handles the tests of the logic to move a task. This file is written by AI.
+ * @author Thyra Öfverström
+ */
+
+
 class BoardManagerMoveTest {
     private TaskManager taskManager;
     private BoardManager boardManager;

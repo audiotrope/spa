@@ -18,6 +18,11 @@ import java.util.UUID;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 
+/**
+ * This class handles the tests of the logic that the tasks gets sorted by their deadlines. This file is written by AI.
+ * @author Thyra Öfverström
+ */
+
 class TaskManagerSortingTest {
     private TaskManager taskManager;
     private UUID boardId;
