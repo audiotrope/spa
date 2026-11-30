@@ -41,7 +41,7 @@ public class InMemoryGroupRepo implements GroupRepository{
     @Override
     public Group findGroupById(UUID id) {
         for (Group g : groups) {
-            if (g.getGroupCode() == id)
+            if (g.getGroupCode().equals(id))
                 return g;
         }
         return null;
