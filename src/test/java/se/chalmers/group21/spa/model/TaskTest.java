@@ -35,7 +35,7 @@ public class TaskTest {
         UUID groupId = UUID.randomUUID();
         UUID user1 = UUID.randomUUID();
         UUID user2 = UUID.randomUUID();
-        Board board = new Board(groupId);
+        Board board = Board.create(groupId);
         TaskList taskList = new TaskList("Doing", 0, Status.DOING);
         Set<UUID> assignments = Set.of(user1, user2);
         Task task = Task.createGroup("Test", "testning", LocalDate.parse("2026-11-30"),board.getId(), taskList.getId(), assignments);
@@ -46,7 +46,7 @@ public class TaskTest {
     @Test
     void testCreateGroupTaskWithoutAssignments(){
         UUID groupId = UUID.randomUUID();
-        Board board = new Board(groupId);
+        Board board = Board.create(groupId);
         TaskList taskList = new TaskList("Doing", 0, Status.TODO);
         Task task = Task.createGroup("Test", "testning", LocalDate.parse("2026-11-30"),board.getId(), taskList.getId(), Set.of());
 
@@ -94,7 +94,7 @@ public class TaskTest {
     void testAssignUser(){
         UUID groupId = UUID.randomUUID();
         UUID user1 = UUID.randomUUID();
-        Board board = new Board(groupId);
+        Board board = Board.create(groupId);
         TaskList taskList = new TaskList("Doing", 0, Status.DOING);
         Set<TaskAssignment> assignments = new HashSet<>();
         assignments.add(new TaskAssignment(user1));
@@ -111,7 +111,7 @@ public class TaskTest {
         UUID user1 = UUID.randomUUID();
         UUID user2 = UUID.randomUUID();
         UUID user3 = UUID.randomUUID();
-        Board board = new Board(groupId);
+        Board board = Board.create(groupId);
         TaskList taskList = new TaskList("Doing", 0, Status.DOING);
         Set<TaskAssignment> assignments = new HashSet<>();
         assignments.add(new TaskAssignment(user1));
@@ -130,7 +130,7 @@ public class TaskTest {
     void testAssignSameUserTwice(){
         UUID groupId = UUID.randomUUID();
         UUID user1 = UUID.randomUUID();
-        Board board = new Board(groupId);
+        Board board = Board.create(groupId);
         TaskList taskList = new TaskList("Doing", 0, Status.DOING);
         Task task = Task.createGroup("Test", "testning", LocalDate.parse("2026-11-30"),board.getId(), taskList.getId(), Set.of());
         task.assignUser(user1);
@@ -143,7 +143,7 @@ public class TaskTest {
     void testUnassignUser(){
         UUID groupId = UUID.randomUUID();
         UUID user1 = UUID.randomUUID();
-        Board board = new Board(groupId);
+        Board board = Board.create(groupId);
         TaskList taskList = new TaskList("Doing", 0, Status.DOING);
         Task task = Task.createGroup("Test", "testning", LocalDate.parse("2026-11-30"),board.getId(), taskList.getId(), Set.of());
         task.assignUser(user1);

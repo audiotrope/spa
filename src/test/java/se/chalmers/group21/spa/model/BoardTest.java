@@ -22,7 +22,7 @@ public class BoardTest {
     @Test
     void testCreateBoard(){
         UUID groupId = UUID.randomUUID();
-        Board board = new Board(groupId);
+        Board board = Board.create(groupId);
 
         assertEquals(groupId, board.getGroupId());
     }
@@ -30,7 +30,7 @@ public class BoardTest {
     @Test
     void testAddList(){
         UUID groupId = UUID.randomUUID();
-        Board board = new Board(groupId);
+        Board board = Board.create(groupId);
         TaskList taskList = new TaskList("Test tasklist", 0, Status.TODO);
         board.addList(taskList);
 
@@ -40,7 +40,7 @@ public class BoardTest {
     @Test
     void testRemoveList(){
         UUID groupId = UUID.randomUUID();
-        Board board = new Board(groupId);
+        Board board = Board.create(groupId);
         TaskList taskListOne = new TaskList("Test tasklist", 0, Status.TODO);
         TaskList taskListSecond = new TaskList("Test another tasklist", 1, Status.TODO);
         board.addList(taskListOne);
@@ -53,7 +53,7 @@ public class BoardTest {
     @Test
     void testCointainsList(){
         UUID groupId = UUID.randomUUID();
-        Board board = new Board(groupId);
+        Board board = Board.create(groupId);
         TaskList taskList = new TaskList("Test tasklist", 0, Status.TODO);
         board.addList(taskList);
 
@@ -63,7 +63,7 @@ public class BoardTest {
     @Test
     void testMoveTask(){
         UUID groupId = UUID.randomUUID();
-        Board board = new Board(groupId);
+        Board board = Board.create(groupId);
         TaskList taskListOne = new TaskList("Test tasklist", 0, Status.TODO);
         TaskList taskListSecond = new TaskList("Test another tasklist", 1, Status.TODO);
         board.addList(taskListOne);
@@ -78,7 +78,7 @@ public class BoardTest {
     void testMoveTaskInvalidList(){
         UUID groupId = UUID.randomUUID();
         UUID invalidListId = UUID.randomUUID();
-        Board board = new Board(groupId);
+        Board board = Board.create(groupId);
         TaskList taskListOne = new TaskList("Test tasklist", 0, Status.TODO);
         board.addList(taskListOne);
         Task task = Task.createGroup("Test", "testing", LocalDate.parse("2026-11-30"), board.getId(), taskListOne.getId(), Set.of());
@@ -92,8 +92,8 @@ public class BoardTest {
     void testMoveTaskAnotherBoard(){
         UUID groupIdOne = UUID.randomUUID();
         UUID groupIdTwo = UUID.randomUUID();
-        Board boardGroupOne = new Board(groupIdOne);
-        Board boardGroupTwo = new Board(groupIdTwo);
+        Board boardGroupOne = Board.create(groupIdOne);
+        Board boardGroupTwo = Board.create(groupIdTwo);
         TaskList taskListOne = new TaskList("Test tasklist", 0, Status.TODO);
         TaskList taskListTwo = new TaskList("Test tasklist for group 2", 0, Status.TODO);
         boardGroupOne.addList(taskListOne);
@@ -108,7 +108,7 @@ public class BoardTest {
     @Test
     void testReorderTaskList(){
         UUID groupId = UUID.randomUUID();
-        Board board = new Board(groupId);
+        Board board = Board.create(groupId);
         TaskList taskListOne = new TaskList("Test tasklist", 0, Status.TODO);
         TaskList taskListTwo = new TaskList("Test tasklist two", 1, Status.TODO);
         board.addList(taskListOne);
@@ -122,7 +122,7 @@ public class BoardTest {
     @Test
     void testReorderTaskListInvalidPosition(){
         UUID groupId = UUID.randomUUID();
-        Board board = new Board(groupId);
+        Board board = Board.create(groupId);
         TaskList taskListOne = new TaskList("Test tasklist", 0, Status.TODO);
         TaskList taskListTwo = new TaskList("Test tasklist two", 1, Status.TODO);
         board.addList(taskListOne);

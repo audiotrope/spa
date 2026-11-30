@@ -23,6 +23,7 @@ import se.chalmers.group21.spa.model.enums.Status;
 import se.chalmers.group21.spa.view.ToDo.BoardView;
 
 import java.time.LocalDate;
+import java.util.List;
 import java.util.Set;
 
 public class BoardPreviewApp extends Application {
@@ -36,19 +37,18 @@ public class BoardPreviewApp extends Application {
 
         User creator = new User("Thyra");
         Group group = new Group("Data structure", creator);
-        group.addMember(new User("Anna"));
+        group.addMember(new User("Calle"));
 
         Board board = boardManager.createBoard(group.getGroupCode());
-        TaskList ongoing = boardManager.createTaskList(board.getId(), "Ongoing", Status.DOING);
-        TaskList todo = boardManager.createTaskList(board.getId(), "To do", Status.TODO);
-        boardManager.createTaskList(board.getId(), "Done", Status.DONE);
-        boardManager.createTaskList(board.getId(), "Backlog", Status.TODO);
+        List<TaskList> lists = boardManager.getTaskLists(board.getId());
+        TaskList ongoing = lists.get(0);
+        TaskList todo = lists.get(1);
 
-        taskManager.createGroupTask("Write report intro", "Draft the introduction for the report",
+        taskManager.createGroupTask("MVP", "KÄMPA",
                 LocalDate.now().plusDays(2), board.getId(), ongoing.getId(), Set.of(creator.getUserId()));
-        taskManager.createGroupTask("Hand in lab 2", "Upload the solution to Canvas",
+        taskManager.createGroupTask("SDD", "UML diagram",
                 LocalDate.now().minusDays(1), board.getId(), ongoing.getId(), null);
-        taskManager.createGroupTask("Prepare slides", null,
+        taskManager.createGroupTask("RAD", null,
                 LocalDate.now().plusDays(10), board.getId(), todo.getId(), null);
 
         StackPane overlayHost = new StackPane();

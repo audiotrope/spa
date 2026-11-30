@@ -30,8 +30,8 @@ class BoardManagerMoveTest {
         taskManager = new TaskManager(taskRepository, boardRepository);
         boardManager = new BoardManager(taskRepository, boardRepository);
         boardId = boardManager.createBoard(UUID.randomUUID()).getId();
-        todoListId = boardManager.createTaskList(boardId, "To do", Status.TODO).getId();
-        doneListId = boardManager.createTaskList(boardId, "Done", Status.DONE).getId();
+        todoListId = boardManager.getTaskLists(boardId).get(1).getId();   // "To do"
+        doneListId = boardManager.getTaskLists(boardId).get(2).getId();   // "Done"
     }
 
     @Test

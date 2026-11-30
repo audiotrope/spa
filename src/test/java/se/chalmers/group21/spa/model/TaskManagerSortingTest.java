@@ -30,7 +30,7 @@ class TaskManagerSortingTest {
         taskManager = new TaskManager(taskRepository, boardRepository);
         BoardManager boardManager = new BoardManager(taskRepository, boardRepository);
         boardId = boardManager.createBoard(UUID.randomUUID()).getId();
-        listId = boardManager.createTaskList(boardId, "To do", Status.TODO).getId();
+        listId = boardManager.getTaskLists(boardId).get(1).getId();
     }
 
     private Task create(String title, LocalDate deadline) {

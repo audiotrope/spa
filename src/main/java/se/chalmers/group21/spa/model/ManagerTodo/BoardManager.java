@@ -37,7 +37,7 @@ public class BoardManager {
             throw new IllegalArgumentException(
                     "Group already has a board");
         }
-        Board board = new Board(groupId);
+        Board board = Board.create(groupId);
         boardRepository.save(board);
         return board;
     }

@@ -2,6 +2,7 @@ package se.chalmers.group21.spa.model.entities;
 
 import se.chalmers.group21.spa.model.enums.Status;
 
+import java.util.Objects;
 import java.util.UUID;
 
 /**
@@ -17,10 +18,19 @@ public class TaskList {
     private final Status status;
 
     public TaskList(String title, Integer position, Status status){
+        this(UUID.randomUUID(), title, position, status);
+    }
+
+    private TaskList(UUID id, String title, Integer position, Status status){
+        this.id = id;
         this.title = title;
-        this.id = UUID.randomUUID();
         this.position = position;
         this.status = status;
+    }
+
+    //AI
+    public static TaskList restore(UUID id, String title, int position, Status status) {
+        return new TaskList(Objects.requireNonNull(id, "id"), title, position, status);
     }
     public Status getStatus(){
         return status;
