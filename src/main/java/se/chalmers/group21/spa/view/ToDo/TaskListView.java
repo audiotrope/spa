@@ -1,10 +1,13 @@
 package se.chalmers.group21.spa.view.ToDo;
 
+import javafx.css.PseudoClass;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.ScrollPane;
+import javafx.scene.input.Dragboard;
+import javafx.scene.input.TransferMode;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Priority;
 import javafx.scene.layout.Region;
@@ -13,6 +16,9 @@ import javafx.scene.layout.VBox;
 
 import java.util.List;
 import java.util.Objects;
+import java.util.Optional;
+import java.util.UUID;
+import java.util.function.Consumer;
 
 public class TaskListView extends VBox {
     private static final int COLOR_COUNT = 4;   // must match the number of .list-color-N classes in the CSS
@@ -22,13 +28,17 @@ public class TaskListView extends VBox {
     private final VBox cardBox = new VBox(12);
     private final ScrollPane scrollPane = new ScrollPane(cardBox);
     private final Button addButton = new Button("+");
+    private static final PseudoClass DROP_TARGET = PseudoClass.getPseudoClass("drop-target");
+    private Consumer<UUID> onTaskDropped = id -> { };
+
 
     public TaskListView(TaskListViewModel viewModel) {
         getStyleClass().addAll("list-column", "list-color-" + viewModel.position() % COLOR_COUNT);
         setSpacing(16);
-        setPrefWidth(300);
+        setMaxSize(Double.MAX_VALUE, Double.MAX_VALUE);
 
         getChildren().addAll(createHeader(viewModel), createAddButton(), createContent());
+        enableDropTarget();
     }
 
     public void setCards(List<TaskCardView> cards) {
@@ -78,5 +88,41 @@ public class TaskListView extends VBox {
         VBox.setVgrow(content, Priority.ALWAYS);
         setCards(List.of());
         return content;
+    }
+
+    public void setOnTaskDropped(Consumer<UUID> onTaskDropped) {
+        this.onTaskDropped = Objects.requireNonNull(onTaskDropped);
+    }
+
+    private void enableDropTarget() {
+        setOnDragOver(event -> {
+            if (event.getDragboard().hasString()) {
+                event.acceptTransferModes(TransferMode.MOVE);
+            }
+            event.consume();
+        });
+        setOnDragEntered(event -> {
+            if (event.getDragboard().hasString()) {
+                pseudoClassStateChanged(DROP_TARGET, true);   // highlight the column
+            }
+        });
+        setOnDragExited(event -> pseudoClassStateChanged(DROP_TARGET, false));
+        setOnDragDropped(event -> {
+            Optional<UUID> taskId = readTaskId(event.getDragboard());
+            taskId.ifPresent(onTaskDropped);
+            event.setDropCompleted(taskId.isPresent());
+            event.consume();
+        });
+    }
+
+    private Optional<UUID> readTaskId(Dragboard dragboard) {
+        if (!dragboard.hasString()) {
+            return Optional.empty();
+        }
+        try {
+            return Optional.of(UUID.fromString(dragboard.getString()));
+        } catch (IllegalArgumentException e) {
+            return Optional.empty();
+        }
     }
 }

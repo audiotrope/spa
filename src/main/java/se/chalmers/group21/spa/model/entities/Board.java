@@ -1,15 +1,16 @@
 package se.chalmers.group21.spa.model.entities;
 
-import java.util.ArrayList;
-import java.util.List;
-import java.util.UUID;
+import se.chalmers.group21.spa.model.enums.Status;
+
+import java.util.*;
 
 /**
  * This class represents a board belonging to a specific group. It contains and managers the task lists beloning to the
  * board. It also handles operations such as addning, removning and reordering task lists. When moving tasks it
  * validates that tasks are moved to a valid list within the board.
  *
- * Methods genereated by AI: reorderTaskList(UUID listId, int newPosition), moveTask(Task task, UUID targetListId)
+ * Methods genereated by AI: reorderTaskList(UUID listId, int newPosition), moveTask(Task task, UUID targetListId),
+ * findList(UUID listId), restore(UUID id, UUID groupId, List<TaskList> taskLists)
  * @author Thyra Öfvertsröm
  */
 
@@ -18,11 +19,28 @@ public class Board {
     private final UUID id;
     private final UUID groupId;
 
-   public Board(UUID groupId) {
-            this.groupId = groupId;
-            this.id = UUID.randomUUID();
-            this.taskLists = new ArrayList<>();
-   }
+    private Board(UUID id, UUID groupId, ArrayList<TaskList> taskLists) {
+        this.id = id;
+        this.groupId = groupId;
+        this.taskLists = taskLists;
+    }
+
+    //AI
+    public static Board create(UUID groupId) {
+        Board board = new Board(UUID.randomUUID(), groupId, new ArrayList<>());
+        board.addList(new TaskList("Ongoing", 0, Status.DOING));
+        board.addList(new TaskList("To do", 1, Status.TODO));
+        board.addList(new TaskList("Done", 2, Status.DONE));
+        board.addList(new TaskList("Backlog", 3, Status.TODO));
+        return board;
+    }
+
+    //AI
+    public static Board restore(UUID id, UUID groupId, List<TaskList> taskLists) {
+        ArrayList<TaskList> sorted = new ArrayList<>(taskLists);
+        sorted.sort(Comparator.comparingInt(TaskList::getPosition));
+        return new Board(id, groupId, sorted);
+    }
 
     public void addList(TaskList list){
         taskLists.add(list);
@@ -45,6 +63,12 @@ public class Board {
     public List<TaskList> getTaskLists(){
         return List.copyOf(taskLists);
     }
+    //AI
+    public Optional<TaskList> findList(UUID listId) {
+        return taskLists.stream()
+                .filter(list -> list.getId().equals(listId))
+                .findFirst();
+    }
 
     //AI
     public void moveTask(Task task, UUID targetListId) {
@@ -57,16 +81,15 @@ public class Board {
                     "Task does not belong to this board");
         }
 
-        if (!containsList(targetListId)) {
-            throw new IllegalArgumentException(
-                    "Target list does not belong to this board");
-        }
+        TaskList target = findList(targetListId).orElseThrow(() ->
+                new IllegalArgumentException("Target list does not belong to this board"));
+
         task.changeListId(targetListId);
+        task.changeStatus(target.getStatus());
     }
 
     public boolean containsList(UUID listId) {
-        return taskLists.stream()
-                .anyMatch(list -> list.getId().equals(listId));
+        return findList(listId).isPresent();
     }
 
     //AI

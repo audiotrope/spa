@@ -4,6 +4,9 @@ import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.Cursor;
 import javafx.scene.control.Label;
+import javafx.scene.input.ClipboardContent;
+import javafx.scene.input.Dragboard;
+import javafx.scene.input.TransferMode;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Priority;
 import javafx.scene.layout.Region;
@@ -38,6 +41,14 @@ public class TaskCardView extends VBox {
         setPadding(new Insets(14, 16, 14, 16));
         setCursor(Cursor.HAND);
         setOnMouseClicked(event -> onClicked.accept(taskId));
+        setOnDragDetected(event -> {
+            Dragboard dragboard = startDragAndDrop(TransferMode.MOVE);
+            ClipboardContent content = new ClipboardContent();
+            content.putString(taskId.toString());
+            dragboard.setContent(content);
+            dragboard.setDragView(snapshot(null, null));   // the card follows the mouse
+            event.consume();
+        });
         update(viewModel);
     }
 

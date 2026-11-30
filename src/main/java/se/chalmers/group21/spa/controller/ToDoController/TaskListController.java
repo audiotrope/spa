@@ -8,6 +8,7 @@ import se.chalmers.group21.spa.view.ToDo.TaskListViewModel;
 
 import java.util.List;
 import java.util.UUID;
+import java.util.function.Consumer;
 
 /**
  * Connects a TaskList to its view. It fetches the tasks of the list from TaskManager, lets TaskCardController
@@ -28,17 +29,22 @@ public class TaskListController {
     }
 
     public TaskListView createView(UUID boardId, TaskList taskList) {
+        return createView(boardId, taskList, taskId -> { });
+    }
+
+    public TaskListView createView(UUID boardId, TaskList taskList, Consumer<UUID> onTaskDropped) {
         UUID listId = taskList.getId();
         TaskListView view = new TaskListView(toViewModel(taskList));
-        refresh(view, listId);
+        refresh(listId, view);
         view.setOnAddClicked(() ->
-                taskDetailController.openCreate(boardId, listId, task -> refresh(view, listId)));
+                taskDetailController.openCreate(boardId, listId, task -> refresh(listId, view)));
+        view.setOnTaskDropped(onTaskDropped);
         return view;
     }
 
-    private void refresh(TaskListView view, UUID listId) {
+    public void refresh(UUID listId, TaskListView view) {
         view.setCards(taskManager.getTasksByListId(listId).stream()
-                .map(task -> taskCardController.createView(task, () -> refresh(view, listId)))
+                .map(task -> taskCardController.createView(task, () -> refresh(listId, view)))
                 .toList());
     }
 

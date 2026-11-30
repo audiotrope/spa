@@ -19,6 +19,7 @@ import se.chalmers.group21.spa.model.User.User;
 import se.chalmers.group21.spa.model.entities.Board;
 import se.chalmers.group21.spa.model.entities.Task;
 import se.chalmers.group21.spa.model.entities.TaskList;
+import se.chalmers.group21.spa.model.enums.Status;
 import se.chalmers.group21.spa.view.ToDo.TaskCardView;
 
 import java.time.LocalDate;
@@ -46,8 +47,7 @@ public class TaskCardPreviewApp extends Application {
         BoardManager boardManager = new BoardManager(taskRepository, boardRepository);
 
         Board board = boardManager.createBoard(UUID.randomUUID());
-        TaskList list = boardManager.createTaskList(board.getId(), "To do");
-
+        TaskList list = boardManager.createTaskList(board.getId(), "To do", Status.TODO);
         Task taskPersonal = taskManager.createPersonalTask("test personal", "something", LocalDate.now().plusDays(3),creator.getUserId());
 
         Task taskGroup = taskManager.createGroupTask("Test", "...", LocalDate.now().plusDays(2),

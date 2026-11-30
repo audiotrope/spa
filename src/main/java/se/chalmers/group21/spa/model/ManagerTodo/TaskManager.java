@@ -4,6 +4,7 @@ import se.chalmers.group21.spa.model.Interfaces.BoardRepository;
 import se.chalmers.group21.spa.model.Interfaces.TaskRepository;
 import se.chalmers.group21.spa.model.entities.Board;
 import se.chalmers.group21.spa.model.entities.Task;
+import se.chalmers.group21.spa.model.entities.TaskList;
 import se.chalmers.group21.spa.model.enums.Status;
 
 import java.time.LocalDate;
@@ -58,15 +59,15 @@ public class TaskManager {
     }
 
     //AI
-    public Task createGroupTask(String title,String description, LocalDate deadline, UUID boardId, UUID listId, Set<UUID> assignedUserIds) {
+    public Task createGroupTask(String title, String description, LocalDate deadline, UUID boardId, UUID listId, Set<UUID> assignedUserIds) {
         Board board = boardRepository.findById(boardId)
                 .orElseThrow(() ->
                         new IllegalArgumentException("Board not found"));
-        if (!board.containsList(listId)) {
-            throw new IllegalArgumentException(
-                    "TaskList does not belong to this board");
-        }
+        TaskList list = board.findList(listId)
+                .orElseThrow(() ->
+                        new IllegalArgumentException("TaskList does not belong to this board"));
         Task task = Task.createGroup(title, description, deadline, boardId, listId, assignedUserIds);
+        task.changeStatus(list.getStatus());
         taskRepository.save(task);
         return task;
     }

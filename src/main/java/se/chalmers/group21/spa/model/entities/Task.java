@@ -5,6 +5,7 @@ import se.chalmers.group21.spa.model.enums.TaskType;
 
 import java.time.LocalDate;
 import java.util.HashSet;
+import java.util.Objects;
 import java.util.Set;
 import java.util.UUID;
 
@@ -19,6 +20,8 @@ import java.util.UUID;
  * Methods genereated by AI: assignUser(UUID userId),
  * createPersonal(String title, String description, LocalDate deadline, UUID ownerId),
  *createGroup(String title, String description, LocalDate deadline, UUID boardId, UUID listId, Set<UUID> assignedUserIds)
+ * restore(UUID id, String title, String description, Status status, LocalDate deadline, TaskType type, UUID ownerId,
+ * UUID boardId, UUID listId, Set<UUID> assignedUserIds).
  * @author Thyra Öfverström
  */
 
@@ -35,16 +38,34 @@ public class Task {
     private final UUID ownerId;
 
     public Task(String title, String description, LocalDate deadline, TaskType type, UUID ownerId, UUID boardId, UUID listId){
-        this.id = UUID.randomUUID();
+        this(UUID.randomUUID(), title, description, Status.TODO, deadline, type, ownerId, boardId, listId, Set.of());
+    }
+
+    private Task(UUID id, String title, String description, Status status, LocalDate deadline, TaskType type,
+                 UUID ownerId, UUID boardId, UUID listId, Set<UUID> assignedUserIds) {
+        this.id = id;
         this.title = requireValidTitle(title);
         this.description = description;
-        this.status = Status.TODO;
+        this.status = status;
         this.deadline = deadline;
-        this.type  = type;
+        this.type = type;
         this.ownerId = ownerId;
         this.boardId = boardId;
         this.listId = listId;
         this.assignments = new HashSet<>();
+        for (UUID userId : assignedUserIds) {
+            this.assignments.add(new TaskAssignment(userId));
+        }
+    }
+
+    //AI
+    public static Task restore(UUID id, String title, String description, Status status, LocalDate deadline,
+                               TaskType type, UUID ownerId, UUID boardId, UUID listId, Set<UUID> assignedUserIds) {
+        Objects.requireNonNull(id, "id");
+        Objects.requireNonNull(status, "status");
+        Objects.requireNonNull(type, "type");
+        return new Task(id, title, description, status, deadline, type, ownerId, boardId, listId,
+                assignedUserIds == null ? Set.of() : assignedUserIds);
     }
 
     public void changeDescription(String description){

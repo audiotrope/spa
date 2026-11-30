@@ -19,6 +19,7 @@ import se.chalmers.group21.spa.model.Memory.InMemoryTask;
 import se.chalmers.group21.spa.model.User.User;
 import se.chalmers.group21.spa.model.entities.Board;
 import se.chalmers.group21.spa.model.entities.TaskList;
+import se.chalmers.group21.spa.model.enums.Status;
 
 import java.time.LocalDate;
 import java.util.Set;
@@ -37,8 +38,8 @@ public class TaskListPreviewApp extends Application {
         group.addMember(new User("Calle"));
 
         Board board = boardManager.createBoard(group.getGroupCode());
-        TaskList ongoing = boardManager.createTaskList(board.getId(), "Ongoing");
-        TaskList todo = boardManager.createTaskList(board.getId(), "To do");
+        TaskList ongoing = boardManager.createTaskList(board.getId(), "Ongoing", Status.DOING);
+        TaskList todo = boardManager.createTaskList(board.getId(), "To do", Status.TODO);
 
         taskManager.createGroupTask("RAD", "Skriv dokumentet",
                 LocalDate.now().plusDays(2), board.getId(), ongoing.getId(), Set.of(creator.getUserId()));

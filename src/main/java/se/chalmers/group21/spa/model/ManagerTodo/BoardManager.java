@@ -5,6 +5,7 @@ import se.chalmers.group21.spa.model.Interfaces.TaskRepository;
 import se.chalmers.group21.spa.model.entities.Board;
 import se.chalmers.group21.spa.model.entities.Task;
 import se.chalmers.group21.spa.model.entities.TaskList;
+import se.chalmers.group21.spa.model.enums.Status;
 
 import java.util.List;
 import java.util.UUID;
@@ -36,17 +37,17 @@ public class BoardManager {
             throw new IllegalArgumentException(
                     "Group already has a board");
         }
-        Board board = new Board(groupId);
+        Board board = Board.create(groupId);
         boardRepository.save(board);
         return board;
     }
 
     //AI
-    public TaskList createTaskList(UUID boardId, String title) {
+    public TaskList createTaskList(UUID boardId, String title, Status status) {
         Board board = boardRepository.findById(boardId)
                 .orElseThrow(() ->
                         new IllegalArgumentException("Board not found"));
-        TaskList taskList = new TaskList(title, board.getTaskLists().size());
+        TaskList taskList = new TaskList(title, board.getTaskLists().size(), status);
         board.addList(taskList);
         boardRepository.save(board);
         return taskList;
