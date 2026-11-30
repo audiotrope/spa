@@ -11,7 +11,6 @@ public class User {
     private String username;
     private final UUID userId;
     private final ArrayList<String> courses;
-    private final ArrayList<Group> groups;
 
     //TODO
     //Todos todos;
@@ -21,7 +20,6 @@ public class User {
         this.userId = id;
         this.username = username;
         this.courses = new ArrayList<>();
-        this.groups = new ArrayList<>();
 
     }
 
@@ -54,13 +52,6 @@ public class User {
     @Override
     public int hashCode() {
         return Objects.hash(userId);
-    }
-
-    public void addGroupToUser(Group group){
-        groups.add(group);
-    }
-    public List<Group> getUsersGroups(){
-        return List.copyOf(groups);
     }
 
     public void removeCourse (String course){

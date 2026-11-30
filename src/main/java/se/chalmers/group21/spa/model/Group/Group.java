@@ -18,7 +18,6 @@ public class Group {
         this.groupId = UUID.randomUUID();
         this.groupName = name;
 
-        creator.addGroupToUser(this);
     }
 
     public Group(UUID groupId, String name) {
@@ -38,7 +37,6 @@ public class Group {
     public void addMember(User newMember) {
         if (!members.containsKey(newMember)) {
             members.put(newMember, Roles.MEMBER);
-            newMember.addGroupToUser(this);
         }
 
     }

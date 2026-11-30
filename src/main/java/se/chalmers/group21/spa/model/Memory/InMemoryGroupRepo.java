@@ -56,8 +56,9 @@ public class InMemoryGroupRepo implements GroupRepository{
     @Override
     public HashMap<Group,String> findGroupsByUser(User user) {
         HashMap<Group, String> GroupAndRole = new HashMap<>();
-        for(Group group : user.getUsersGroups()){
-            GroupAndRole.put(group, group.getMembers().get(user).toString());
+        for(Group group : groups){
+            Roles role = group.getMembers().get(user);
+            GroupAndRole.put(group, role.toString());
         }
         return GroupAndRole;
     }

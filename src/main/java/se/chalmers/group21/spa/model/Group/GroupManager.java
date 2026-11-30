@@ -32,8 +32,6 @@ public class GroupManager {
     }
 
     public void joinGroup(UUID groupId, User user) throws SQLException {
-        Group group = getGroup(groupId);
-        group.addMember(user);
         repo.addMember(groupId, user);
     }
 

@@ -17,7 +17,9 @@ import se.chalmers.group21.spa.model.RepositorysForAPI_and_JDBC.GroupRepoAPI;
 import se.chalmers.group21.spa.model.RepositorysForAPI_and_JDBC.UserRepoAPI;
 import se.chalmers.group21.spa.model.User.User;
 import se.chalmers.group21.spa.model.User.UserManager;
+import se.chalmers.group21.spa.model.enums.Roles;
 
+import java.sql.SQLException;
 import java.util.concurrent.CountDownLatch;
 
 public class ProfileViewTest {
@@ -36,11 +38,37 @@ public class ProfileViewTest {
 
             GroupManager groupManager = new GroupManager(groupRepo);
             UserManager userManager = new UserManager(userRepo);
-            //User found = userRepo.findByUsername("Anna");
-            userManager.createUser("Anna");
-            User Anna = userManager.findByUsername("Anna");
-            System.out.println(Anna);
-            groupManager.createGroup("Grupp 1", Anna);
+
+            User LarsOlof = userManager.findByUsername("Lars-Olof");
+            User Sverker = userManager.findByUsername("Sverker");
+
+            Group group = groupManager.createGroup("Testgrupp", LarsOlof);
+
+
+            Group loaded = groupManager.getGroup(group.getGroupCode());
+            System.out.println(loaded.getGroupCode().equals(group.getGroupCode())); // ska vara true
+            System.out.println(loaded.getMembers().size());
+
+            try {
+                groupManager.joinGroup(group.getGroupCode(), Sverker);
+            } catch (SQLException e) {
+                throw new RuntimeException(e);
+            }
+            System.out.println("2");
+
+            System.out.println("3");
+            try {
+                groupManager.updateRole(group.getGroupCode(), LarsOlof, Sverker, Roles.ADMIN);
+            } catch (SQLException e) {
+                throw new RuntimeException(e);
+            }
+            System.out.println("4");
+            try {
+                groupManager.leaveGroup(group.getGroupCode(), LarsOlof);
+            } catch (SQLException e) {
+                throw new RuntimeException(e);
+            }
+
 
             //System.out.println(userManager.findByUsername("Anna").getUserId());
 
@@ -74,14 +102,14 @@ public class ProfileViewTest {
 
             // Skapa controllern
             ProfileController controller =
-                    new ProfileController(Anna, groupManager, userManager);
+                    new ProfileController(LarsOlof, groupManager, userManager);
 
             // Hämta viewn från controllern
             Scene scene = new Scene(
                     controller.getProfileView().getView()
             );
             scene.getStylesheets().add(
-                    getClass().getResource("/css/theme.css").toExternalForm()
+                    getClass().getResource("/theme.css").toExternalForm()
             );
 
             // Skapa fönstret
