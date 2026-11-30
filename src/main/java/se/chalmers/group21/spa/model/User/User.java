@@ -29,18 +29,6 @@ public class User {
         this(UUID.randomUUID(), username);
     }
 
-    public void leaveGroup(Group group){
-        groups.remove(group);
-
-    }
-    public void joinGroup(Group group){
-        group.addMember(this);
-    }
-
-    public void createGroup(String groupname){
-        Group group = new Group(groupname, this);
-        groups.add(group);
-    }
     public String getUsername(){
         return username;
     }
