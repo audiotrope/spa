@@ -7,6 +7,7 @@ import se.chalmers.group21.spa.model.enums.Roles;
 import java.sql.SQLException;
 import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.UUID;
 
 public class GroupManager {
@@ -38,13 +39,23 @@ public class GroupManager {
 
     public void leaveGroup(UUID groupId, User user) throws SQLException {
         Group group = getGroup(groupId);
+        Map<User, Roles> rolesBefore = group.getMembers();
+
         group.removeMember(user);
         repo.removeMember(groupId, user);
+        for(User member : group.getMembers().keySet()){
+            if(!group.getMembers().get(member).equals(rolesBefore.get(member))){      //Kollar om rollen har uppdaterats
+                Roles newRole = group.getMembers().get(user);                         //
+                repo.changeRole(groupId, user, member, newRole);                      // om den har det så byter vi roll
+            }                                                                         // i repot också.
+        }
     }
 
     public void updateRole(UUID groupId, User userThatChanges, User userToChange, Roles role) throws SQLException{
         Group group = getGroup(groupId);
-        group.changeRole(userThatChanges, userToChange, role);
+        if (!group.changeRole(userThatChanges, userToChange, role)) {
+            throw new IllegalStateException("Only an admin can change roles");
+        }
         repo.changeRole(groupId, userThatChanges,userToChange, role);
     }
 
