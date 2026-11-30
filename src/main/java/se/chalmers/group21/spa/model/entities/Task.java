@@ -5,6 +5,7 @@ import se.chalmers.group21.spa.model.enums.TaskType;
 
 import java.time.LocalDate;
 import java.util.HashSet;
+import java.util.Objects;
 import java.util.Set;
 import java.util.UUID;
 
@@ -19,6 +20,8 @@ import java.util.UUID;
  * Methods genereated by AI: assignUser(UUID userId),
  * createPersonal(String title, String description, LocalDate deadline, UUID ownerId),
  *createGroup(String title, String description, LocalDate deadline, UUID boardId, UUID listId, Set<UUID> assignedUserIds)
+ * restore(UUID id, String title, String description, Status status, LocalDate deadline, TaskType type, UUID ownerId,
+ * UUID boardId, UUID listId, Set<UUID> assignedUserIds).
  * @author Thyra Öfverström
  */
 
@@ -35,16 +38,34 @@ public class Task {
     private final UUID ownerId;
 
     public Task(String title, String description, LocalDate deadline, TaskType type, UUID ownerId, UUID boardId, UUID listId){
-        this.id = UUID.randomUUID();
-        this.title = title;
+        this(UUID.randomUUID(), title, description, Status.TODO, deadline, type, ownerId, boardId, listId, Set.of());
+    }
+
+    private Task(UUID id, String title, String description, Status status, LocalDate deadline, TaskType type,
+                 UUID ownerId, UUID boardId, UUID listId, Set<UUID> assignedUserIds) {
+        this.id = id;
+        this.title = requireValidTitle(title);
         this.description = description;
-        this.status = Status.TODO;
+        this.status = status;
         this.deadline = deadline;
-        this.type  = type;
+        this.type = type;
         this.ownerId = ownerId;
         this.boardId = boardId;
         this.listId = listId;
         this.assignments = new HashSet<>();
+        for (UUID userId : assignedUserIds) {
+            this.assignments.add(new TaskAssignment(userId));
+        }
+    }
+
+    //AI
+    public static Task restore(UUID id, String title, String description, Status status, LocalDate deadline,
+                               TaskType type, UUID ownerId, UUID boardId, UUID listId, Set<UUID> assignedUserIds) {
+        Objects.requireNonNull(id, "id");
+        Objects.requireNonNull(status, "status");
+        Objects.requireNonNull(type, "type");
+        return new Task(id, title, description, status, deadline, type, ownerId, boardId, listId,
+                assignedUserIds == null ? Set.of() : assignedUserIds);
     }
 
     public void changeDescription(String description){
@@ -52,9 +73,18 @@ public class Task {
     }
 
     public void changeTitle(String title){
+        if (title == null || title.isBlank()) {
+            throw new IllegalArgumentException("Title cannot be empty");
+        }
         this.title = title;
     }
 
+    private static String requireValidTitle(String title){
+        if (title == null || title.isBlank()){
+            throw new IllegalArgumentException("Title cannot be empty");
+        }
+        return title;
+    }
     public void changeStatus(Status status){
         this.status = status;
     }
@@ -83,11 +113,16 @@ public class Task {
     }
 
     public boolean overDeadline(){
-        return deadline != null && !deadline.isAfter(LocalDate.now());
+        return !isDone() && deadline != null && !deadline.isAfter(LocalDate.now());
     }
 
     public boolean isDeadlineSoon(){
-        return deadline != null && deadline.isAfter(LocalDate.now()) && !deadline.isAfter(LocalDate.now().plusDays(3));
+        return !isDone() && deadline != null && deadline.isAfter(LocalDate.now())
+                && !deadline.isAfter(LocalDate.now().plusDays(3));
+    }
+
+    private boolean isDone(){
+        return status == Status.DONE;
     }
 
     public Set<TaskAssignment> getAssignments() {
@@ -100,12 +135,12 @@ public class Task {
     //AI
     public void assignUser(UUID userId){
        if (type != TaskType.GROUP){
-            throw new IllegalStateException(
+            throw new IllegalArgumentException(
                     "Only group tasks can have assignments"
             );
        }
        if (userId == null){
-           throw new IllegalStateException(
+           throw new IllegalArgumentException(
                    "User ID can not be null"
            );
        }

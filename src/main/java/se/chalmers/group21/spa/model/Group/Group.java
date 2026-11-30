@@ -1,20 +1,25 @@
 package se.chalmers.group21.spa.model.Group;
 
 import se.chalmers.group21.spa.model.User.User;
+import se.chalmers.group21.spa.model.enums.Roles;
 
 import java.util.HashMap;
+import java.util.Map;
 import java.util.UUID;
 
 public class Group {
     private final UUID groupId;
-    public String groupName;
-    public HashMap<User, Roles> members;
+    private String groupName;
+    private HashMap<User, Roles> members;
 
     public Group(String name, User creator){
         this.members = new HashMap<>();
         members.put(creator, Roles.ADMIN);
+
         this.groupId = UUID.randomUUID();
         this.groupName = name;
+
+        creator.addGroupToUser(this);
     }
     public Group(String name){
         this.members = new HashMap<>();
@@ -26,9 +31,14 @@ public class Group {
         return groupId;
     }
 
+    public String getGroupName(){
+        return groupName;
+    }
+
     public void addMember(User newMember){
         if (!members.containsKey(newMember)) {
             members.put(newMember, Roles.MEMBER);
+            newMember.addGroupToUser(this);
         }
 
     }
@@ -47,8 +57,11 @@ public class Group {
         members.remove(memberToRemove);
     }
 
-    public HashMap<User, Roles> getMembers(){
-        return members;
+    public Map<User, Roles> getMembers(){
+        System.out.println("OG MEMBERS" + members);
+        System.out.println("NEW MEMBERS" + Map.copyOf(members));
+        return Map.copyOf(members);
+
     }
 
     boolean isAdmin(User user){

@@ -26,7 +26,7 @@ public class UserRepoAPI implements UserRepository {
     public void saveUser(User user) {
         String json = gson.toJson(Map.of(
                 "id", user.getUserId().toString(),
-                "username", user.username));
+                "username", user.getUsername()));
         try {
             supabase.post("users", json);
         } catch (IOException e) {
@@ -46,6 +46,19 @@ public class UserRepoAPI implements UserRepository {
     public User findByUsername(String username) {
         String encoded = URLEncoder.encode(username, StandardCharsets.UTF_8);
         return findUser("users?username=eq." + encoded + "&select=id,username");
+    }
+
+    @Override
+    public void updateUsername(UUID userId, String newUsername) {
+        String json = gson.toJson(Map.of("username", newUsername));
+        try {
+            supabase.patch("users?id=eq." + userId, json);
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+            throw new RuntimeException(e);
+        }
     }
 
 

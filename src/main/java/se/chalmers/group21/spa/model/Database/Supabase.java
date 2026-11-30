@@ -1,16 +1,18 @@
 package se.chalmers.group21.spa.model.Database;
 
 import se.chalmers.group21.spa.model.Group.Group;
-import se.chalmers.group21.spa.model.Group.Roles;
+import se.chalmers.group21.spa.model.enums.Roles;
 import se.chalmers.group21.spa.model.Interfaces.GroupRepository;
 import se.chalmers.group21.spa.model.Interfaces.UserRepository;
 import se.chalmers.group21.spa.model.User.User;
 
+import java.util.HashMap;
+import java.util.List;
 import java.util.UUID;
 
 public class Supabase implements GroupRepository, UserRepository {
     @Override
-    public void save(Group group, User creator) {
+    public void save(Group group) {
 
     }
 
@@ -35,6 +37,11 @@ public class Supabase implements GroupRepository, UserRepository {
     }
 
     @Override
+    public HashMap<Group, String> findGroupsByUser(User user) {
+        return null;
+    }
+
+    @Override
     public User findUserById(UUID id) {
         return null;
     }
@@ -42,6 +49,11 @@ public class Supabase implements GroupRepository, UserRepository {
     @Override
     public User findByUsername(String username) {
         return null;
+    }
+
+    @Override
+    public void updateUsername(UUID user, String newUsername) {
+
     }
 
     @Override

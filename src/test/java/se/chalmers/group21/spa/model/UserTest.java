@@ -11,7 +11,7 @@ public class UserTest {
     @Test
     void constructorSetsUsername() {
         User user = new User("anna");
-        assertEquals("anna", user.username);
+        assertEquals("anna", user.getUsername());
     }
 
     @Test
@@ -26,5 +26,11 @@ public class UserTest {
         User a = new User("a");
         User b = new User("b");
         assertNotEquals(a, b);
+    }
+    @Test
+    void changeUsername(){
+        User a = new User("a");
+        a.changeUsername("b");
+        assertEquals("b", a.getUsername());
     }
 }
