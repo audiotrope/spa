@@ -7,6 +7,7 @@ import javafx.scene.layout.HBox;
 import javafx.scene.layout.StackPane;
 import javafx.stage.Stage;
 import se.chalmers.group21.spa.controller.ToDoController.TaskCardController;
+import se.chalmers.group21.spa.controller.ToDoController.TaskDetailController;
 import se.chalmers.group21.spa.controller.ToDoController.TaskListController;
 import se.chalmers.group21.spa.model.Group.Group;
 import se.chalmers.group21.spa.model.Interfaces.BoardRepository;
@@ -47,10 +48,14 @@ public class TaskListPreviewApp extends Application {
                 LocalDate.now().minusDays(1), board.getId(), ongoing.getId(), null);
 
         StackPane overlayHost = new StackPane();
-        TaskCardController cardController = new TaskCardController(taskManager, overlayHost, group);
-        TaskListController listController = new TaskListController(taskManager, cardController);
+        TaskDetailController detailController = new TaskDetailController(taskManager, overlayHost, group);
+        TaskCardController cardController = new TaskCardController(detailController);
+        TaskListController listController = new TaskListController(taskManager, cardController, detailController);
 
-        HBox lists = new HBox(20, listController.createView(ongoing), listController.createView(todo));
+        HBox lists = new HBox(20,
+                listController.createView(board.getId(), ongoing),
+                listController.createView(board.getId(), todo));
+
         lists.setPadding(new Insets(20));
         lists.getStyleClass().add("board-background");
         overlayHost.getChildren().add(lists);

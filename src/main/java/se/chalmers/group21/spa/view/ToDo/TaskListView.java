@@ -33,10 +33,19 @@ public class TaskListView extends VBox {
 
     public void setCards(List<TaskCardView> cards) {
         cardBox.getChildren().setAll(cards);
-        countLabel.setText(String.valueOf(cards.size()));
-        boolean empty = cards.isEmpty();
-        emptyLabel.setVisible(empty);
-        scrollPane.setVisible(!empty);
+        updateState();
+    }
+
+    public void addCard(TaskCardView card) {
+        cardBox.getChildren().add(card);
+        updateState();
+    }
+
+    private void updateState() {
+        int count = cardBox.getChildren().size();
+        countLabel.setText(String.valueOf(count));
+        emptyLabel.setVisible(count == 0);
+        scrollPane.setVisible(count > 0);
     }
 
     public void setOnAddClicked(Runnable onAddClicked) {

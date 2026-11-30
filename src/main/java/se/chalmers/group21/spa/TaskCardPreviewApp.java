@@ -7,6 +7,7 @@ import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
 import se.chalmers.group21.spa.controller.ToDoController.TaskCardController;
+import se.chalmers.group21.spa.controller.ToDoController.TaskDetailController;
 import se.chalmers.group21.spa.model.Group.Group;
 import se.chalmers.group21.spa.model.Interfaces.BoardRepository;
 import se.chalmers.group21.spa.model.Interfaces.TaskRepository;
@@ -57,8 +58,7 @@ public class TaskCardPreviewApp extends Application {
         content.getStyleClass().add("board-background");
         StackPane overlayHost = new StackPane(content);
 
-        TaskCardController controller = new TaskCardController(taskManager, overlayHost, group);
-
+        TaskCardController controller = new TaskCardController(new TaskDetailController(taskManager, overlayHost, group));
         TaskCardView card = controller.createView(taskPersonal);
         card.setMaxWidth(300);
         content.getChildren().add(card);
