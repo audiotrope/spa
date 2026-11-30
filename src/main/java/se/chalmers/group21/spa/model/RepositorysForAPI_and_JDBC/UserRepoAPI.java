@@ -48,6 +48,19 @@ public class UserRepoAPI implements UserRepository {
         return findUser("users?username=eq." + encoded + "&select=id,username");
     }
 
+    @Override
+    public void updateUsername(UUID userId, String newUsername) {
+        String json = gson.toJson(Map.of("username", newUsername));
+        try {
+            supabase.patch("users?id=eq." + userId, json);
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+            throw new RuntimeException(e);
+        }
+    }
+
 
     private User findUser(String path) {
         try {

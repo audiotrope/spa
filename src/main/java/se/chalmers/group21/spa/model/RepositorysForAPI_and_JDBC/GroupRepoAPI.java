@@ -134,19 +134,14 @@ public class GroupRepoAPI implements GroupRepository {
     @Override
     public HashMap<Group, String> findGroupsByUser(User user) {
         HashMap<UUID, String> groupIds = findGroupsIdByUser(user);
+        HashMap<Group, String> groupsAndRole = new HashMap<>();
 
-        HashMap<Group,String> groupsAndRole = new HashMap<>();
-
-        for (UUID groupId : groupIds.keySet()) {
-            Group group = findGroupById(groupId);
-
-
+        for (Map.Entry<UUID, String> entry : groupIds.entrySet()) {
+            Group group = findGroupById(entry.getKey());
             if (group != null) {
-                String role = group.getMembers().get(user).toString();
-                groupsAndRole.put(group,role);
+                groupsAndRole.put(group, entry.getValue());
             }
         }
-
         return groupsAndRole;
     }
 }

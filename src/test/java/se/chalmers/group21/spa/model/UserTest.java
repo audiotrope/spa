@@ -27,4 +27,10 @@ public class UserTest {
         User b = new User("b");
         assertNotEquals(a, b);
     }
+    @Test
+    void changeUsername(){
+        User a = new User("a");
+        a.changeUsername("b");
+        assertEquals("b", a.getUsername());
+    }
 }
