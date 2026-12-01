@@ -1,6 +1,6 @@
 package se.chalmers.group21.spa.view.ToDo;
 
-import se.chalmers.group21.spa.model.enums.DeadlineState;
+import se.chalmers.group21.spa.view.enums.DeadlineState;
 
 import java.time.LocalDate;
 import java.util.UUID;

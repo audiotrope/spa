@@ -1,0 +1,64 @@
+package se.chalmers.group21.spa.controller;
+
+import javafx.scene.Node;
+import javafx.scene.layout.Region;
+import se.chalmers.group21.spa.controller.ToDoController.BoardController;
+import se.chalmers.group21.spa.model.Group.Group;
+import se.chalmers.group21.spa.model.ManagerTodo.BoardManager;
+import se.chalmers.group21.spa.model.entities.Board;
+import se.chalmers.group21.spa.view.ToDo.BoardView;
+import se.chalmers.group21.spa.view.GroupPageView;
+import se.chalmers.group21.spa.view.GroupPageViewModel;
+import se.chalmers.group21.spa.view.enums.GroupTab;
+import se.chalmers.group21.spa.view.SectionView;
+
+import java.util.EnumMap;
+import java.util.Map;
+import java.util.function.Function;
+
+/**
+ * Connects a group to its page. It decides what each tab shows. The To do's tab shows the group's board, and the
+ * other tabs show a placeholder until the code that owns them registers its content with registerTab, so a new tab
+ * does not require any change here.
+ * @author Thyra Öfverström
+ */
+public class GroupPageController {
+    private final BoardManager boardManager;
+    private final BoardController boardController;
+    private final Map<GroupTab, Function<Group, Node>> tabContent = new EnumMap<>(GroupTab.class);
+
+    public GroupPageController(BoardManager boardManager, BoardController boardController) {
+        this.boardManager = boardManager;
+        this.boardController = boardController;
+
+        registerTab(GroupTab.TODOS, this::createTodoSection);
+        registerTab(GroupTab.SCHEDULE, group -> placeholder("Schedule"));
+        registerTab(GroupTab.FILES, group -> placeholder("Files"));
+    }
+
+    public void registerTab(GroupTab tab, Function<Group, Node> content) {
+        tabContent.put(tab, content);
+    }
+
+    public GroupPageView createView(Group group, Runnable onBackClicked) {
+        GroupPageView view = new GroupPageView(new GroupPageViewModel(group.getGroupName()));
+        view.setOnTabSelected(tab -> show(view, tab, group));
+        view.setOnBackClicked(onBackClicked);
+        show(view, GroupTab.TODOS, group);
+        return view;
+    }
+
+    private void show(GroupPageView view, GroupTab tab, Group group) {
+        view.showTab(tab, tabContent.get(tab).apply(group));
+    }
+
+    private Node createTodoSection(Group group) {
+        Board board = boardManager.getBoardByGroupId(group.getGroupCode());
+        BoardView boardView = boardController.createView(board.getId());
+        return new SectionView("To do's", "Here can you see all the To do's for the group", boardView);
+    }
+
+    private Node placeholder(String title) {
+        return new SectionView(title, "Coming soon", new Region());
+    }
+}
