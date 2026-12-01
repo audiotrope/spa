@@ -1,5 +1,7 @@
 package se.chalmers.group21.spa.controller.ProfilePageControllers;
 
+import javafx.scene.Node;
+import se.chalmers.group21.spa.controller.Controller;
 import se.chalmers.group21.spa.model.Group.Group;
 import se.chalmers.group21.spa.model.Group.GroupManager;
 import se.chalmers.group21.spa.model.Interfaces.GroupRepository;
@@ -14,12 +16,12 @@ import java.util.Map;
  * @author Carl Juréus
  */
 
-public class GroupDetailsController {
+public class GroupDetailsController implements Controller {
     private GroupsView view;
     private User user;
     private GroupManager manager;
 
-    public GroupDetailsController(User user,  GroupsView view, GroupManager manager){
+    public GroupDetailsController(User user,  GroupsView view, GroupManager manager) {
 
         this.view = view;
         this.user = user;
@@ -35,5 +37,10 @@ public class GroupDetailsController {
             view.setGroupDetails(group.getGroupName(),role);
         }
 
+    }
+
+    @Override
+    public Node getView() {
+        return view;
     }
 }

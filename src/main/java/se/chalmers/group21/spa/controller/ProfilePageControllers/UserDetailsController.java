@@ -1,5 +1,7 @@
 package se.chalmers.group21.spa.controller.ProfilePageControllers;
 
+import javafx.scene.Node;
+import se.chalmers.group21.spa.controller.Controller;
 import se.chalmers.group21.spa.model.User.User;
 import se.chalmers.group21.spa.view.UserDetailsView;
 
@@ -14,7 +16,7 @@ import se.chalmers.group21.spa.view.UserDetailsView;
  *
  */
 
-public class UserDetailsController {
+public class UserDetailsController implements Controller {
     private User user;
     private UserDetailsView view;
 
@@ -35,4 +37,8 @@ public class UserDetailsController {
 
     }
 
+    @Override
+    public Node getView() {
+        return view;
+    }
 }
