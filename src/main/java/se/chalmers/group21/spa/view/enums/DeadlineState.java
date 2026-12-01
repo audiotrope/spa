@@ -1,4 +1,4 @@
-package se.chalmers.group21.spa.model.enums;
+package se.chalmers.group21.spa.view.enums;
 
 public enum DeadlineState {
     NONE,

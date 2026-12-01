@@ -1,5 +1,7 @@
 package se.chalmers.group21.spa.controller.ToDoController;
 
+import javafx.scene.Node;
+import se.chalmers.group21.spa.controller.Controller;
 import se.chalmers.group21.spa.model.ManagerTodo.BoardManager;
 import se.chalmers.group21.spa.model.entities.TaskList;
 import se.chalmers.group21.spa.view.ToDo.BoardView;
@@ -17,13 +19,15 @@ import java.util.UUID;
  * @author Thyra Öfverström
  */
 
-public class BoardController {
+public class BoardController implements Controller {
     private final BoardManager boardManager;
     private final TaskListController taskListController;
+    private BoardView view;
 
     public BoardController(BoardManager boardManager, TaskListController taskListController) {
         this.boardManager = boardManager;
         this.taskListController = taskListController;
+        this.view = new BoardView();
     }
 
     public BoardView createView(UUID boardId) {
@@ -33,8 +37,6 @@ public class BoardController {
             listViews.put(listId, taskListController.createView(boardId, taskList,
                     taskId -> moveTask(boardId, taskId, listId, listViews)));
         }
-
-        BoardView view = new BoardView();
         view.setLists(List.copyOf(listViews.values()));
         return view;
     }
@@ -42,5 +44,10 @@ public class BoardController {
     private void moveTask(UUID boardId, UUID taskId, UUID targetListId, Map<UUID, TaskListView> listViews) {
         boardManager.moveTask(boardId, taskId, targetListId);
         listViews.forEach(taskListController::refresh);
+    }
+
+    @Override
+    public Node getView() {
+        return view;
     }
 }

@@ -163,3 +163,47 @@
     -fx-border-width: 2;
     -fx-border-radius: 20;
 }
+
+.back-link {
+    -fx-background-color: transparent;
+    -fx-text-fill: #6B6585;
+    -fx-font-size: 13px;
+    -fx-padding: 0;
+    -fx-cursor: hand;
+}
+
+.page-title {
+    -fx-font-family: "Georgia";
+    -fx-font-size: 36px;
+    -fx-text-fill: #2A2347;
+}
+
+.tab-button {
+    -fx-background-color: white;
+    -fx-background-radius: 8;
+    -fx-border-color: #E8E0F7;
+    -fx-border-radius: 8;
+    -fx-text-fill: #6B6585;
+    -fx-font-size: 14px;
+    -fx-min-width: 130;
+    -fx-padding: 12 24 12 24;
+    -fx-cursor: hand;
+}
+
+.tab-button.tab-selected {
+    -fx-background-color: #6B46A8;
+    -fx-border-color: #6B46A8;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+}
+
+.section-title {
+    -fx-font-family: "Georgia";
+    -fx-font-size: 28px;
+    -fx-text-fill: #6B46A8;
+}
+
+.section-description {
+    -fx-font-size: 13px;
+    -fx-text-fill: #6B6585;
+}

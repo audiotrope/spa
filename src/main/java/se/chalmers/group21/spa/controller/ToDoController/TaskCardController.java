@@ -1,16 +1,10 @@
 package se.chalmers.group21.spa.controller.ToDoController;
 
-import javafx.scene.layout.StackPane;
-import se.chalmers.group21.spa.model.Group.Group;
-import se.chalmers.group21.spa.model.ManagerTodo.TaskManager;
+import javafx.scene.Node;
+import se.chalmers.group21.spa.controller.Controller;
 import se.chalmers.group21.spa.model.entities.Task;
-import se.chalmers.group21.spa.model.entities.TaskAssignment;
-import se.chalmers.group21.spa.model.enums.DeadlineState;
-import se.chalmers.group21.spa.model.enums.TaskType;
+import se.chalmers.group21.spa.view.enums.DeadlineState;
 import se.chalmers.group21.spa.view.ToDo.*;
-
-import java.util.*;
-import java.util.stream.Collectors;
 
 /**
  * The structure of this file was originally created by AI as a mockup. It has afterwards been changed by me to fit
@@ -18,7 +12,7 @@ import java.util.stream.Collectors;
  *
  * @author Thyra Öfverström
  */
-public class TaskCardController {
+public class TaskCardController implements Controller {
     private final TaskDetailController taskDetailController;
 
     public TaskCardController(TaskDetailController taskDetailController) {
@@ -60,5 +54,10 @@ public class TaskCardController {
             return DeadlineState.SOON;
         }
         return DeadlineState.NORMAL;
+    }
+
+    @Override
+    public Node getView() {
+        return null;
     }
 }
