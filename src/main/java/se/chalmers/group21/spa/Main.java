@@ -6,7 +6,8 @@ import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.StackPane;
 import javafx.stage.Stage;
 import se.chalmers.group21.spa.controller.GroupPageController;
-import se.chalmers.group21.spa.controller.HomePageController;
+import se.chalmers.group21.spa.view.HomePageController;
+import se.chalmers.group21.spa.view.HomePageView;
 import se.chalmers.group21.spa.controller.NavigationController;
 import se.chalmers.group21.spa.controller.ProfilePageControllers.ProfileController;
 import se.chalmers.group21.spa.controller.SignInController;
@@ -70,20 +71,25 @@ public class Main {
             Group group = groupManager.createGroup("Demo group", loggedInUser);
             boardManager.createBoard(group.getGroupCode());
 
-            var details = new TaskDetailController(taskManager, overlayHost, group);
-            var cards = new TaskCardController(details);
-            var lists = new TaskListController(taskManager, cards, details);
-            var board = new BoardController(boardManager, lists);
-
-            // User profile link
             header.setOnProfile(() -> navigation.navigateTo(
                     new ProfileController(loggedInUser, groupManager, userManager)
             ));
 
-            var page = new GroupPageController(boardManager, board);
-            var groupView = page.createView(group, () -> navigation.navigateTo(new HomePageController()));
-            groupView.getStyleClass().add("board-background");
-            navigation.navigateTo(page);
+            // Used AI for help in creating this
+            HomePageView homeView = new HomePageView(false);
+            HomePageController home = new HomePageController(
+                    loggedInUser, groupManager, homeView, selectedGroup -> {
+                var details = new TaskDetailController(taskManager, overlayHost, selectedGroup);
+                var cards = new TaskCardController(details);
+                var lists = new TaskListController(taskManager, cards, details);
+                var board = new BoardController(boardManager, lists);
+                var page = new GroupPageController(boardManager, board);
+                var groupView = page.createView(selectedGroup,
+                        () -> navigation.navigateTo(() -> homeView));
+                groupView.getStyleClass().add("board-background");
+                navigation.navigateTo(page);
+            });
+            navigation.navigateTo(home);
         }));
 
         Stage stage = new Stage();
