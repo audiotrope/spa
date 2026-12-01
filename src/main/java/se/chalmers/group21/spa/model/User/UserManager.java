@@ -12,10 +12,11 @@ public class UserManager {
         this.repo = repo;
     }
     public User createUser(String username){
-        if (repo.findByUsername(username) != null) {
+        String trimmed = username.trim();
+        if (repo.findByUsername(trimmed) != null) {
             throw new IllegalStateException("Användarnamnet är upptaget");
         }
-        User user = new User(username);
+        User user = new User(trimmed);
         repo.saveUser(user);
         return user;
     }
@@ -24,11 +25,12 @@ public class UserManager {
         if (user == null) {
             throw new IllegalArgumentException("Användaren finns inte");
         }
+
         if (newName == null || newName.isBlank()) {
             throw new IllegalArgumentException("Användarnamnet får inte vara tomt");
         }
         String trimmed = newName.trim();
-        if (repo.findByUsername(newName) != null ){
+        if (repo.findByUsername(trimmed) != null ){
             throw  new IllegalArgumentException("Användarnamnet är upptaget");
         }
         repo.updateUsername(id, trimmed);

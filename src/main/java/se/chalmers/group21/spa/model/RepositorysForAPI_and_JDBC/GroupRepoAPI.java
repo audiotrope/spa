@@ -78,13 +78,29 @@ public class GroupRepoAPI implements GroupRepository {
     //Skapar ny grupp i minnet med information från databasen
     public Group findGroupById(UUID id) {
         try {
+            //Hämtar gruppen från Supabase
             String body = supabase.get("groups?id=eq." + id + "&select=id,name");
             JsonArray rows = JsonParser.parseString(body).getAsJsonArray();
             if (rows.isEmpty()) {
                 return null;
             }
             JsonObject row = rows.get(0).getAsJsonObject();
-            return new Group(row.get("name").getAsString());
+            Group group =new Group(UUID.fromString(row.get("id").getAsString()),row.get("name").getAsString());
+
+            //Hämtar medlemmarna i supabase
+            String memberBody = supabase.get(
+                    "group_members?group_id=eq." + id + "&select=user_id,username,role");
+            for (JsonElement el : JsonParser.parseString(memberBody).getAsJsonArray()) {
+                JsonObject m = el.getAsJsonObject();
+                User user = new User(
+                        UUID.fromString(m.get("user_id").getAsString()),
+                        m.get("username").getAsString());
+                Roles role = Roles.valueOf(m.get("role").getAsString().toUpperCase());
+                group.loadMember(user, role);
+            }
+            return group;
+
+
         } catch (IOException | InterruptedException e) {
             throw new RuntimeException(e);
         }
@@ -93,7 +109,7 @@ public class GroupRepoAPI implements GroupRepository {
     @Override
     public void changeRole(UUID groupId, User userThatChanges, User userToChange, Roles role)
             throws SQLException {
-        String json = gson.toJson(Map.of("role", role.name()));
+        String json = gson.toJson(Map.of("role", role.name().toLowerCase()));
         try {
             supabase.patch("group_members?group_id=eq." + groupId
                     + "&user_id=eq." + userToChange.getUserId(), json);

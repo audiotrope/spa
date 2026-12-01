@@ -43,6 +43,9 @@ public class GroupsView extends VBox {
         getChildren().addAll(groupsLabel, scrollPane);
 
     }
+    public void clearGroups() {
+        groupBox.getChildren().clear();
+    }
 
     public void setGroupDetails(String groupName, String role){
         Label group = new Label(groupName);
