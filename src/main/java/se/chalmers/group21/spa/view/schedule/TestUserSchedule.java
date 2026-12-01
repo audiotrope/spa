@@ -1,7 +1,9 @@
 package se.chalmers.group21.spa.view.schedule;
 
-import java.time.LocalDateTime;
+import java.time.DayOfWeek;
+import java.time.LocalDate;
 import java.util.ArrayList;
+import java.time.temporal.WeekFields;
 
 import javafx.application.Application;
 import javafx.scene.Scene;
@@ -18,30 +20,47 @@ public class TestUserSchedule {
     public static class TestApp extends Application {
         @Override
         public void start(Stage stage) {
-
-            // AI-genererad (Claude): påhittade events för att testa vyn
-            ArrayList<Event> testEvents = new ArrayList<>();
-
-            testEvents.add(new Event(
-                    LocalDateTime.of(2026, 11, 30, 9, 0), // start: måndag 09:00
-                    LocalDateTime.of(2026, 11, 30, 10, 30), // slut: måndag 10:30
-                    "Föreläsning", "Plugg", new ArrayList<>()));
-
-            testEvents.add(new Event(
-                    LocalDateTime.of(2026, 12, 1, 13, 0), // tisdag 13:00
-                    LocalDateTime.of(2026, 12, 1, 15, 0), // tisdag 15:00
-                    "Grupparbete", "Plugg", new ArrayList<>()));
-
-            testEvents.add(new Event(
-                    LocalDateTime.of(2026, 12, 3, 7, 0), // torsdag 07:00
-                    LocalDateTime.of(2026, 12, 3, 8, 30), // torsdag 08:30
-                    "Gym", "Träning", new ArrayList<>()));
-
-            UserScheduleview view = new UserScheduleview(testEvents);
+            UserScheduleview view = new UserScheduleview(createTestEvents());
 
             stage.setTitle("UserScheduleview");
             stage.setScene(new Scene(view.createView(), 800, 600));
             stage.show();
+        }
+
+        // AI-genererad (Claude): testevents för förra, denna och de två kommande
+        // veckorna
+        private ArrayList<Event> createTestEvents() {
+            ArrayList<Event> events = new ArrayList<>();
+            LocalDate thisMonday = LocalDate.now().with(DayOfWeek.MONDAY);
+
+            for (int week = -1; week <= 2; week++) {
+                LocalDate monday = thisMonday.plusWeeks(week);
+                String w = " v" + monday.get(WeekFields.ISO.weekOfWeekBasedYear());
+
+                events.add(event(monday, 9, 0, 10, 30, "Föreläsning" + w, "Plugg"));
+                events.add(event(monday.plusDays(1), 13, 0, 15, 0, "Grupparbete" + w, "Plugg"));
+                events.add(event(monday.plusDays(2), 10, 0, 10, 30, "Möte" + w, "Projekt")); // bara 30 min
+                events.add(event(monday.plusDays(3), 7, 0, 8, 30, "Gym" + w, "Träning"));
+                events.add(event(monday.plusDays(4), 16, 0, 18, 0, "Fika" + w, "Socialt"));
+
+                // hamnar på olika dagar varje vecka, så att man ser skillnad när man bläddrar
+                events.add(event(monday.plusDays(Math.floorMod(week, 5)), 11, 0, 12, 0, "Extra" + w, "Övrigt"));
+            }
+
+            // kantfall i den här veckan
+            events.add(event(thisMonday.plusDays(2), 6, 0, 7, 30, "Tidig morgon", "Test")); // börjar före 07, ska inte
+                                                                                            // synas
+            events.add(event(thisMonday.plusDays(4), 18, 0, 20, 0, "Sen kväll", "Test")); // ska klippas vid 19:00
+            events.add(event(thisMonday.plusDays(5), 10, 0, 12, 0, "Lördag", "Test")); // helg, ska inte synas
+
+            return events;
+        }
+
+        // AI-genererad (Claude): hjälpmetod så att varje event blir en kort rad
+        private Event event(LocalDate date, int startHour, int startMinute,
+                int endHour, int endMinute, String name, String activity) {
+            return new Event(date.atTime(startHour, startMinute), date.atTime(endHour, endMinute),
+                    name, activity, new ArrayList<>());
         }
     }
 }
