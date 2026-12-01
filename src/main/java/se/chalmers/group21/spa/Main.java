@@ -1,34 +1,39 @@
 package se.chalmers.group21.spa;
 
-
 import javafx.application.Platform;
 import javafx.scene.Scene;
-import javafx.scene.control.Label;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.StackPane;
 import javafx.stage.Stage;
+import se.chalmers.group21.spa.controller.GroupPageController;
 import se.chalmers.group21.spa.controller.HomePageController;
 import se.chalmers.group21.spa.controller.NavigationController;
-import se.chalmers.group21.spa.controller.ProfilePageControllers.GroupDetailsController;
+import se.chalmers.group21.spa.controller.ProfilePageControllers.ProfileController;
 import se.chalmers.group21.spa.controller.SignInController;
-import se.chalmers.group21.spa.model.Database.SupabaseClient;
+import se.chalmers.group21.spa.controller.ToDoController.BoardController;
+import se.chalmers.group21.spa.controller.ToDoController.TaskCardController;
+import se.chalmers.group21.spa.controller.ToDoController.TaskDetailController;
+import se.chalmers.group21.spa.controller.ToDoController.TaskListController;
 import se.chalmers.group21.spa.model.Group.Group;
+import se.chalmers.group21.spa.model.Group.GroupManager;
+import se.chalmers.group21.spa.model.Interfaces.BoardRepository;
 import se.chalmers.group21.spa.model.Interfaces.GroupRepository;
+import se.chalmers.group21.spa.model.Interfaces.TaskRepository;
 import se.chalmers.group21.spa.model.Interfaces.UserRepository;
-import se.chalmers.group21.spa.model.RepositorysForAPI_and_JDBC.GroupRepoAPI;
-import se.chalmers.group21.spa.model.RepositorysForAPI_and_JDBC.UserRepoAPI;
+import se.chalmers.group21.spa.model.ManagerTodo.BoardManager;
+import se.chalmers.group21.spa.model.ManagerTodo.TaskManager;
+import se.chalmers.group21.spa.model.Memory.InMemoryBoard;
+import se.chalmers.group21.spa.model.Memory.InMemoryTask;
+import se.chalmers.group21.spa.model.Memory.InMemoryGroupRepo;
+import se.chalmers.group21.spa.model.Memory.InMemoryUserRepository;
+import se.chalmers.group21.spa.model.User.UserManager;
 import se.chalmers.group21.spa.model.User.User;
 import se.chalmers.group21.spa.service.AuthService;
 import se.chalmers.group21.spa.service.Session;
 import se.chalmers.group21.spa.service.SignInException;
 import se.chalmers.group21.spa.view.HeaderView;
-import se.chalmers.group21.spa.view.HomePageView;
-import se.chalmers.group21.spa.view.ScheduleView;
 
 import java.time.Instant;
-import java.util.UUID;
-
-
 
 public class Main {
     public static void main(String[] args) {
@@ -45,17 +50,49 @@ public class Main {
         };
 
         BorderPane root = new BorderPane();
-        root.setTop(new HeaderView());
+        HeaderView header = new HeaderView();
+        root.setTop(header);
 
         NavigationController navigation = new NavigationController(root);
 
+        TaskRepository taskRepository = new InMemoryTask();
+        BoardRepository boardRepository = new InMemoryBoard();
+        BoardManager boardManager = new BoardManager(taskRepository, boardRepository);
+        TaskManager taskManager = new TaskManager(taskRepository, boardRepository);
+        StackPane overlayHost = new StackPane(root);
+        UserRepository userRepository = new InMemoryUserRepository();
+        UserManager userManager = new UserManager(userRepository);
+        GroupRepository groupRepository = new InMemoryGroupRepo(userRepository);
+        GroupManager groupManager = new GroupManager(groupRepository);
+
         navigation.navigateTo(new SignInController(demoAuth, session -> {
-            navigation.navigateTo(new HomePageController());
+            User loggedInUser = userManager.createUser(session.userEmail());
+            Group group = groupManager.createGroup("Demo group", loggedInUser);
+            boardManager.createBoard(group.getGroupCode());
+
+            var details = new TaskDetailController(taskManager, overlayHost, group);
+            var cards = new TaskCardController(details);
+            var lists = new TaskListController(taskManager, cards, details);
+            var board = new BoardController(boardManager, lists);
+
+            // User profile link
+            header.setOnProfile(() -> navigation.navigateTo(
+                    new ProfileController(loggedInUser, groupManager, userManager)
+            ));
+
+            var page = new GroupPageController(boardManager, board);
+            var groupView = page.createView(group, () -> navigation.navigateTo(new HomePageController()));
+            groupView.getStyleClass().add("board-background");
+            navigation.navigateTo(page);
         }));
 
         Stage stage = new Stage();
         stage.setTitle("Sign-in preview");
-        stage.setScene(new Scene(root, 1000, 620));
+        Scene scene = new Scene(overlayHost, 1000, 620);
+        scene.getStylesheets().add(
+                Main.class.getResource("/view/taskboard.css").toExternalForm()
+        );
+        stage.setScene(scene);
         stage.show();
     }
 }
