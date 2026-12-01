@@ -44,7 +44,41 @@
     -fx-text-fill: #756B85;
 }
 
-/* -- Details -- */
+/* -- HomePage -- */
+
+.group-box {
+    -fx-background-color: #9A78D0;
+    -fx-padding: 20px;
+    -fx-spacing: 10px;
+    -fx-background-radius: 10px;
+}
+.page-title {
+    -fx-font-size: 32px;
+    -fx-text-fill: black;
+    -fx-underline: true;
+}
+
+.pill-button {
+    -fx-background-color: #7546B5;
+    -fx-text-fill: white;
+    -fx-font-size: 20px;
+    -fx-background-radius: 30;
+    -fx-padding: 10 30 10 30;
+    -fx-cursor: hand;
+}
+
+.group-row {
+    -fx-border-color: #bbbbbb;
+    -fx-border-width: 1;
+    -fx-padding: 10 30 10 30;
+    -fx-background-color: #E9E0F9;
+}
+
+.group-row-name {
+    -fx-font-size: 20px;
+    -fx-text-fill: black;
+}
+
 
 /* Main profile box - lavender */
 .profile-details {
@@ -115,7 +149,6 @@
 .groups-scroll .scroll-bar:vertical {
     -fx-background-color: transparent;
     -fx-pref-width: 8px;
-
     -fx-padding: 2px;
 }
 

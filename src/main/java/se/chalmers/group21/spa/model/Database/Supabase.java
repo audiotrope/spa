@@ -1,5 +1,11 @@
 package se.chalmers.group21.spa.model.Database;
+/**
+ * Probably to be deleted
+ * @author Carl Juréus
+ */
 
+
+/*
 import se.chalmers.group21.spa.model.Group.Group;
 import se.chalmers.group21.spa.model.enums.Roles;
 import se.chalmers.group21.spa.model.Interfaces.GroupRepository;
@@ -62,3 +68,6 @@ public class Supabase implements GroupRepository, UserRepository {
     }
 
 }
+
+
+ */
