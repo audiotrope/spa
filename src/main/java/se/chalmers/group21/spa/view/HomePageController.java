@@ -1,5 +1,6 @@
 package se.chalmers.group21.spa.view;
 
+import javafx.scene.control.TextInputDialog;
 import se.chalmers.group21.spa.model.Group.Group;
 import se.chalmers.group21.spa.model.Group.GroupManager;
 import se.chalmers.group21.spa.model.User.User;
@@ -18,9 +19,19 @@ public class HomePageController {
         this.view = view;
         this.onGoTo = onGoTo;
 
-        view.getCreateGroup().setOnAction(e -> System.out.println("Create group(TODO)"));
+        view.getCreateGroup().setOnAction(e -> {
+            TextInputDialog input = new TextInputDialog();
+
+            input.setTitle("Create group");
+            input.setContentText("My group");
+            String groupname = String.valueOf(input.showAndWait());
+            manager.createGroup(groupname, user);
+            updateView();
+        });
         updateView();
     }
+
+
 
     public void updateView(){
         view.clearGroups();
