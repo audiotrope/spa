@@ -24,14 +24,16 @@ import java.util.function.Function;
  * does not require any change here.
  * @author Thyra Öfverström
  */
-public class GroupPageController {
+public class GroupPageController implements Controller{
     private final BoardManager boardManager;
     private final BoardController boardController;
     private final Map<GroupTab, Function<Group, Node>> tabContent = new EnumMap<>(GroupTab.class);
+    private GroupPageView view;
 
     public GroupPageController(BoardManager boardManager, BoardController boardController) {
         this.boardManager = boardManager;
         this.boardController = boardController;
+        this.view = null;
 
         registerTab(GroupTab.TODOS, this::createTodoSection);
         registerTab(GroupTab.SCHEDULE, group -> placeholder("Schedule")); // Ändra här för att lägga in schema på samma sätt som tasks
@@ -43,7 +45,7 @@ public class GroupPageController {
     }
 
     public GroupPageView createView(Group group, Runnable onBackClicked) {
-        GroupPageView view = new GroupPageView(new GroupPageViewModel(group.getGroupName()));
+        view = new GroupPageView(new GroupPageViewModel(group.getGroupName()));
         view.setOnTabSelected(tab -> show(view, tab, group));
         view.setOnBackClicked(onBackClicked);
         show(view, GroupTab.TODOS, group);
@@ -63,5 +65,10 @@ public class GroupPageController {
 
     private Node placeholder(String title) {
         return new SectionView(title, "Coming soon", new Region());
+    }
+
+    @Override
+    public Node getView() {
+        return view;
     }
 }
