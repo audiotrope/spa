@@ -7,7 +7,7 @@ import se.chalmers.group21.spa.model.User.User;
 import java.util.Map;
 import java.util.function.Consumer;
 
-public class HomePageController {
+public class HomePageController implements se.chalmers.group21.spa.controller.Controller {
     private final User user;
     private final GroupManager manager;
     private final HomePageView view;
@@ -29,6 +29,7 @@ public class HomePageController {
         }
 
     }
+    @Override
     public HomePageView getView() {
         return view;
     }
