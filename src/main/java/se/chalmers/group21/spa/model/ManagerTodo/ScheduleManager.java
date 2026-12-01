@@ -1,0 +1,20 @@
+package se.chalmers.group21.spa.model.ManagerTodo;
+
+import se.chalmers.group21.spa.model.schedule.GroupSchedule;
+
+import java.util.HashMap;
+import java.util.Map;
+import java.util.UUID;
+
+public class ScheduleManager {
+
+    private final Map<UUID, GroupSchedule> groupSchedules = new HashMap<>();
+
+    public void addGroupSchedule(GroupSchedule groupSchedule) {
+        groupSchedules.put(groupSchedule.getGroupId(), groupSchedule);
+    }
+
+    public GroupSchedule getGroupScheduleByGroupId(UUID groupId) {
+        return groupSchedules.get(groupId);
+    }
+}
