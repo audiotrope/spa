@@ -4,6 +4,18 @@ import se.chalmers.group21.spa.model.User.User;
 import se.chalmers.group21.spa.model.User.UserManager;
 import se.chalmers.group21.spa.view.SettingsView;
 
+/**
+ * Controller for the settings view.
+ *
+ * The SettingsController controls the view based on the information from the model.
+ * The user is able to change its username. The controller connects the input from the text-field with the view
+ * and also whatever repo is used. If the username is updated in the profile page its also updated in the database
+ * or in memory, depending on what you use.
+ * AI created the Runnable onUsernameChanged and also the lambda-function that "listens" to the save button.
+ *
+ * @author Carl Juréus
+ */
+
 public class SettingsController {
 
     private final User user;

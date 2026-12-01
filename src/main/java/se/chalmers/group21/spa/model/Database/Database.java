@@ -1,3 +1,10 @@
+
+/**
+ * probably to be deleted
+ * @author Carl Juréus
+ */
+
+
 /*
 package se.chalmers.group21.spa.model.Database;
 import java.sql.*;

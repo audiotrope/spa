@@ -7,6 +7,23 @@ import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
 import java.time.Duration;
 
+/**
+ *
+ * Client responsible for communicating with the Supabase database through its REST API.
+ *
+ * The SupabaseClient handels the requests and responses and provides functions such as GET,POST, PATCH and DELETE
+ * GET is used to get information from the DB, for example get(users?select=) gets us everything from the user table.
+ * POST creates the data we want to send to Supabase, for example creates groups.
+ * PATCH is used to update already existing data from the DB, for example update a users username
+ * DELETE does what you expect and deletes information from the DB.
+ *
+ * The client gets the Supabase API and URL from SupabaseConfig and communicates with the database
+ *
+ * Big parts of this was created with the help of AI since we/I had never worked with this before.
+ * @author Carl Juréus
+ *
+ */
+
 public class SupabaseClient {
     private final String baseUrl;
     private final String apiKey;
@@ -23,15 +40,15 @@ public class SupabaseClient {
         this.apiKey = key;
     }
 
-    private HttpRequest.Builder request(String path) {
-        return HttpRequest.newBuilder()
-                .uri(URI.create(baseUrl + path))
-                .timeout(Duration.ofSeconds(10))
-                .header("apikey", apiKey)
-                .header("Authorization", "Bearer " + apiKey)
-                .header("Content-Type", "application/json");
+    private HttpRequest.Builder request(String path) {                      //returns a builder which is used to create and HTTP-request
+        return HttpRequest.newBuilder()                                     // creates the builder
+                .uri(URI.create(baseUrl + path))                            // Decides where to send the request. URI.create makes the text to URI-object tha java can read
+                .timeout(Duration.ofSeconds(10))                            // sets the maximum time that the program waits for the request to be made
+                .header("apikey", apiKey)                             // attaches the API-key so that supabase know which project to connect to
+                .header("Authorization", "Bearer " + apiKey)    // authentication method
+                .header("Content-Type", "application/json");    // tells supabase the we send the information i JSON-format
     }
-
+    // Sends the request created above,
     private String send(HttpRequest req) throws IOException, InterruptedException {
         HttpResponse<String> res = client.send(req, HttpResponse.BodyHandlers.ofString());
         if (res.statusCode() >= 300) {

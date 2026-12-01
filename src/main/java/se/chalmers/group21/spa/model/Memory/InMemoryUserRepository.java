@@ -5,6 +5,13 @@ import se.chalmers.group21.spa.model.User.User;
 
 import java.util.*;
 
+/**
+ * This repository is used to run our program locally or in memory. It creates stores and changes the values on
+ * users only in memory.
+ *
+ *@author Carl Juréus
+ */
+
 public class InMemoryUserRepository implements UserRepository {
     private final Map<UUID, User> users = new HashMap<>();
 

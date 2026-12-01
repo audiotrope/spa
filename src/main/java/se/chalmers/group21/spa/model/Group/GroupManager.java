@@ -10,6 +10,17 @@ import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 
+/**
+ * Group manager.
+ *
+ * This manager connects the group with the repository of our choice. I have only implemented InMemory and a Supabase
+ * repository. But this makes it easier for us to chose what kind of repo we want to use. It doesn't matter if we use
+ * inMemory ort a DB the GroupManger will update or retrieve the information from the correct place.
+ *
+ * @author Carl Juréus
+ *
+ */
+
 public class GroupManager {
     private final GroupRepository repo;
 
@@ -20,6 +31,7 @@ public class GroupManager {
     public Group createGroup(String name, User creator ){
         Group group = new Group(name, creator);
         repo.save(group);
+
         return group;
     }
 

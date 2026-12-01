@@ -9,6 +9,18 @@ import se.chalmers.group21.spa.view.GroupsView;
 import se.chalmers.group21.spa.view.ProfileView;
 import se.chalmers.group21.spa.view.UserDetailsView;
 
+
+/**
+ * This controller handels the connection between the different subcontrollers that the profile is built upon.
+ * That is UserDetailsController, GroupDetailsController and SettingsController.
+ * It connects the view to the different controllers and gives access to the profile page view
+ *
+ * It also connects the userManager and groupManager to the relevant controllers
+ * @author Carl Juréus
+ */
+
+
+
 public class ProfileController implements Controller {
 
     private final ProfileView profileView;
@@ -24,7 +36,6 @@ public class ProfileController implements Controller {
         this.userManager = userManager;
 
         UserDetailsView userDetailsView = profileView.getUserDetailsView();
-        GroupsView groupDetails = new GroupsView();
         UserDetailsController details = new UserDetailsController(loggedInUser, userDetailsView);
 
         userDetailsController = new UserDetailsController(
@@ -37,18 +48,13 @@ public class ProfileController implements Controller {
                  profileView.getSettingsView(),
                  userManager,
                  details::updateView
-                                 );
-
-        //profileView.setUserDetailsView(userDetailsView);
+         );
 
         groupDetailsController = new GroupDetailsController(
                 loggedInUser,
                 profileView.getGroupsView(),
                 groupManager
         );
-
-        //System.out.println(userDetailsView.getChildren());
-
     }
 
     @Override

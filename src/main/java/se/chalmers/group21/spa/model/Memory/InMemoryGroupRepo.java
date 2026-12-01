@@ -8,6 +8,13 @@ import se.chalmers.group21.spa.model.User.User;
 
 import java.util.*;
 
+/**
+ * This repository is used to run our program locally or in memory. It creates stores and changes the values on
+ * groups only in memory.
+ *
+ *@author Carl Juréus
+ */
+
 public class InMemoryGroupRepo implements GroupRepository{
     public HashSet<Group> groups;
 

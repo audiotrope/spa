@@ -1,28 +1,76 @@
 package se.chalmers.group21.spa.view;
 
+import javafx.geometry.Insets;
 import javafx.geometry.Pos;
-import javafx.scene.Node;
+import javafx.scene.control.Button;
 import javafx.scene.control.Label;
+import javafx.scene.layout.HBox;
+import javafx.scene.layout.Priority;
+import javafx.scene.layout.Region;
 import javafx.scene.layout.VBox;
-import se.chalmers.group21.spa.controller.Controller;
-
-import javax.naming.ldap.Control;
 
 public class HomePageView extends VBox {
+    private HeaderView header;
     private Label title;
+    private Button createGroup;
+    private VBox groupList;
 
     public HomePageView(){
         createView();
     }
 
     public void createView(){
-        setSpacing(10);
-        setAlignment(Pos.TOP_CENTER);
-        getStyleClass().add("sub-category1");
+        header = new HeaderView();
 
-        title = new Label("Schedule placeholder");
-        getChildren().addAll(title);
+        title = new Label("Your groups");
+        title.getStyleClass().add("title");
 
+        createGroup = new Button("+ Create Group");
+
+        Region spacer = new Region();
+        HBox.setHgrow(spacer, Priority.ALWAYS);
+
+        HBox titleRow = new HBox(title, spacer, createGroup);
+        titleRow.setAlignment(Pos.CENTER_LEFT);
+
+        groupList = new VBox(10);
+
+
+        VBox content = new VBox(25, titleRow, groupList);
+        content.setPadding(new Insets(60, 50, 30, 50));
+        VBox.setVgrow(content, Priority.ALWAYS);
+
+        setSpacing(20);
+        getChildren().addAll(header, content);
+
+    }
+
+    public void clearGroups() {
+        groupList.getChildren().clear();
+    }
+
+    public void addGroupRow(String groupName, Runnable onGoTo){
+        //getStyleClass().add("group-details");
+        Label nameLabel = new Label(groupName);
+        nameLabel.getStyleClass().add("group-row-name");
+
+
+        Button goToButton = new Button("Go to");
+        goToButton.getStyleClass().add("pill-button");
+        goToButton.setOnAction(e -> onGoTo.run());
+
+        Region spacer = new Region();
+        HBox.setHgrow(spacer, Priority.ALWAYS);
+
+        HBox row = new HBox(nameLabel, spacer, goToButton);
+        row.setAlignment(Pos.CENTER_LEFT);
+        row.getStyleClass().add("group-box");
+
+        groupList.getChildren().add(row);
+    }
+
+    public Button getCreateGroup() {
+        return createGroup;
 
     }
 }
