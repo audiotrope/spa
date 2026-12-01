@@ -1,5 +1,7 @@
 package se.chalmers.group21.spa.controller.ToDoController;
 
+import javafx.scene.Node;
+import se.chalmers.group21.spa.controller.Controller;
 import se.chalmers.group21.spa.model.entities.Task;
 import se.chalmers.group21.spa.view.enums.DeadlineState;
 import se.chalmers.group21.spa.view.ToDo.*;
@@ -10,7 +12,7 @@ import se.chalmers.group21.spa.view.ToDo.*;
  *
  * @author Thyra Öfverström
  */
-public class TaskCardController {
+public class TaskCardController implements Controller {
     private final TaskDetailController taskDetailController;
 
     public TaskCardController(TaskDetailController taskDetailController) {
@@ -52,5 +54,10 @@ public class TaskCardController {
             return DeadlineState.SOON;
         }
         return DeadlineState.NORMAL;
+    }
+
+    @Override
+    public Node getView() {
+        return null;
     }
 }

@@ -1,6 +1,8 @@
 package se.chalmers.group21.spa.controller.ToDoController;
 
+import javafx.scene.Node;
 import javafx.scene.layout.StackPane;
+import se.chalmers.group21.spa.controller.Controller;
 import se.chalmers.group21.spa.model.Group.Group;
 import se.chalmers.group21.spa.model.ManagerTodo.TaskManager;
 import se.chalmers.group21.spa.model.entities.Task;
@@ -21,7 +23,7 @@ import java.util.stream.Collectors;
  * through a callback. If the model rejects the input, the error message is returned to the panel.
  * @author Thyra Öfverström
  */
-public class TaskDetailController {
+public class TaskDetailController{
     private final TaskManager taskManager;
     private final StackPane overlayHost;
     private final Group group;
