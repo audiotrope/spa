@@ -6,6 +6,8 @@ import se.chalmers.group21.spa.controller.ToDoController.BoardController;
 import se.chalmers.group21.spa.model.Group.Group;
 import se.chalmers.group21.spa.model.ManagerTodo.BoardManager;
 import se.chalmers.group21.spa.model.entities.Board;
+import se.chalmers.group21.spa.model.schedule.GroupSchedule;
+import se.chalmers.group21.spa.model.schedule.UserSchedule;
 import se.chalmers.group21.spa.view.ToDo.BoardView;
 import se.chalmers.group21.spa.view.GroupPageView;
 import se.chalmers.group21.spa.view.GroupPageViewModel;
@@ -32,7 +34,7 @@ public class GroupPageController {
         this.boardController = boardController;
 
         registerTab(GroupTab.TODOS, this::createTodoSection);
-        registerTab(GroupTab.SCHEDULE, group -> placeholder("Schedule"));
+        registerTab(GroupTab.SCHEDULE, group -> placeholder("Schedule")); // Ändra här för att lägga in schema på samma sätt som tasks
         registerTab(GroupTab.FILES, group -> placeholder("Files"));
     }
 
@@ -52,6 +54,7 @@ public class GroupPageController {
         view.showTab(tab, tabContent.get(tab).apply(group));
     }
 
+    // Gör en sådan här för shedule när det finns managers för det och byt ut där uppe från preview
     private Node createTodoSection(Group group) {
         Board board = boardManager.getBoardByGroupId(group.getGroupCode());
         BoardView boardView = boardController.createView(board.getId());
