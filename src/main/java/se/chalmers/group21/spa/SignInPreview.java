@@ -35,7 +35,7 @@ public class SignInPreview {
         Stage stage = new Stage();
         SignInController controller = new SignInController(demoAuth, session -> {
             Label message = new Label("Signed in as " + session.userEmail());
-            stage.getScene().setRoot(new StackPane(message));
+            root.setCenter(new StackPane(message));
         });
         stage.setTitle("Sign-in preview");
         root.setCenter(controller.getView());

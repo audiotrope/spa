@@ -7,7 +7,7 @@ import se.chalmers.group21.spa.view.SignInView;
 
 import java.util.function.Consumer;
 
-public class SignInController {
+public class SignInController implements Controller {
     private final AuthService authService;
     private final Consumer<Session> onSuccess;
     private final SignInView view;
@@ -45,4 +45,6 @@ public class SignInController {
 
         Thread.startVirtualThread(request);
     }
+
+
 }
