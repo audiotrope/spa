@@ -1,3 +1,4 @@
+/*
 package se.chalmers.group21.spa;
 
 import javafx.application.Application;
@@ -26,13 +27,15 @@ import java.time.LocalDate;
 import java.util.Set;
 import java.util.UUID;
 
+*/
 /**
  * The structure of this file was originally created by AI as a mockup. It has afterwards been changed by me to fit
  * our application.
  * This file is just to preview the view for a kanban board and will be extended and after that deleted when
  * all the views are done.
  * @author Thyra Öfverström
- */
+ *//*
+
 public class TaskCardPreviewApp extends Application {
 
     @Override
@@ -73,4 +76,4 @@ public class TaskCardPreviewApp extends Application {
     public static void main(String[] args) {
         launch(args);
     }
-}
+}*/
