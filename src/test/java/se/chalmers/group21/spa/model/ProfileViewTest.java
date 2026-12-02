@@ -39,32 +39,14 @@ public class ProfileViewTest {
             GroupManager groupManager = new GroupManager(groupRepo);
             UserManager userManager = new UserManager(userRepo);
 
-            User LarsOlof = userManager.findByUsername("Lars-Olof");
-            User Sverker = userManager.findByUsername("Sverker");
+            User LarsOlof = userManager.createUser("Lars Olof");
+            User Sverker = userManager.createUser("Sverker");
 
             Group group = groupManager.createGroup("Testgrupp", LarsOlof);
-
-
-            Group loaded = groupManager.getGroup(group.getGroupCode());
-            System.out.println(loaded.getGroupCode().equals(group.getGroupCode())); // ska vara true
-            System.out.println(loaded.getMembers().size());
+            Group grupp2 = groupManager.createGroup("testgrupp2", Sverker);
 
             try {
-                groupManager.joinGroup(group.getGroupCode(), Sverker);
-            } catch (SQLException e) {
-                throw new RuntimeException(e);
-            }
-            System.out.println("2");
-
-            System.out.println("3");
-            try {
-                groupManager.updateRole(group.getGroupCode(), LarsOlof, Sverker, Roles.ADMIN);
-            } catch (SQLException e) {
-                throw new RuntimeException(e);
-            }
-            System.out.println("4");
-            try {
-                groupManager.leaveGroup(group.getGroupCode(), LarsOlof);
+                groupManager.joinGroup(grupp2.getGroupCode(), LarsOlof);
             } catch (SQLException e) {
                 throw new RuntimeException(e);
             }

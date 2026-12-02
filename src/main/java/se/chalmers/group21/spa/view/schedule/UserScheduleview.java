@@ -1,24 +1,33 @@
 package se.chalmers.group21.spa.view.schedule;
 
+import java.time.DayOfWeek;
+import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.format.TextStyle;
+import java.time.temporal.WeekFields;
 import java.util.ArrayList;
 import java.util.Locale;
+import java.util.function.Consumer;
 
+import javafx.geometry.HPos;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.geometry.VPos;
 import javafx.scene.Parent;
+import javafx.scene.control.Button;
+import javafx.scene.control.Hyperlink;
 import javafx.scene.control.Label;
 import javafx.scene.layout.ColumnConstraints;
 import javafx.scene.layout.GridPane;
+import javafx.scene.layout.HBox;
 import javafx.scene.layout.Pane;
 import javafx.scene.layout.Priority;
 import javafx.scene.layout.Region;
 import javafx.scene.layout.RowConstraints;
+import javafx.scene.layout.StackPane;
 import se.chalmers.group21.spa.model.schedule.Event;
 
-public class UserScheduleview extends GridPane {
+public class UserScheduleview {
 
     private String[] days = { "Måndag", "Tisdag", "Onsdag", "Torsdag", "Fredag" };
     private static final int START_HOUR = 7;
@@ -27,21 +36,48 @@ public class UserScheduleview extends GridPane {
     // AI-genererad (Claude): en rad i rutnätet = en halvtimme, 07–19 ger 24 rader
     private static final int SLOT_MINUTES = 30;
     private static final int SLOTS = (END_HOUR - START_HOUR) * 60 / SLOT_MINUTES;
+    // AI-genererad (Claude): rad 0 = veckobläddring, rad 1 = dagnamn, rad 2 och
+    // neråt = tider
+    private static final int FIRST_SLOT_ROW = 2;
     private ArrayList<Event> events;
     private LocalDateTime today = LocalDateTime.now();
+    // AI-genererad (Claude): rutnätet, och måndagen i veckan som visas just nu
+    private GridPane grid;
+    private LocalDate shownMonday = today.toLocalDate().with(DayOfWeek.MONDAY);
+    // AI-genererad (Claude): root lägger importrutan ovanpå rutnätet,
+    // onIcsImport är vad som ska hända med länken (sätts av controllern senare)
+    private StackPane root;
+    private Consumer<String> onIcsImport = link -> System.out.println("Importerar: " + link);
 
     public UserScheduleview(ArrayList<Event> events) {
         this.events = events;
     }
 
+    // AI-genererad (Claude): skapar rutnätet en gång, sedan ritas innehållet av
+    // showWeek()
     public Parent createView() {
-
-        // AI-genererad (Claude): rutnät istället för HBox, så att allt ändrar storlek
-        // med fönstret
-        GridPane grid = new GridPane();
+        grid = new GridPane();
         grid.setPadding(new Insets(10));
         grid.setHgap(10);
-        setupColumnsAndRows(grid);
+        setupColumnsAndRows();
+        showWeek();
+
+        // rutnätet i en StackPane så att importrutan kan ligga ovanpå
+        root = new StackPane(grid);
+        return root;
+    }
+
+    // AI-genererad (Claude): låter t.ex. ScheduleController bestämma vad som händer
+    // med länken
+    public void setOnIcsImport(Consumer<String> onIcsImport) {
+        this.onIcsImport = onIcsImport;
+    }
+
+    // AI-genererad (Claude): tömmer rutnätet och ritar upp veckan som shownMonday
+    // pekar på
+    private void showWeek() {
+        grid.getChildren().clear();
+        addWeekNavigation();
 
         // AI-genererad (Claude): tider i kolumn 0 (07:00–19:00)
         for (int hour = START_HOUR; hour <= END_HOUR; hour++) {
@@ -51,7 +87,7 @@ public class UserScheduleview extends GridPane {
                 GridPane.setValignment(time, VPos.TOP);
                 time.setTranslateY(-8); // flytta upp texten så att den hamnar mitt på linjen
             } else {
-                grid.add(time, 0, SLOTS); // 19:00 ligger längst ner på sista raden
+                grid.add(time, 0, FIRST_SLOT_ROW + SLOTS - 1); // 19:00 längst ner på sista raden
                 GridPane.setValignment(time, VPos.BOTTOM);
                 time.setTranslateY(8);
             }
@@ -59,10 +95,12 @@ public class UserScheduleview extends GridPane {
 
         int column = 1; // AI-genererad (Claude): kolumn 0 är tiderna, dagarna börjar på 1
         for (String day : days) {
+            // AI-genererad (Claude): datumet för den här kolumnen
+            LocalDate date = shownMonday.plusDays(column - 1);
             Label dayLabel = new Label(day);
-            String todayName = today.getDayOfWeek().getDisplayName(TextStyle.FULL, Locale.of("sv"));
 
-            if ((day.toLowerCase()).equalsIgnoreCase(todayName)) {
+            // AI-genererad (Claude): jämför hela datumet, så att bara idag blir fet
+            if (date.equals(today.toLocalDate())) {
 
                 dayLabel.setStyle(
                         "-fx-font-size: 20px; -fx-background-color: white; -fx-border-color: #aaaaaa; -fx-border-radius: 5; -fx-background-radius: 5; -fx-padding: 10; -fx-font-weight: bold;");
@@ -72,46 +110,119 @@ public class UserScheduleview extends GridPane {
             }
 
             dayLabel.setAlignment(Pos.CENTER);
-            // AI-genererad (Claude): fyll kolumnens bredd istället för fast bredd, och luft
-            // under
+            // AI-genererad (Claude): fyll kolumnens bredd, och luft under
             dayLabel.setMaxWidth(Double.MAX_VALUE);
             dayLabel.setMinHeight(HEADER_HEIGHT);
             dayLabel.setMaxHeight(HEADER_HEIGHT);
             GridPane.setMargin(dayLabel, new Insets(0, 0, 10, 0));
-            grid.add(dayLabel, column, 0);
+            grid.add(dayLabel, column, 1);
 
             Pane dayBox = new Pane();
             dayBox.setStyle(
                     "-fx-background-color: white; -fx-border-color: #aaaaaa; -fx-border-width: 1; -fx-border-radius: 5; -fx-background-radius: 5;");
-            // AI-genererad (Claude): rutan sträcker sig över alla tidsrader, ingen låst
-            // storlek
-            grid.add(dayBox, column, 1, 1, SLOTS);
+            // AI-genererad (Claude): rutan sträcker sig över alla tidsrader
+            grid.add(dayBox, column, FIRST_SLOT_ROW, 1, SLOTS);
 
-            // AI-genererad (Claude): en tunn linje vid varje heltimme (ersätter Line)
+            // AI-genererad (Claude): en tunn linje vid varje heltimme
             for (int hour = START_HOUR; hour < END_HOUR - 1; hour++) {
                 Region hourLine = new Region();
                 hourLine.setStyle("-fx-border-color: transparent transparent #e0e6ea transparent;");
                 grid.add(hourLine, column, rowFor(hour, 0), 1, 2);
             }
 
-            // AI-genererad (Claude): lägg in alla events som hör till den här dagen
+            // AI-genererad (Claude): bara events som är på exakt det här datumet
             for (Event event : events) {
-                String eventDay = event.getStart().getDayOfWeek().getDisplayName(TextStyle.FULL, Locale.of("sv"));
-                if (day.equalsIgnoreCase(eventDay)) {
-                    addEvent(grid, event, column);
+                if (event.getStart().toLocalDate().equals(date)) {
+                    addEvent(event, column);
                 }
             }
 
             column++;
         }
+    }
 
-        return grid;
+    // AI-genererad (Claude): "< Tisdag 1, V49 >" överst och importknappen till
+    // höger.
+    // Pilarna byter vecka, och ett klick på datumet hoppar tillbaka till idag.
+    private void addWeekNavigation() {
+        Button previous = new Button("<");
+        Button next = new Button(">");
+        previous.setStyle("-fx-font-size: 24px; -fx-background-color: transparent;");
+        next.setStyle("-fx-font-size: 24px; -fx-background-color: transparent;");
+
+        Hyperlink dateLink = new Hyperlink(dateText());
+        dateLink.setStyle("-fx-font-size: 18px; -fx-text-fill: black;");
+
+        previous.setOnAction(e -> {
+            shownMonday = shownMonday.minusWeeks(1);
+            showWeek();
+        });
+        next.setOnAction(e -> {
+            shownMonday = shownMonday.plusWeeks(1);
+            showWeek();
+        });
+        dateLink.setOnAction(e -> {
+            shownMonday = today.toLocalDate().with(DayOfWeek.MONDAY);
+            showWeek();
+        });
+
+        HBox navigation = new HBox(30, previous, dateLink, next);
+        navigation.setAlignment(Pos.CENTER);
+        grid.add(navigation, 0, 0, days.length + 1, 1); // sträcker sig över alla kolumner
+
+        // importknapp uppe till höger i samma rad som bläddringen
+        Button importButton = new Button("Importera .ics");
+        importButton.setStyle(
+                "-fx-background-color: #4fa9c4; -fx-text-fill: white; -fx-font-size: 16px; -fx-background-radius: 6;");
+        importButton.setOnAction(e -> openIcsLoader());
+        grid.add(importButton, days.length, 0); // sista kolumnen
+        GridPane.setHalignment(importButton, HPos.RIGHT);
+    }
+
+    // AI-genererad (Claude): lägger ett mörkt lager med IcsLoaderView ovanpå
+    // schemat
+    private void openIcsLoader() {
+        StackPane overlay = new StackPane();
+        overlay.setStyle("-fx-background-color: rgba(0, 0, 0, 0.5);");
+
+        IcsLoaderView loader = new IcsLoaderView(
+                link -> {
+                    onIcsImport.accept(link);
+                    root.getChildren().remove(overlay);
+                },
+                () -> root.getChildren().remove(overlay));
+
+        // klick på det mörka (utanför rutan) stänger också
+        overlay.setOnMouseClicked(click -> {
+            if (click.getTarget() == overlay) {
+                root.getChildren().remove(overlay);
+            }
+        });
+
+        overlay.getChildren().add(loader);
+        root.getChildren().add(overlay);
+    }
+
+    // AI-genererad (Claude): "Tisdag 1, V49" om idag finns i veckan, annars bara
+    // "V51"
+    private String dateText() {
+        LocalDate date = today.toLocalDate();
+        int week = shownMonday.get(WeekFields.ISO.weekOfWeekBasedYear());
+
+        if (date.isBefore(shownMonday) || date.isAfter(shownMonday.plusDays(6))) {
+            return "V" + week; // idag finns inte i veckan som visas
+        }
+
+        String dayName = date.getDayOfWeek().getDisplayName(TextStyle.FULL, Locale.of("sv"));
+        dayName = dayName.substring(0, 1).toUpperCase() + dayName.substring(1); // stor första bokstav
+        return dayName + " " + date.getDayOfMonth() + ", V" + week;
     }
 
     // AI-genererad (Claude): kolumn 0 har fast bredd och dagarna delar lika på
     // resten.
-    // Rad 0 är dagnamnen, sedan en rad per halvtimme som delar lika på höjden.
-    private void setupColumnsAndRows(GridPane grid) {
+    // Rad 0 = bläddring, rad 1 = dagnamn, sedan en rad per halvtimme som delar lika
+    // på höjden.
+    private void setupColumnsAndRows() {
         grid.getColumnConstraints().add(new ColumnConstraints(50));
         for (int i = 0; i < days.length; i++) {
             ColumnConstraints dayColumn = new ColumnConstraints();
@@ -121,7 +232,8 @@ public class UserScheduleview extends GridPane {
             grid.getColumnConstraints().add(dayColumn);
         }
 
-        grid.getRowConstraints().add(new RowConstraints(HEADER_HEIGHT + 10));
+        grid.getRowConstraints().add(new RowConstraints(50)); // bläddring
+        grid.getRowConstraints().add(new RowConstraints(HEADER_HEIGHT + 10)); // dagnamn
         for (int i = 0; i < SLOTS; i++) {
             RowConstraints slot = new RowConstraints();
             slot.setVgrow(Priority.ALWAYS);
@@ -134,19 +246,19 @@ public class UserScheduleview extends GridPane {
     // AI-genererad (Claude): räknar ut vilken rad ett klockslag hamnar på
     private int rowFor(int hour, int minute) {
         int minutesFromStart = (hour - START_HOUR) * 60 + minute;
-        return 1 + minutesFromStart / SLOT_MINUTES; // +1 eftersom rad 0 är dagnamnen
+        return FIRST_SLOT_ROW + minutesFromStart / SLOT_MINUTES;
     }
 
     // AI-genererad (Claude): lägger ett event på rätt rader i rätt kolumn
-    private void addEvent(GridPane grid, Event event, int column) {
+    private void addEvent(Event event, int column) {
         int startRow = rowFor(event.getStart().getHour(), event.getStart().getMinute());
         int endRow = rowFor(event.getEnd().getHour(), event.getEnd().getMinute());
 
-        if (startRow < 1 || startRow > SLOTS) {
+        if (startRow < FIRST_SLOT_ROW || startRow >= FIRST_SLOT_ROW + SLOTS) {
             return; // eventet börjar utanför 07–19
         }
         int span = Math.max(1, endRow - startRow);
-        span = Math.min(span, SLOTS + 1 - startRow); // klipp om det går förbi 19:00
+        span = Math.min(span, FIRST_SLOT_ROW + SLOTS - startRow); // klipp vid 19:00
 
         EventView eventView = new EventView(event);
         GridPane.setMargin(eventView, new Insets(2, 4, 2, 4));

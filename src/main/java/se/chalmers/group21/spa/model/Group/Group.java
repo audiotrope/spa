@@ -7,6 +7,20 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.UUID;
 
+/**
+ * Group class
+ *
+ * This is how we build the groups. Each group has a unique ID nr, a group name and members. Every member also has a
+ * role, MEMBER or ADMIN.
+ *
+ * Group provides functions such as removeMember, getGroupName, addMember, removeMember....
+ * retrieving and changing the information regarding the group
+ *
+ * @author Carl Juréus
+ *
+ */
+
+
 public class Group {
     private final UUID groupId;
     private String groupName;
@@ -59,9 +73,9 @@ public class Group {
         return Map.copyOf(members);
 
     }
-
-    public void loadMember(User user, Roles role) {                                         //Ska endast användas för
-        members.put(user, role);                                                            // att lägga in användare från databasen
+// LoadMember ska endast användas för att lägga in användare från databasen
+    public void loadMember(User user, Roles role) {
+        members.put(user, role);
     }
 
     boolean isAdmin(User user) {

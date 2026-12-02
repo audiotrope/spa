@@ -8,6 +8,12 @@ import se.chalmers.group21.spa.view.GroupsView;
 
 import java.util.Map;
 
+/**
+ * This controller handels the group details in the profile page. updateView() updates the view with whatever
+ * groups the logged in user is a part of and also what role the user has in these groups
+ * @author Carl Juréus
+ */
+
 public class GroupDetailsController {
     private GroupsView view;
     private User user;
@@ -28,10 +34,6 @@ public class GroupDetailsController {
             String role = entry.getValue();
             view.setGroupDetails(group.getGroupName(),role);
         }
-        /*
-        for (Group group: user.groups){
-            view.setGroupDetails(group.groupName, group.members.get(user).toString());
-        }
-         */
+
     }
 }

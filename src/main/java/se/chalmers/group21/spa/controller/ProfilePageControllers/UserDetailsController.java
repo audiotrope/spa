@@ -3,6 +3,17 @@ package se.chalmers.group21.spa.controller.ProfilePageControllers;
 import se.chalmers.group21.spa.model.User.User;
 import se.chalmers.group21.spa.view.UserDetailsView;
 
+/**
+ *
+ * Controller for the user details in the profile page.
+ * UserDetailsController connects the information about the logged-in user and the displayed information in the
+ * profile-page.
+ * So far we only display the username and the users ID-nr so that they can get invited to groups.
+ *
+ * @author Carl Juréus
+ *
+ */
+
 public class UserDetailsController {
     private User user;
     private UserDetailsView view;

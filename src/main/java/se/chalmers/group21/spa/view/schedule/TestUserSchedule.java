@@ -2,15 +2,19 @@ package se.chalmers.group21.spa.view.schedule;
 
 import java.time.DayOfWeek;
 import java.time.LocalDate;
-import java.util.ArrayList;
 import java.time.temporal.WeekFields;
+import java.util.ArrayList;
 
 import javafx.application.Application;
 import javafx.scene.Scene;
+import javafx.scene.layout.StackPane;
 import javafx.stage.Stage;
 import se.chalmers.group21.spa.model.schedule.Event;
 
 public class TestUserSchedule {
+    // AI-genererad (Claude): det mörka lagret som visas just nu (null om inget
+    // visas)
+    private StackPane overlay;
 
     public static void main(String[] args) {
         Application.launch(TestApp.class, args);
@@ -21,6 +25,9 @@ public class TestUserSchedule {
         @Override
         public void start(Stage stage) {
             UserScheduleview view = new UserScheduleview(createTestEvents());
+
+            // testar att man kan bestämma utifrån vad som händer med ics-länken
+            view.setOnIcsImport(link -> System.out.println("Testet fick länken: " + link));
 
             stage.setTitle("UserScheduleview");
             stage.setScene(new Scene(view.createView(), 800, 600));
