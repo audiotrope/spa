@@ -70,12 +70,13 @@ public class GroupPagePreviewApp extends Application {
 
         StackPane overlayHost = new StackPane();
         TaskDetailController detailController = new TaskDetailController(taskManager, overlayHost, group);
-        TaskCardController cardController = new TaskCardController(detailController);
-        TaskListController listController = new TaskListController(taskManager, cardController, detailController);
-        BoardController boardController = new BoardController(boardManager, listController);
-        GroupPageController pageController = new GroupPageController(boardManager, boardController, scheduleManager);
-
+        GroupPageController pageController =
+                new GroupPageController(boardManager, taskManager, detailController, scheduleManager);
         GroupPageView page = pageController.createView(group, () -> System.out.println("Back to all groups"));
+
+        page.getStyleClass().add("board-background");
+        overlayHost.getChildren().add(page);
+
         page.getStyleClass().add("board-background");
         overlayHost.getChildren().add(page);
 

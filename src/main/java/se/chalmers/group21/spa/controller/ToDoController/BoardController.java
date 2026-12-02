@@ -3,14 +3,12 @@ package se.chalmers.group21.spa.controller.ToDoController;
 import javafx.scene.Node;
 import se.chalmers.group21.spa.controller.Controller;
 import se.chalmers.group21.spa.model.ManagerTodo.BoardManager;
+import se.chalmers.group21.spa.model.ManagerTodo.TaskManager;
 import se.chalmers.group21.spa.model.entities.TaskList;
 import se.chalmers.group21.spa.view.ToDo.BoardView;
 import se.chalmers.group21.spa.view.ToDo.TaskListView;
 
-import java.util.LinkedHashMap;
-import java.util.List;
-import java.util.Map;
-import java.util.UUID;
+import java.util.*;
 
 /**
  * The structure of this file was originally created by AI as a mockup. It has afterwards been changed by me to fit
@@ -21,33 +19,29 @@ import java.util.UUID;
 
 public class BoardController implements Controller {
     private final BoardManager boardManager;
-    private final TaskListController taskListController;
-    private BoardView view;
+    private final UUID boardId;
+    private final BoardView view = new BoardView();
+    private final List<TaskListController> listControllers = new ArrayList<>();
 
-    public BoardController(BoardManager boardManager, TaskListController taskListController) {
+    public BoardController(BoardManager boardManager, TaskManager taskManager,
+                           TaskDetailController taskDetailController, UUID boardId) {
         this.boardManager = boardManager;
-        this.taskListController = taskListController;
-        this.view = new BoardView();
-    }
-
-    public BoardView createView(UUID boardId) {
-        Map<UUID, TaskListView> listViews = new LinkedHashMap<>();
+        this.boardId = boardId;
         for (TaskList taskList : boardManager.getTaskLists(boardId)) {
             UUID listId = taskList.getId();
-            listViews.put(listId, taskListController.createView(boardId, taskList,
-                    taskId -> moveTask(boardId, taskId, listId, listViews)));
+            listControllers.add(new TaskListController(taskManager, taskDetailController, boardId, taskList,
+                    taskId -> moveTask(taskId, listId)));
         }
-        view.setLists(List.copyOf(listViews.values()));
-        return view;
+        view.setLists(listControllers.stream().map(TaskListController::getView).toList());
     }
 
-    private void moveTask(UUID boardId, UUID taskId, UUID targetListId, Map<UUID, TaskListView> listViews) {
+    private void moveTask(UUID taskId, UUID targetListId) {
         boardManager.moveTask(boardId, taskId, targetListId);
-        listViews.forEach(taskListController::refresh);
+        listControllers.forEach(TaskListController::refresh);
     }
 
     @Override
-    public Node getView() {
+    public BoardView getView() {
         return view;
     }
 }

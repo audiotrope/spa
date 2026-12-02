@@ -20,34 +20,25 @@ import java.util.function.Consumer;
  */
 public class TaskListController implements Controller {
     private final TaskManager taskManager;
-    private final TaskCardController taskCardController;
     private final TaskDetailController taskDetailController;
-    private TaskListView view;
-    public TaskListController(TaskManager taskManager, TaskCardController taskCardController,
-                              TaskDetailController taskDetailController) {
+    private final UUID listId;
+    private final TaskListView view;
+
+    public TaskListController(TaskManager taskManager, TaskDetailController taskDetailController,
+                              UUID boardId, TaskList taskList, Consumer<UUID> onTaskDropped) {
         this.taskManager = taskManager;
-        this.taskCardController = taskCardController;
         this.taskDetailController = taskDetailController;
-        this.view = null;
-    }
+        this.listId = taskList.getId();
+        this.view = new TaskListView(new TaskListViewModel(taskList.getTitle(), taskList.getPosition()));
 
-    public TaskListView createView(UUID boardId, TaskList taskList) {
-        return createView(boardId, taskList, taskId -> { });
-    }
-
-    public TaskListView createView(UUID boardId, TaskList taskList, Consumer<UUID> onTaskDropped) {
-        UUID listId = taskList.getId();
-        view = new TaskListView(toViewModel(taskList));
-        refresh(listId, view);
-        view.setOnAddClicked(() ->
-                taskDetailController.openCreate(boardId, listId, task -> refresh(listId, view)));
+        view.setOnAddClicked(() -> taskDetailController.openCreate(boardId, listId, task -> refresh()));
         view.setOnTaskDropped(onTaskDropped);
-        return view;
+        refresh();
     }
 
-    public void refresh(UUID listId, TaskListView view) {
+    public void refresh() {
         view.setCards(taskManager.getTasksByListId(listId).stream()
-                .map(task -> taskCardController.createView(task, () -> refresh(listId, view)))
+                .map(task -> new TaskCardController(taskDetailController, task, this::refresh).getView())
                 .toList());
     }
 
@@ -56,7 +47,7 @@ public class TaskListController implements Controller {
     }
 
     @Override
-    public Node getView() {
+    public TaskListView getView() {
         return view;
     }
 }

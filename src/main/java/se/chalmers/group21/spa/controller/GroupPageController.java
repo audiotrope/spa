@@ -3,19 +3,18 @@ package se.chalmers.group21.spa.controller;
 import javafx.scene.Node;
 import javafx.scene.layout.Region;
 import se.chalmers.group21.spa.controller.ToDoController.BoardController;
+import se.chalmers.group21.spa.controller.ToDoController.TaskDetailController;
 import se.chalmers.group21.spa.model.Group.Group;
 import se.chalmers.group21.spa.model.ManagerTodo.BoardManager;
 import se.chalmers.group21.spa.model.ManagerTodo.ScheduleManager;
+import se.chalmers.group21.spa.model.ManagerTodo.TaskManager;
 import se.chalmers.group21.spa.model.entities.Board;
 import se.chalmers.group21.spa.model.schedule.GroupSchedule;
-import se.chalmers.group21.spa.model.schedule.UserSchedule;
-import se.chalmers.group21.spa.view.ToDo.BoardView;
 import se.chalmers.group21.spa.view.GroupPageView;
 import se.chalmers.group21.spa.view.GroupPageViewModel;
-import se.chalmers.group21.spa.view.enums.GroupTab;
-import se.chalmers.group21.spa.view.schedule.GroupScheduleView;
 import se.chalmers.group21.spa.view.SectionView;
 import se.chalmers.group21.spa.view.enums.GroupTab;
+import se.chalmers.group21.spa.view.schedule.GroupScheduleView;
 
 import java.util.EnumMap;
 import java.util.Map;
@@ -27,20 +26,22 @@ import java.util.function.Function;
  * other tabs show a placeholder until the code that owns them registers its
  * content with registerTab, so a new tab
  * does not require any change here.
- * 
+ *
  * @author Thyra Öfverström
  */
 public class GroupPageController implements Controller {
     private final BoardManager boardManager;
-    private final BoardController boardController;
+    private final TaskManager taskManager;
+    private final TaskDetailController taskDetailController;
     private final ScheduleManager scheduleManager;
     private final Map<GroupTab, Function<Group, Node>> tabContent = new EnumMap<>(GroupTab.class);
     private GroupPageView view;
 
-    public GroupPageController(BoardManager boardManager, BoardController boardController,
-            ScheduleManager scheduleManager) {
+    public GroupPageController(BoardManager boardManager, TaskManager taskManager,
+                               TaskDetailController taskDetailController, ScheduleManager scheduleManager) {
         this.boardManager = boardManager;
-        this.boardController = boardController;
+        this.taskManager = taskManager;
+        this.taskDetailController = taskDetailController;
         this.scheduleManager = scheduleManager;
         this.view = null;
 
@@ -65,12 +66,11 @@ public class GroupPageController implements Controller {
         view.showTab(tab, tabContent.get(tab).apply(group));
     }
 
-    // Gör en sådan här för shedule när det finns managers för det och byt ut där
-    // uppe från preview
     private Node createTodoSection(Group group) {
         Board board = boardManager.getBoardByGroupId(group.getGroupCode());
-        BoardView boardView = boardController.createView(board.getId());
-        return new SectionView("To do's", "Here can you see all the To do's for the group", boardView);
+        BoardController boardController =
+                new BoardController(boardManager, taskManager, taskDetailController, board.getId());
+        return new SectionView("To do's", "Here can you see all the To do's for the group", boardController.getView());
     }
 
     private Node createScheduleSection(Group group) {
