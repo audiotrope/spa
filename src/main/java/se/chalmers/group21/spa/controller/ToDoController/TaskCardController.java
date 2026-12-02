@@ -13,23 +13,15 @@ import se.chalmers.group21.spa.view.ToDo.*;
  * @author Thyra Öfverström
  */
 public class TaskCardController implements Controller {
-    private final TaskDetailController taskDetailController;
+    private final TaskCardView view;
 
-    public TaskCardController(TaskDetailController taskDetailController) {
-        this.taskDetailController = taskDetailController;
-    }
-
-    public TaskCardView createView(Task task, Runnable onSaved) {
-        TaskCardView view = new TaskCardView(toViewModel(task));
-        view.setOnClicked(id -> taskDetailController.openEdit(id, saved -> {
-            view.update(toViewModel(saved));
+    public TaskCardController(TaskDetailController taskDetailController, Task task, Runnable onSaved) {
+        TaskCardView cardView = new TaskCardView(toViewModel(task));
+        cardView.setOnClicked(id -> taskDetailController.openEdit(id, saved -> {
+            cardView.update(toViewModel(saved));
             onSaved.run();
         }));
-        return view;
-    }
-
-    public TaskCardView createView(Task task) {
-        return createView(task, () -> { });
+        this.view = cardView;
     }
 
     private TaskCardViewModel toViewModel(Task task) {
@@ -57,7 +49,7 @@ public class TaskCardController implements Controller {
     }
 
     @Override
-    public Node getView() {
-        return null;
+    public TaskCardView getView() {
+        return view;
     }
 }

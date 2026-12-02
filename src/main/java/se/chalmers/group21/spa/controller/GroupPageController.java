@@ -3,8 +3,10 @@ package se.chalmers.group21.spa.controller;
 import javafx.scene.Node;
 import javafx.scene.layout.Region;
 import se.chalmers.group21.spa.controller.ToDoController.BoardController;
+import se.chalmers.group21.spa.controller.ToDoController.TaskDetailController;
 import se.chalmers.group21.spa.model.Group.Group;
 import se.chalmers.group21.spa.model.ManagerTodo.BoardManager;
+import se.chalmers.group21.spa.model.ManagerTodo.TaskManager;
 import se.chalmers.group21.spa.model.entities.Board;
 import se.chalmers.group21.spa.model.schedule.GroupSchedule;
 import se.chalmers.group21.spa.model.schedule.UserSchedule;
@@ -29,6 +31,10 @@ public class GroupPageController implements Controller{
     private final BoardController boardController;
     private final Map<GroupTab, Function<Group, Node>> tabContent = new EnumMap<>(GroupTab.class);
     private GroupPageView view;
+    private final BoardManager boardManager;
+    private final TaskManager taskManager;
+    private final TaskDetailController taskDetailController;
+    private final ScheduleManager scheduleManager;
 
     public GroupPageController(BoardManager boardManager, BoardController boardController) {
         this.boardManager = boardManager;
@@ -59,8 +65,9 @@ public class GroupPageController implements Controller{
     // Gör en sådan här för shedule när det finns managers för det och byt ut där uppe från preview
     private Node createTodoSection(Group group) {
         Board board = boardManager.getBoardByGroupId(group.getGroupCode());
-        BoardView boardView = boardController.createView(board.getId());
-        return new SectionView("To do's", "Here can you see all the To do's for the group", boardView);
+        BoardController boardController =
+                new BoardController(boardManager, taskManager, taskDetailController, board.getId());
+        return new SectionView("To do's", "Here can you see all the To do's for the group", boardController.getView());
     }
 
     private Node placeholder(String title) {
