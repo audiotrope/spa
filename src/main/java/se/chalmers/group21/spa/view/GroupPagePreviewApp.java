@@ -77,9 +77,6 @@ public class GroupPagePreviewApp extends Application {
         page.getStyleClass().add("board-background");
         overlayHost.getChildren().add(page);
 
-        page.getStyleClass().add("board-background");
-        overlayHost.getChildren().add(page);
-
         Scene scene = new Scene(overlayHost, 1400, 900);
         scene.getStylesheets().add(getClass().getResource("/view/taskboard.css").toExternalForm());
         stage.setTitle("Group page preview");
