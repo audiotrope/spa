@@ -5,6 +5,11 @@
     -fx-font-size: 26px;
 }
 
-.header .label {
+.header .hyperlink {
     -fx-text-fill: #ffff;
+    -fx-underline: false;
+}
+
+.header .hyperlink:disabled {
+    -fx-opacity: 1;
 }

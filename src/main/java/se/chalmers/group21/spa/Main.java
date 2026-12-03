@@ -66,12 +66,14 @@ public class Main {
         GroupManager groupManager = new GroupManager(groupRepository);
 
         navigation.navigateTo(new SignInController(demoAuth, session -> {
+            // TODO: This needs to be cleaned up! 
             User loggedInUser = userManager.createUser(session.userEmail());
             Group group = groupManager.createGroup("Demo group", loggedInUser);
             boardManager.createBoard(group.getGroupCode());
 
             header.setOnProfile(() -> navigation.navigateTo(
                     new ProfileController(loggedInUser, groupManager, userManager)));
+
 
             // Used AI for help in creating this
             HomePageView homeView = new HomePageView(false);
@@ -85,6 +87,7 @@ public class Main {
                         groupView.getStyleClass().add("board-background");
                         navigation.navigateTo(page);
                     });
+            header.setOnTitle(() -> navigation.navigateTo(home));
             navigation.navigateTo(home);
         }));
 
