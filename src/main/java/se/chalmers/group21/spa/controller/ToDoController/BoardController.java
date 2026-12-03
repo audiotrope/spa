@@ -7,6 +7,7 @@ import se.chalmers.group21.spa.model.ManagerTodo.TaskManager;
 import se.chalmers.group21.spa.model.entities.TaskList;
 import se.chalmers.group21.spa.view.ToDo.BoardView;
 import se.chalmers.group21.spa.view.ToDo.TaskListView;
+import se.chalmers.group21.spa.view.ToDo.TaskListViewModel;
 
 import java.util.*;
 
@@ -29,8 +30,13 @@ public class BoardController implements Controller {
         this.boardId = boardId;
         for (TaskList taskList : boardManager.getTaskLists(boardId)) {
             UUID listId = taskList.getId();
-            listControllers.add(new TaskListController(taskManager, taskDetailController, boardId, taskList,
-                    taskId -> moveTask(taskId, listId)));
+            TaskListController listController = new TaskListController(taskDetailController,
+                    new TaskListViewModel(taskList.getTitle(), taskList.getPosition()),
+                    () -> taskManager.getTasksByListId(listId));
+            listController.setOnAddClicked(() ->
+                    taskDetailController.openCreate(boardId, listId, task -> listController.refresh()));
+            listController.setOnTaskDropped(taskId -> moveTask(taskId, listId));
+            listControllers.add(listController);
         }
         view.setLists(listControllers.stream().map(TaskListController::getView).toList());
     }

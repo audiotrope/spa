@@ -26,18 +26,18 @@ import java.util.stream.Collectors;
 public class TaskDetailController{
     private final TaskManager taskManager;
     private final StackPane overlayHost;
-    private final Group group;
+    private final GroupLookup groupLookup;
 
-    public TaskDetailController(TaskManager taskManager, StackPane overlayHost, Group group) {
+    public TaskDetailController(TaskManager taskManager, StackPane overlayHost, GroupLookup groupLookup) {
         this.taskManager = taskManager;
         this.overlayHost = overlayHost;
-        this.group = group;
+        this.groupLookup = groupLookup;
     }
 
     public void openEdit(UUID taskId, Consumer<Task> onSaved) {
         Task task = taskManager.getTaskById(taskId);
         List<AssigneeOption> options = task.getType() == TaskType.GROUP
-                ? assigneeOptions(assignedIds(task))
+                ? assigneeOptions(groupLookup.forBoard(task.getBoardId()), assignedIds(task))
                 : List.of();
         TaskDetailViewModel viewModel =
                 new TaskDetailViewModel(task.getTitle(), task.getDescription(), task.getDeadline());
@@ -49,8 +49,8 @@ public class TaskDetailController{
 
     public void openCreate(UUID boardId, UUID listId, Consumer<Task> onCreated) {
         TaskDetailViewModel viewModel = new TaskDetailViewModel("", "", null);
-
-        TaskDetailView detail = new TaskDetailView("New task", viewModel, assigneeOptions(Set.of()));
+        TaskDetailView detail = new TaskDetailView("New task", viewModel,
+                assigneeOptions(groupLookup.forBoard(boardId), Set.of()));
         detail.setOnSave(result -> saveCreate(boardId, listId, result, onCreated));
         detail.showIn(overlayHost);
     }
@@ -98,7 +98,7 @@ public class TaskDetailController{
                 .collect(Collectors.toSet());
     }
 
-    private List<AssigneeOption> assigneeOptions(Set<UUID> assigned) {
+    private List<AssigneeOption> assigneeOptions(Group group, Set<UUID> assigned) {
         return group.getMembers().keySet().stream()
                 .map(user -> new AssigneeOption(user.getUserId(), user.getUsername(), assigned.contains(user.getUserId())))
                 .sorted(Comparator.comparing(AssigneeOption::name))
