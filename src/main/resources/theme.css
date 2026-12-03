@@ -89,7 +89,7 @@
 
 .group-details {
     -fx-background-color: #E9E0F9;
-    -fx-background-radius: 30px;
+    -fx-background-radius: 10;
     -fx-padding: 10px;
 }
 
