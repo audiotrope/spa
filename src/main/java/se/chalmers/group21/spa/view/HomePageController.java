@@ -3,6 +3,7 @@ package se.chalmers.group21.spa.view;
 import javafx.scene.control.TextInputDialog;
 import se.chalmers.group21.spa.model.Group.Group;
 import se.chalmers.group21.spa.model.Group.GroupManager;
+import se.chalmers.group21.spa.model.ManagerTodo.BoardManager;
 import se.chalmers.group21.spa.model.User.User;
 
 import java.util.Map;
@@ -10,23 +11,33 @@ import java.util.function.Consumer;
 
 public class HomePageController implements se.chalmers.group21.spa.controller.Controller {
     private final User user;
-    private final GroupManager manager;
+    private final GroupManager groupManager;
+    private final BoardManager boardManager;
     private final HomePageView view;
     private final Consumer<Group> onGoTo;
-    public HomePageController(User user, GroupManager manager, HomePageView view, Consumer<Group> onGoTo){
+    public HomePageController(User user, GroupManager groupManager, HomePageView view, Consumer<Group> onGoTo, BoardManager boardManager){
         this.user = user;
-        this.manager = manager;
+        this.groupManager = groupManager;
         this.view = view;
         this.onGoTo = onGoTo;
+        this.boardManager = boardManager;
 
         view.getCreateGroup().setOnAction(e -> {
             TextInputDialog input = new TextInputDialog();
-
             input.setTitle("Create group");
             input.setContentText("My group");
-            String groupname = String.valueOf(input.showAndWait());
-            manager.createGroup(groupname, user);
-            updateView();
+
+            input.showAndWait().ifPresent(name ->{
+                String groupname = name.trim();
+                if (groupname.isEmpty()) {
+                    return;
+                }
+                Group group = groupManager.createGroup(groupname, user);
+                boardManager.createBoard(group.getGroupCode());
+
+                updateView();
+
+                });
         });
         updateView();
     }
@@ -35,7 +46,7 @@ public class HomePageController implements se.chalmers.group21.spa.controller.Co
 
     public void updateView(){
         view.clearGroups();
-        for(Group group : manager.getGroupsForUser(user).keySet()){
+        for(Group group : groupManager.getGroupsForUser(user).keySet()){
             view.addGroupRow(group.getGroupName(), () -> onGoTo.accept(group));
         }
 

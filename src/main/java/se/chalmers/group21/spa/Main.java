@@ -85,7 +85,7 @@ public class Main {
                         () -> navigation.navigateTo(() -> homeView));
                 groupView.getStyleClass().add("board-background");
                 navigation.navigateTo(page);
-            });
+            }, boardManager);
             navigation.navigateTo(home);
         }));
 
