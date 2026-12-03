@@ -14,7 +14,7 @@ public class GroupScheduleManager {
     public void addGroupSchedule(GroupSchedule groupSchedule) {
         groupSchedules.put(groupSchedule.getGroupId(), groupSchedule);
     }
-
+    // TODO: Create a fake event
     public GroupSchedule getGroupScheduleByGroupId(UUID groupId) {
         return groupSchedules.computeIfAbsent(groupId, id -> new GroupSchedule(id, new ArrayList<>()));
     }
