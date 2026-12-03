@@ -6,8 +6,8 @@ import se.chalmers.group21.spa.controller.ToDoController.BoardController;
 import se.chalmers.group21.spa.controller.ToDoController.TaskDetailController;
 import se.chalmers.group21.spa.model.Group.Group;
 import se.chalmers.group21.spa.model.ManagerTodo.BoardManager;
-import se.chalmers.group21.spa.model.ManagerTodo.ScheduleManager;
 import se.chalmers.group21.spa.model.ManagerTodo.TaskManager;
+import se.chalmers.group21.spa.model.ScheduleManagers.GroupScheduleManager;
 import se.chalmers.group21.spa.model.entities.Board;
 import se.chalmers.group21.spa.model.schedule.GroupSchedule;
 import se.chalmers.group21.spa.view.GroupPageView;
@@ -33,12 +33,12 @@ public class GroupPageController implements Controller {
     private final BoardManager boardManager;
     private final TaskManager taskManager;
     private final TaskDetailController taskDetailController;
-    private final ScheduleManager scheduleManager;
+    private final GroupScheduleManager scheduleManager;
     private final Map<GroupTab, Function<Group, Node>> tabContent = new EnumMap<>(GroupTab.class);
     private GroupPageView view;
 
     public GroupPageController(BoardManager boardManager, TaskManager taskManager,
-                               TaskDetailController taskDetailController, ScheduleManager scheduleManager) {
+            TaskDetailController taskDetailController, GroupScheduleManager scheduleManager) {
         this.boardManager = boardManager;
         this.taskManager = taskManager;
         this.taskDetailController = taskDetailController;
@@ -68,8 +68,8 @@ public class GroupPageController implements Controller {
 
     private Node createTodoSection(Group group) {
         Board board = boardManager.getBoardByGroupId(group.getGroupCode());
-        BoardController boardController =
-                new BoardController(boardManager, taskManager, taskDetailController, board.getId());
+        BoardController boardController = new BoardController(boardManager, taskManager, taskDetailController,
+                board.getId());
         return new SectionView("To do's", "Here can you see all the To do's for the group", boardController.getView());
     }
 

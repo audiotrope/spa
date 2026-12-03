@@ -19,12 +19,12 @@ import se.chalmers.group21.spa.model.Interfaces.GroupRepository;
 import se.chalmers.group21.spa.model.Interfaces.TaskRepository;
 import se.chalmers.group21.spa.model.Interfaces.UserRepository;
 import se.chalmers.group21.spa.model.ManagerTodo.BoardManager;
-import se.chalmers.group21.spa.model.ManagerTodo.ScheduleManager;
 import se.chalmers.group21.spa.model.ManagerTodo.TaskManager;
 import se.chalmers.group21.spa.model.Memory.InMemoryBoard;
 import se.chalmers.group21.spa.model.Memory.InMemoryTask;
 import se.chalmers.group21.spa.model.Memory.InMemoryGroupRepo;
 import se.chalmers.group21.spa.model.Memory.InMemoryUserRepository;
+import se.chalmers.group21.spa.model.ScheduleManagers.GroupScheduleManager;
 import se.chalmers.group21.spa.model.User.UserManager;
 import se.chalmers.group21.spa.model.User.User;
 import se.chalmers.group21.spa.service.AuthService;
@@ -58,7 +58,7 @@ public class Main {
         BoardRepository boardRepository = new InMemoryBoard();
         BoardManager boardManager = new BoardManager(taskRepository, boardRepository);
         TaskManager taskManager = new TaskManager(taskRepository, boardRepository);
-        ScheduleManager scheduleManager = new ScheduleManager();
+        GroupScheduleManager scheduleManager = new GroupScheduleManager();
         StackPane overlayHost = new StackPane(root);
         UserRepository userRepository = new InMemoryUserRepository();
         UserManager userManager = new UserManager(userRepository);
@@ -71,21 +71,20 @@ public class Main {
             boardManager.createBoard(group.getGroupCode());
 
             header.setOnProfile(() -> navigation.navigateTo(
-                    new ProfileController(loggedInUser, groupManager, userManager)
-            ));
+                    new ProfileController(loggedInUser, groupManager, userManager)));
 
             // Used AI for help in creating this
             HomePageView homeView = new HomePageView(false);
             HomePageController home = new HomePageController(
                     loggedInUser, groupManager, homeView, selectedGroup -> {
-                var details = new TaskDetailController(taskManager, overlayHost,
-                        boardId -> groupManager.getGroup(boardManager.getBoardById(boardId).getGroupId()));
-                var page = new GroupPageController(boardManager, taskManager, details, scheduleManager);
-                var groupView = page.createView(selectedGroup,
-                        () -> navigation.navigateTo(() -> homeView));
-                groupView.getStyleClass().add("board-background");
-                navigation.navigateTo(page);
-            });
+                        var details = new TaskDetailController(taskManager, overlayHost,
+                                boardId -> groupManager.getGroup(boardManager.getBoardById(boardId).getGroupId()));
+                        var page = new GroupPageController(boardManager, taskManager, details, scheduleManager);
+                        var groupView = page.createView(selectedGroup,
+                                () -> navigation.navigateTo(() -> homeView));
+                        groupView.getStyleClass().add("board-background");
+                        navigation.navigateTo(page);
+                    });
             navigation.navigateTo(home);
         }));
 
@@ -93,8 +92,7 @@ public class Main {
         stage.setTitle("Sign-in preview");
         Scene scene = new Scene(overlayHost, 1000, 620);
         scene.getStylesheets().add(
-                Main.class.getResource("/view/taskboard.css").toExternalForm()
-        );
+                Main.class.getResource("/view/taskboard.css").toExternalForm());
         stage.setScene(scene);
         stage.show();
     }

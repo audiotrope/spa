@@ -1,12 +1,13 @@
-package se.chalmers.group21.spa.model.ManagerTodo;
+package se.chalmers.group21.spa.model.ScheduleManagers;
 
 import se.chalmers.group21.spa.model.schedule.GroupSchedule;
 
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.UUID;
 
-public class ScheduleManager {
+public class GroupScheduleManager {
 
     private final Map<UUID, GroupSchedule> groupSchedules = new HashMap<>();
 
@@ -15,6 +16,6 @@ public class ScheduleManager {
     }
 
     public GroupSchedule getGroupScheduleByGroupId(UUID groupId) {
-        return groupSchedules.get(groupId);
+        return groupSchedules.computeIfAbsent(groupId, id -> new GroupSchedule(id, new ArrayList<>()));
     }
 }
