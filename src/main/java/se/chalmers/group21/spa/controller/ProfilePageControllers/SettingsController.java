@@ -1,5 +1,7 @@
 package se.chalmers.group21.spa.controller.ProfilePageControllers;
 
+import javafx.scene.Node;
+import se.chalmers.group21.spa.controller.Controller;
 import se.chalmers.group21.spa.model.User.User;
 import se.chalmers.group21.spa.model.User.UserManager;
 import se.chalmers.group21.spa.view.SettingsView;
@@ -16,7 +18,7 @@ import se.chalmers.group21.spa.view.SettingsView;
  * @author Carl Juréus
  */
 
-public class SettingsController {
+public class SettingsController implements Controller {
 
     private final User user;
     private final SettingsView view;
@@ -45,5 +47,10 @@ public class SettingsController {
         } catch (RuntimeException e) {
             view.setFeedback("Could not update username. Try again.");
         }
+    }
+
+    @Override
+    public Node getView() {
+        return view;
     }
 }
