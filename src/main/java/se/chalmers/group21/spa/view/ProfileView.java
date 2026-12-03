@@ -37,6 +37,8 @@ public class ProfileView {
         grid.setVgap(15);
         grid.setPadding(new Insets(20));
         root = new VBox();
+        root.getStyleClass().add("profile-page");
+        root.getStylesheets().add(getStylesheet());
         //root.setPadding(new Insets(20));
 
 
@@ -126,7 +128,7 @@ public class ProfileView {
 
     public String getStylesheet() {
         return getClass()
-                .getResource("/css/theme.css")
+                .getResource("/theme.css")
                 .toExternalForm();
     }
 

@@ -1,7 +1,5 @@
 package se.chalmers.group21.spa.controller.ToDoController;
 
-import javafx.scene.Node;
-import se.chalmers.group21.spa.controller.Controller;
 import se.chalmers.group21.spa.model.entities.Task;
 import se.chalmers.group21.spa.view.enums.DeadlineState;
 import se.chalmers.group21.spa.view.ToDo.*;

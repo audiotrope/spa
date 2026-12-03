@@ -1,5 +1,7 @@
 package se.chalmers.group21.spa.controller.ProfilePageControllers;
 
+import javafx.scene.Node;
+import se.chalmers.group21.spa.controller.Controller;
 import se.chalmers.group21.spa.model.Group.GroupManager;
 import se.chalmers.group21.spa.model.User.User;
 import se.chalmers.group21.spa.model.User.UserManager;
@@ -19,7 +21,7 @@ import se.chalmers.group21.spa.view.UserDetailsView;
 
 
 
-public class ProfileController {
+public class ProfileController implements Controller {
 
     private final ProfileView profileView;
     private final UserDetailsController userDetailsController;
@@ -53,6 +55,11 @@ public class ProfileController {
                 profileView.getGroupsView(),
                 groupManager
         );
+    }
+
+    @Override
+    public Node getView() {
+        return profileView.getView();
     }
 
     public ProfileView getProfileView() {

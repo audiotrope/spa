@@ -15,8 +15,17 @@ public class HomePageView extends VBox {
     private Button createGroup;
     private VBox groupList;
 
-    public HomePageView(){
+    public HomePageView() {
+        this(true);
+    }
+
+    public HomePageView(boolean showHeader) {
         createView();
+        if (!showHeader) {
+            getChildren().remove(header);
+        }
+        getStyleClass().add("home-page");
+        getStylesheets().add(getClass().getResource("/theme.css").toExternalForm());
     }
 
     public void createView(){
