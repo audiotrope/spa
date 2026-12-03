@@ -1,4 +1,4 @@
-package se.chalmers.group21.spa.view;
+package se.chalmers.group21.spa;
 
 import javafx.application.Application;
 

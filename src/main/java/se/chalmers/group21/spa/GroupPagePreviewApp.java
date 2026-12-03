@@ -1,14 +1,11 @@
-package se.chalmers.group21.spa.view;
+package se.chalmers.group21.spa;
 
 import javafx.application.Application;
 import javafx.scene.Scene;
 import javafx.scene.layout.StackPane;
 import javafx.stage.Stage;
 import se.chalmers.group21.spa.controller.*;
-import se.chalmers.group21.spa.controller.ToDoController.BoardController;
-import se.chalmers.group21.spa.controller.ToDoController.TaskCardController;
 import se.chalmers.group21.spa.controller.ToDoController.TaskDetailController;
-import se.chalmers.group21.spa.controller.ToDoController.TaskListController;
 import se.chalmers.group21.spa.model.Group.Group;
 import se.chalmers.group21.spa.model.Interfaces.BoardRepository;
 import se.chalmers.group21.spa.model.Interfaces.TaskRepository;
@@ -25,6 +22,7 @@ import java.time.DayOfWeek;
 import java.util.ArrayList;
 import se.chalmers.group21.spa.model.schedule.Event;
 import se.chalmers.group21.spa.model.schedule.UserSchedule;
+import se.chalmers.group21.spa.view.GroupPageView;
 
 import java.time.LocalDate;
 import java.util.List;
