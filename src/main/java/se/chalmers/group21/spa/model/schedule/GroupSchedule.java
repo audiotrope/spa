@@ -51,13 +51,19 @@ public class GroupSchedule implements Schedule {
 
         ArrayList<Event> meetingschedule = new ArrayList<Event>();
 
-        if (this.schedule.isEmpty()) {
-            return meetingschedule; // inga events, inget intervall att räkna på
-        }
+        // AI-genererad (Claude): tomt schema = den här veckan, annars första till sista
+        // eventets vecka
+        LocalDate from;
+        LocalDate to;
 
-        // schedule är sorterad på starttid, så första och sista eventet ger intervallet
-        LocalDate from = this.schedule.get(0).getStart().toLocalDate().with(DayOfWeek.MONDAY);
-        LocalDate to = this.schedule.get(this.schedule.size() - 1).getStart().toLocalDate().with(DayOfWeek.FRIDAY);
+        if (this.schedule.isEmpty()) {
+            from = LocalDate.now().with(DayOfWeek.MONDAY);
+            to = from.plusDays(4); // fredag
+        } else {
+            // schedule är sorterad på starttid, så första och sista eventet ger intervallet
+            from = this.schedule.get(0).getStart().toLocalDate().with(DayOfWeek.MONDAY);
+            to = this.schedule.get(this.schedule.size() - 1).getStart().toLocalDate().with(DayOfWeek.FRIDAY);
+        }
 
         for (LocalDate day = from; !day.isAfter(to); day = day.plusDays(1)) {
 
