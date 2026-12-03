@@ -69,7 +69,7 @@ public class GroupPagePreviewApp extends Application {
                 LocalDate.now().plusDays(10), board.getId(), lists.get(1).getId(), null);
 
         StackPane overlayHost = new StackPane();
-        TaskDetailController detailController = new TaskDetailController(taskManager, overlayHost, group);
+        TaskDetailController detailController = new TaskDetailController(taskManager, overlayHost, boardId -> group);
         GroupPageController pageController =
                 new GroupPageController(boardManager, taskManager, detailController, scheduleManager);
         GroupPageView page = pageController.createView(group, () -> System.out.println("Back to all groups"));

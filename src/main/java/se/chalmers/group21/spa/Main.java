@@ -11,10 +11,7 @@ import se.chalmers.group21.spa.view.HomePageView;
 import se.chalmers.group21.spa.controller.NavigationController;
 import se.chalmers.group21.spa.controller.ProfilePageControllers.ProfileController;
 import se.chalmers.group21.spa.controller.SignInController;
-import se.chalmers.group21.spa.controller.ToDoController.BoardController;
-import se.chalmers.group21.spa.controller.ToDoController.TaskCardController;
 import se.chalmers.group21.spa.controller.ToDoController.TaskDetailController;
-import se.chalmers.group21.spa.controller.ToDoController.TaskListController;
 import se.chalmers.group21.spa.model.Group.Group;
 import se.chalmers.group21.spa.model.Group.GroupManager;
 import se.chalmers.group21.spa.model.Interfaces.BoardRepository;
@@ -22,6 +19,7 @@ import se.chalmers.group21.spa.model.Interfaces.GroupRepository;
 import se.chalmers.group21.spa.model.Interfaces.TaskRepository;
 import se.chalmers.group21.spa.model.Interfaces.UserRepository;
 import se.chalmers.group21.spa.model.ManagerTodo.BoardManager;
+import se.chalmers.group21.spa.model.ManagerTodo.ScheduleManager;
 import se.chalmers.group21.spa.model.ManagerTodo.TaskManager;
 import se.chalmers.group21.spa.model.Memory.InMemoryBoard;
 import se.chalmers.group21.spa.model.Memory.InMemoryTask;
@@ -60,6 +58,7 @@ public class Main {
         BoardRepository boardRepository = new InMemoryBoard();
         BoardManager boardManager = new BoardManager(taskRepository, boardRepository);
         TaskManager taskManager = new TaskManager(taskRepository, boardRepository);
+        ScheduleManager scheduleManager = new ScheduleManager();
         StackPane overlayHost = new StackPane(root);
         UserRepository userRepository = new InMemoryUserRepository();
         UserManager userManager = new UserManager(userRepository);
@@ -79,11 +78,9 @@ public class Main {
             HomePageView homeView = new HomePageView(false);
             HomePageController home = new HomePageController(
                     loggedInUser, groupManager, homeView, selectedGroup -> {
-                var details = new TaskDetailController(taskManager, overlayHost, selectedGroup);
-                var cards = new TaskCardController(details);
-                var lists = new TaskListController(taskManager, cards, details);
-                var board = new BoardController(boardManager, lists);
-                var page = new GroupPageController(boardManager, board);
+                var details = new TaskDetailController(taskManager, overlayHost,
+                        boardId -> groupManager.getGroup(boardManager.getBoardById(boardId).getGroupId()));
+                var page = new GroupPageController(boardManager, taskManager, details, scheduleManager);
                 var groupView = page.createView(selectedGroup,
                         () -> navigation.navigateTo(() -> homeView));
                 groupView.getStyleClass().add("board-background");
