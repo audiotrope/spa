@@ -1,0 +1,42 @@
+package se.chalmers.group21.spa.controller.ToDoController;
+
+import se.chalmers.group21.spa.controller.Controller;
+import se.chalmers.group21.spa.model.ManagerTodo.TaskManager;
+import se.chalmers.group21.spa.model.enums.Status;
+import se.chalmers.group21.spa.view.ToDo.PersonalTasksView;
+import se.chalmers.group21.spa.view.ToDo.TaskListViewModel;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.UUID;
+
+/**
+ * The structure of this file was originally created by AI as a mockup. It has afterwards been changed by me to fit
+ * our application.
+ * Controller for a user's personal overview: all personal tasks and all group tasks the user is assigned to,
+ * across every group, shown in one column per status. It reuses TaskListController for the columns.
+ * @author Thyra Öfverström
+ */
+public class PersonalTasksController implements Controller {
+    private final PersonalTasksView view = new PersonalTasksView();
+    private final List<TaskListController> columns = new ArrayList<>();
+
+    public PersonalTasksController(TaskManager taskManager, TaskDetailController taskDetailController, UUID userId) {
+        // the second number is only the colour: the same colours as on the board (To do = beige, Doing = purple)
+        addColumn(taskManager, taskDetailController, userId, "To do", 1, Status.TODO);
+        addColumn(taskManager, taskDetailController, userId, "Doing", 0, Status.DOING);
+        addColumn(taskManager, taskDetailController, userId, "Done", 2, Status.DONE);
+        view.setColumns(columns.stream().map(TaskListController::getView).toList());
+    }
+
+    private void addColumn(TaskManager taskManager, TaskDetailController taskDetailController, UUID userId,
+                           String title, int colour, Status status) {
+        columns.add(new TaskListController(taskDetailController, new TaskListViewModel(title, colour),
+                () -> taskManager.getPersonalTasks(userId, status)));
+    }
+
+    @Override
+    public PersonalTasksView getView() {
+        return view;
+    }
+}

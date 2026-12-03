@@ -1,3 +1,4 @@
+/*
 package se.chalmers.group21.spa;
 
 import javafx.application.Application;
@@ -72,3 +73,4 @@ public class TaskListPreviewApp extends Application {
         launch(args);
     }
 }
+*/

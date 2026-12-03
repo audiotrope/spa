@@ -37,6 +37,7 @@ public class TaskListView extends VBox {
     private final Button addButton = new Button("+");
     private static final PseudoClass DROP_TARGET = PseudoClass.getPseudoClass("drop-target");
     private Consumer<UUID> onTaskDropped = id -> { };
+    private boolean dropEnabled = false;
 
 
     public TaskListView(TaskListViewModel viewModel) {
@@ -78,6 +79,11 @@ public class TaskListView extends VBox {
         return header;
     }
 
+    public void setAddButtonVisible(boolean visible) {
+        addButton.setVisible(visible);
+        addButton.setManaged(visible);
+    }
+
     private Button createAddButton() {
         addButton.getStyleClass().add("add-card");
         addButton.setMaxWidth(Double.MAX_VALUE);
@@ -99,17 +105,18 @@ public class TaskListView extends VBox {
 
     public void setOnTaskDropped(Consumer<UUID> onTaskDropped) {
         this.onTaskDropped = Objects.requireNonNull(onTaskDropped);
+        this.dropEnabled = true;
     }
 
     private void enableDropTarget() {
         setOnDragOver(event -> {
-            if (event.getDragboard().hasString()) {
+            if (dropEnabled && event.getDragboard().hasString()) {
                 event.acceptTransferModes(TransferMode.MOVE);
             }
             event.consume();
         });
         setOnDragEntered(event -> {
-            if (event.getDragboard().hasString()) {
+            if (dropEnabled && event.getDragboard().hasString()) {
                 pseudoClassStateChanged(DROP_TARGET, true);   // highlight the column
             }
         });

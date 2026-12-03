@@ -1,3 +1,4 @@
+/*
 package se.chalmers.group21.spa.view;
 
 import javafx.application.Application;
@@ -25,13 +26,15 @@ import java.time.LocalDate;
 import java.util.List;
 import java.util.Set;
 
+*/
 /**
  * The structure of this file was originally created by AI as a mockup. It has afterwards been changed by me to fit
  * our application.
  * This file is just to preview the view for a kanban board and will be extended and after that deleted when
  * all the views are done.
  * @author Thyra Öfverström
- */
+ *//*
+
 
 public class BoardPreviewApp extends Application {
 
@@ -80,4 +83,4 @@ public class BoardPreviewApp extends Application {
     public static void main(String[] args) {
         launch(args);
     }
-}
+}*/

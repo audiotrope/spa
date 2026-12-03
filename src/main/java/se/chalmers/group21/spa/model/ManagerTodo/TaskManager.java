@@ -17,7 +17,8 @@ import java.util.*;
  * retrieving the tasks. To store and retrieve tasks it uses the task repository.
  *
  * Methods genereated by AI: createGroupTask(String title,String description, LocalDate deadline, UUID boardId, UUID listId, Set<UUID> assignedUserIds),
- * getTaskById(UUID taskId), getTasksByListId(UUID listId), DEADLINE_ORDER
+ * getTaskById(UUID taskId), getTasksByListId(UUID listId), DEADLINE_ORDER, getPersonalTasks(UUID userId),
+ * getPersonalTasks(UUID userId, Status status)
  * @author Thyra Öfverström
 
  */
@@ -101,11 +102,20 @@ public class TaskManager {
         taskRepository.save(task);
     }
 
+    //AI
     public List<Task> getPersonalTasks(UUID userId) {
         List<Task> tasks = new ArrayList<>();
         tasks.addAll(taskRepository.findPersonal(userId));
         tasks.addAll(taskRepository.findAssignedGroup(userId));
+        tasks.sort(DEADLINE_ORDER);
         return tasks;
+    }
+
+    //AI
+    public List<Task> getPersonalTasks(UUID userId, Status status) {
+        return getPersonalTasks(userId).stream()
+                .filter(task -> task.getStatus() == status)
+                .toList();
     }
 
     //AI

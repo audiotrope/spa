@@ -51,45 +51,40 @@ public class GroupSchedule implements Schedule {
 
         ArrayList<Event> meetingschedule = new ArrayList<Event>();
 
-        LocalDateTime beforeEnd = null;
+        if (this.schedule.isEmpty()) {
+            return meetingschedule; // inga events, inget intervall att räkna på
+        }
 
-        for (Event e : this.schedule) {
+        // schedule är sorterad på starttid, så första och sista eventet ger intervallet
+        LocalDate from = this.schedule.get(0).getStart().toLocalDate().with(DayOfWeek.MONDAY);
+        LocalDate to = this.schedule.get(this.schedule.size() - 1).getStart().toLocalDate().with(DayOfWeek.FRIDAY);
 
-            if (e.getStart().getDayOfWeek() == DayOfWeek.SATURDAY || e.getStart().getDayOfWeek() == DayOfWeek.SUNDAY) {
+        for (LocalDate day = from; !day.isAfter(to); day = day.plusDays(1)) {
 
+            if (day.getDayOfWeek() == DayOfWeek.SATURDAY || day.getDayOfWeek() == DayOfWeek.SUNDAY) {
                 continue;
             }
 
-            LocalDate day = e.getStart().toLocalDate();
+            LocalDateTime beforeEnd = day.atTime(8, 0); // ledig från och med
+            LocalDateTime dayEnd = day.atTime(17, 0);
 
-            // kollar första och om vi har bytt dag
-            if (beforeEnd == null || !beforeEnd.toLocalDate().equals(day)) {
+            for (Event e : this.schedule) {
 
-                if (beforeEnd != null) {
-                    LocalDateTime dayEnd = beforeEnd.toLocalDate().atTime(17, 0);
-                    if (beforeEnd.isBefore(dayEnd)) { // kollar att inte båda är 17:00
-                        meetingschedule.add(new Event(beforeEnd, dayEnd, null, null, null));
-                    }
+                if (!e.getStart().toLocalDate().equals(day)) {
+                    continue; // eventet är en annan dag
                 }
 
-                beforeEnd = day.atTime(8, 0);
+                LocalDateTime start = e.getStart().isAfter(dayEnd) ? dayEnd : e.getStart();
+                if (start.isAfter(beforeEnd)) { // lucka före eventet
+                    meetingschedule.add(new Event(beforeEnd, start, null, null, null));
+                }
 
+                if (e.getEnd().isAfter(beforeEnd)) { // flyttar fram dagtiden
+                    beforeEnd = e.getEnd();
+                }
             }
 
-            if (e.getStart().isAfter(beforeEnd)) { // kollar om vi börjar 08:00
-                meetingschedule.add(new Event(beforeEnd, e.getStart(), null, null, null));
-            }
-
-            if (e.getEnd().isAfter(beforeEnd)) {// flyttar fram dagtiden.
-                beforeEnd = e.getEnd();
-            }
-
-        }
-
-        // ÄNDRAT: lägger till sista dagens tid fram till 17:00
-        if (beforeEnd != null) {
-            LocalDateTime dayEnd = beforeEnd.toLocalDate().atTime(17, 0);
-            if (beforeEnd.isBefore(dayEnd)) {
+            if (beforeEnd.isBefore(dayEnd)) { // resten av dagen fram till 17:00
                 meetingschedule.add(new Event(beforeEnd, dayEnd, null, null, null));
             }
         }
