@@ -1,4 +1,4 @@
-package se.chalmers.group21.spa.view.ToDo;
+package se.chalmers.group21.spa.view.kanban;
 
 import javafx.application.Platform;
 import javafx.geometry.Pos;
@@ -16,9 +16,13 @@ import java.util.function.Function;
 /**
  * The structure of this file was originally created by AI as a mockup. It has afterwards been changed by me to fit
  * our application.
- * This file handles the detail view for a task card, it comes up when you click on a task card. This is a StackPane
- * that has a VBox in it because we want it to lay on top of everything else when the detail view is opened. Also
- * a HBox for the buttons in the bottom.
+ * Panel for creating a task or editing an existing one: title, description, deadline and assigned users. It is
+ * shown on top of the rest of the application in the same window, so it shares the application's stylesheet. The
+ * view contains no business logic. It receives its start values as a TaskDetailViewModel and a list of
+ * AssigneeOptions. When the user presses Save, the input is handed to a handler as a TaskDetailResult. The handler
+ * returns an error message if the model rejects the input, and the panel then stays open and shows the message.
+ * The panel is a StackPane so that it can cover and be centered on top of the existing content. Inside it a VBox
+ * holds the form, and a HBox holds the buttons at the bottom.
  * @author Thyra Öfverström
  */
 

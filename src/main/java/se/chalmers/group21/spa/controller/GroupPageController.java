@@ -2,8 +2,8 @@ package se.chalmers.group21.spa.controller;
 
 import javafx.scene.Node;
 import javafx.scene.layout.Region;
-import se.chalmers.group21.spa.controller.ToDoController.BoardController;
-import se.chalmers.group21.spa.controller.ToDoController.TaskDetailController;
+import se.chalmers.group21.spa.controller.kanbanController.BoardController;
+import se.chalmers.group21.spa.controller.kanbanController.TaskDetailController;
 import se.chalmers.group21.spa.model.Group.Group;
 import se.chalmers.group21.spa.model.ManagerTodo.BoardManager;
 import se.chalmers.group21.spa.model.ManagerTodo.TaskManager;
@@ -21,11 +21,12 @@ import java.util.Map;
 import java.util.function.Function;
 
 /**
- * Connects a group to its page. It decides what each tab shows. The To do's tab
- * shows the group's board, and the
- * other tabs show a placeholder until the code that owns them registers its
- * content with registerTab, so a new tab
- * does not require any change here.
+ * The structure of this file was originally created by AI as a mockup. It has afterwards been changed by me to fit
+ * our application.
+ * Controller for the page of a group. It builds the page and decides what each tab shows: the To do's tab shows
+ * the board of the group, the Schedule tab shows the group's schedule, and the other tabs show a placeholder.
+ * Other code can add content to a tab with registerTab, so a new tab does not require any change here. The back
+ * link is handled by whoever creates the page, through a callback.
  *
  * @author Thyra Öfverström
  */

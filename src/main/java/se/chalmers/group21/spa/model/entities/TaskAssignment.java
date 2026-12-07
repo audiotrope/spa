@@ -4,9 +4,9 @@ import java.util.Objects;
 import java.util.UUID;
 
 /**
- * This class represents the assignments of a group task to a specific user. It does this by storing the unique ID
- * of the assigned user. It also allows multiple users to be assignedto the same group task. It also prevents the same
- * user from being assigned multiple times to the same task.
+ * Represents the assignment of a group task to one user, by storing the unique ID of the user. Several users can
+ * be assigned to the same task. Two assignments are equal if they have the same user ID, which prevents the same
+ * user from being assigned twice to a task.
  *
  * Methods genereated by AI: equals(Object obj)
  * @author Thyra Öfverström

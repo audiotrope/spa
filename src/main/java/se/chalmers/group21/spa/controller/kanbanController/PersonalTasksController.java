@@ -1,10 +1,10 @@
-package se.chalmers.group21.spa.controller.ToDoController;
+package se.chalmers.group21.spa.controller.kanbanController;
 
 import se.chalmers.group21.spa.controller.Controller;
 import se.chalmers.group21.spa.model.ManagerTodo.TaskManager;
 import se.chalmers.group21.spa.model.enums.Status;
-import se.chalmers.group21.spa.view.ToDo.PersonalTasksView;
-import se.chalmers.group21.spa.view.ToDo.TaskListViewModel;
+import se.chalmers.group21.spa.view.kanban.PersonalTasksView;
+import se.chalmers.group21.spa.view.kanban.TaskListViewModel;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -13,8 +13,9 @@ import java.util.UUID;
 /**
  * The structure of this file was originally created by AI as a mockup. It has afterwards been changed by me to fit
  * our application.
- * Controller for a user's personal overview: all personal tasks and all group tasks the user is assigned to,
- * across every group, shown in one column per status. It reuses TaskListController for the columns.
+ * Controller for a user's personal overview. It shows all personal tasks and all group tasks the user is assigned
+ * to, in all groups, in one column per status. The columns are TaskListControllers, which are reused with a
+ * different supplier of tasks. The overview is read-only: tasks cannot be added or moved between the columns.
  * @author Thyra Öfverström
  */
 public class PersonalTasksController implements Controller {
@@ -22,7 +23,6 @@ public class PersonalTasksController implements Controller {
     private final List<TaskListController> columns = new ArrayList<>();
 
     public PersonalTasksController(TaskManager taskManager, TaskDetailController taskDetailController, UUID userId) {
-        // the second number is only the colour: the same colours as on the board (To do = beige, Doing = purple)
         addColumn(taskManager, taskDetailController, userId, "To do", 1, Status.TODO);
         addColumn(taskManager, taskDetailController, userId, "Doing", 0, Status.DOING);
         addColumn(taskManager, taskDetailController, userId, "Done", 2, Status.DONE);

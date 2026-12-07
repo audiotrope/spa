@@ -1,13 +1,9 @@
-package se.chalmers.group21.spa.controller.ToDoController;
+package se.chalmers.group21.spa.controller.kanbanController;
 
-import javafx.scene.Node;
 import se.chalmers.group21.spa.controller.Controller;
-import se.chalmers.group21.spa.model.ManagerTodo.TaskManager;
 import se.chalmers.group21.spa.model.entities.Task;
-import se.chalmers.group21.spa.model.entities.TaskList;
-import se.chalmers.group21.spa.view.ToDo.TaskCardView;
-import se.chalmers.group21.spa.view.ToDo.TaskListView;
-import se.chalmers.group21.spa.view.ToDo.TaskListViewModel;
+import se.chalmers.group21.spa.view.kanban.TaskListView;
+import se.chalmers.group21.spa.view.kanban.TaskListViewModel;
 
 import java.util.List;
 import java.util.UUID;
@@ -15,9 +11,12 @@ import java.util.function.Consumer;
 import java.util.function.Supplier;
 
 /**
- * Connects a TaskList to its view. It fetches the tasks of the list from TaskManager, lets TaskCardController
- * create a card for each of them and puts the cards in a TaskListView. When the add button is pressed it asks
- * TaskDetailController to open the panel for a new task, and adds the created task as a card in the list.
+ * The structure of this file was originally created by AI as a mockup. It has afterwards been changed by me to fit
+ * our application.
+ * Controller for one column of tasks. It does not know where its tasks come from. It receives a supplier that
+ * fetches them, so the same controller serves both the lists of a board and the status columns of a user's
+ * personal overview. For every task it creates a TaskCardController and puts the cards in the view. The add button
+ * and drag and drop are only enabled when a handler has been set for them.
  * @author Thyra Öfverström
  */
 public class TaskListController implements Controller {

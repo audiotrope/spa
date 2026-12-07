@@ -1,4 +1,4 @@
-package se.chalmers.group21.spa.view.ToDo;
+package se.chalmers.group21.spa.view.kanban;
 
 import javafx.scene.layout.ColumnConstraints;
 import javafx.scene.layout.GridPane;
@@ -9,8 +9,10 @@ import java.util.List;
 /**
  * The structure of this file was originally created by AI as a mockup. It has afterwards been changed by me to fit
  * our application.
- * This file handles the view for a group board containing four task lists as the design suggestion.
- * The view is a GridPane. Task and Tasklists are VBox so the board creates a grid that has VBoxes in it.
+ * Displays the four task lists of a board in the layout of the design: the first two lists are full-height
+ * columns, and the third and fourth are stacked on top of each other in the last column. The view only receives
+ * ready-made TaskListViews, so it knows nothing about boards or tasks. The layout is made for exactly four lists,
+ * since users cannot add more.
  * @author Thyra Öfverström
  */
 

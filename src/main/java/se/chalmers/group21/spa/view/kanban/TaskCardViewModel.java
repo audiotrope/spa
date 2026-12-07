@@ -1,4 +1,4 @@
-package se.chalmers.group21.spa.view.ToDo;
+package se.chalmers.group21.spa.view.kanban;
 
 import se.chalmers.group21.spa.view.enums.DeadlineState;
 
@@ -6,6 +6,7 @@ import java.time.LocalDate;
 import java.util.UUID;
 
 /**
+ * This file is made by AI.
  * Read-only data needed to display a single task card. It is created by TaskCardController from a Task and passed
  * to TaskCardView, so the view never has to know about the Task entity and cannot modify the model directly.
  * The deadline state is calculated in the controller, so the view only decides how to style it.

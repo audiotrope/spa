@@ -1,8 +1,9 @@
-package se.chalmers.group21.spa.view.ToDo;
+package se.chalmers.group21.spa.view.kanban;
 
 import java.time.LocalDate;
 
 /**
+ * This file is made by AI.
  * Read-only start values for the edit panel (TaskDetailView). It is created by TaskCardController from a Task when
  * a card is clicked, so the panel can fill in its fields without depending on the Task entity.
  *

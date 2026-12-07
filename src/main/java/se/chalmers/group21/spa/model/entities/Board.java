@@ -5,9 +5,10 @@ import se.chalmers.group21.spa.model.enums.Status;
 import java.util.*;
 
 /**
- * This class represents a board belonging to a specific group. It contains and managers the task lists beloning to the
- * board. It also handles operations such as addning, removning and reordering task lists. When moving tasks it
- * validates that tasks are moved to a valid list within the board.
+ * Represents the board of one group. It owns the task lists of the board and keeps them in order. A new board is
+ * created with four default lists (Ongoing, To do, Done and Backlog) through create, and a board that is read from
+ * storage is recreated with restore. The board also finds and reorders its lists, and validates and performs the
+ * move of a task to another list on the same board, so that the task gets the status of the new list.
  *
  * Methods genereated by AI: reorderTaskList(UUID listId, int newPosition), moveTask(Task task, UUID targetListId),
  * findList(UUID listId), restore(UUID id, UUID groupId, List<TaskList> taskLists)

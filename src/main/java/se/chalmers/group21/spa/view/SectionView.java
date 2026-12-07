@@ -6,6 +6,12 @@ import javafx.scene.control.Label;
 import javafx.scene.layout.Priority;
 import javafx.scene.layout.VBox;
 
+/**
+ * This file was made by AI.
+ * A heading with a short description above some content, used as the frame of a tab. It knows nothing about what
+ * the content is, so it can be reused by any tab, and it gives all tabs the same look.
+ * @author Thyra Öfverström
+ */
 public class SectionView extends VBox {
     public SectionView(String title, String description, Node content) {
         setSpacing(6);

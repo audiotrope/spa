@@ -11,10 +11,11 @@ import java.time.LocalDate;
 import java.util.*;
 
 /**
- * This class handles the application's task related operations. It creates, updates and deletes both personal and
- * group tasks. It also manages task assignments and unassignments. It retrives tasks based on their list, owner or
- * assigned user. For the user's personal task overview it combines personal tasks and assigned group tasks when
- * retrieving the tasks. To store and retrieve tasks it uses the task repository.
+ * Handles the task related use cases of the application. It creates, updates and deletes personal and group tasks,
+ * and assigns and unassigns users. Tasks are stored and retrieved through TaskRepository. The tasks of a list are
+ * returned sorted by deadline (unfinished tasks first, the earliest deadline first and tasks without deadline
+ * last), and the tasks of a user's personal overview combine personal tasks with the group tasks the user is
+ * assigned to. A new group task gets the status of the list it is created in.
  *
  * Methods genereated by AI: createGroupTask(String title,String description, LocalDate deadline, UUID boardId, UUID listId, Set<UUID> assignedUserIds),
  * getTaskById(UUID taskId), getTasksByListId(UUID listId), DEADLINE_ORDER, getPersonalTasks(UUID userId),

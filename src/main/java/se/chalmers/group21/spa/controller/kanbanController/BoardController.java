@@ -1,20 +1,20 @@
-package se.chalmers.group21.spa.controller.ToDoController;
+package se.chalmers.group21.spa.controller.kanbanController;
 
-import javafx.scene.Node;
 import se.chalmers.group21.spa.controller.Controller;
 import se.chalmers.group21.spa.model.ManagerTodo.BoardManager;
 import se.chalmers.group21.spa.model.ManagerTodo.TaskManager;
 import se.chalmers.group21.spa.model.entities.TaskList;
-import se.chalmers.group21.spa.view.ToDo.BoardView;
-import se.chalmers.group21.spa.view.ToDo.TaskListView;
-import se.chalmers.group21.spa.view.ToDo.TaskListViewModel;
+import se.chalmers.group21.spa.view.kanban.BoardView;
+import se.chalmers.group21.spa.view.kanban.TaskListViewModel;
 
 import java.util.*;
 
 /**
  * The structure of this file was originally created by AI as a mockup. It has afterwards been changed by me to fit
  * our application.
- *
+ * Controller for the board of a group. It builds the board view and creates one TaskListController for each list
+ * on the board. When a task is dropped on a list it asks BoardManager to move the task, and then refreshes all
+ * lists, since both the old and the new list change.
  * @author Thyra Öfverström
  */
 
