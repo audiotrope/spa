@@ -5,6 +5,12 @@ import java.io.FileInputStream;
 import java.io.IOException;
 import java.util.Properties;
 
+/**
+ * This is where we get the public URL and publishable key needed to connect to supabase. The URL and the key are put in
+ * supabase.properties.
+ * @author Carl Juréus
+ */
+
 public class SupabaseConfig {
 
     private static final Properties properties = new Properties();

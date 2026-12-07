@@ -5,6 +5,17 @@ import javafx.scene.control.Label;
 import javafx.scene.control.ScrollPane;
 import javafx.scene.layout.VBox;
 
+/**
+ * Groups View
+ *
+ * A part of the profile page, where we display each group that the users is a part of, and what role the user has in
+ * that group. The style is set using the CSS file for easier modification.
+ * The individual group boxes is put in a scrollpane so that you can scroll between the groups and don't have to display
+ * everything at once.
+ * @author Carl Juréus
+ */
+
+
 public class GroupsView extends VBox {
     private Label groupsLabel;
     private ScrollPane scrollPane;

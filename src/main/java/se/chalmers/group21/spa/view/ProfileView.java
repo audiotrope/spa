@@ -10,6 +10,18 @@ import javafx.scene.text.Text;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.RowConstraints;
 
+/**
+ * The profile view. Displays the different subviews, user details, groups, settings and about views.
+ * In profile view the users can see what groups they are in, and what role they have in the groups.
+ * The users can also change their username.
+ * The view has no application logic. The controllers provide relevant information for the different subviews.
+ * The profile view only provides a layout where you can put the other views. The profile view is modular in the sense
+ * that you can simply put in any other view you want to display in the grid.
+ * What is not modular at the moment is the SPA text displayed above the grid. This is hard coded and could be replaced
+ * with a logo view.
+ * @author Carl Juréus
+ */
+
 public class ProfileView {
 
     private VBox root;
@@ -98,7 +110,6 @@ public class ProfileView {
         grid.setMaxSize(Double.MAX_VALUE, Double.MAX_VALUE);
         grid.setMinSize(0, 0);
 
-
         root.getChildren().add(grid);
     }
 
@@ -109,9 +120,7 @@ public class ProfileView {
 
     public void setUserDetailsView(VBox view){
         userDetails.getChildren().add(view);
-        //view.setVisible(true);
-        //view.setManaged(true);
-        //view.setMinSize(300, 200);
+
     }
     public UserDetailsView getUserDetailsView() {
         return userDetails;

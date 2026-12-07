@@ -9,6 +9,20 @@ import javafx.scene.layout.Priority;
 import javafx.scene.layout.Region;
 import javafx.scene.layout.VBox;
 
+/**
+ * This is the home page view. Here we display the differents groups that a members is a part of. This is also where you
+ * navigate to your different groups. This is also where you are provided with the option to create a new group.
+ *
+ * This class only handles the view. It contains no logic. The controller adds the groups to the list through the
+ * addGroupRow() and also ads the button navigation.
+ *
+ * AI helped create the lambda-function in addGroupRow().
+ *
+ *
+ * @author Carl Juréus
+ */
+
+
 public class HomePageView extends VBox {
     private HeaderView header;
     private Label title;
@@ -59,13 +73,14 @@ public class HomePageView extends VBox {
     }
 
     public void addGroupRow(String groupName, Runnable onGoTo){
-        //getStyleClass().add("group-details");
         Label nameLabel = new Label(groupName);
         nameLabel.getStyleClass().add("group-row-name");
 
 
         Button goToButton = new Button("Go to");
         goToButton.getStyleClass().add("pill-button");
+
+        //Help from AI
         goToButton.setOnAction(e -> onGoTo.run());
 
         Region spacer = new Region();

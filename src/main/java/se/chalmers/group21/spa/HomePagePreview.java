@@ -12,7 +12,7 @@ import se.chalmers.group21.spa.model.memory.InMemoryGroupRepo;
 import se.chalmers.group21.spa.model.memory.InMemoryTask;
 import se.chalmers.group21.spa.model.memory.InMemoryUserRepository;
 import se.chalmers.group21.spa.model.User.User;
-import se.chalmers.group21.spa.view.HomePageController;
+import se.chalmers.group21.spa.controller.HomePageController;
 import se.chalmers.group21.spa.view.HomePageView;
 
 public class HomePagePreview extends Application {

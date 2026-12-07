@@ -4,6 +4,12 @@ import javafx.geometry.Pos;
 import javafx.scene.control.Label;
 import javafx.scene.layout.VBox;
 
+/**
+ * A simple view that just shows a text that informs about us, and what our goal is.
+ * For the 'About box' in the profile page
+ * @author Carl Juréus
+ */
+
 public class AboutView extends VBox {
     private Label title;
     private Label information;

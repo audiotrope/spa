@@ -6,20 +6,26 @@ import se.chalmers.group21.spa.model.entities.TaskAssignment;
 
 import java.util.*;
 
+/**
+ * User class
+ *
+ * This is how we build a user. Each user has a unique ID nr and a username.
+ *
+ * User provides functions to create, identify, find and update users.
+ *
+ * @author Carl Juréus
+ *
+ */
 
 public class User {
     private String username;
     private final UUID userId;
-    private final ArrayList<String> courses;
 
-    //TODO
-    //Todos todos;
-    //Schedule schedule;
+
 
     public User(UUID id, String username){
         this.userId = id;
         this.username = username;
-        this.courses = new ArrayList<>();
 
     }
 
@@ -54,12 +60,6 @@ public class User {
         return Objects.hash(userId);
     }
 
-    public void removeCourse (String course){
-        courses.remove(course);
-    }
-    public void addCourse (String courseName){
-        courses.add(courseName);
-    }
     public UUID getUserId(){
         return userId;
     }

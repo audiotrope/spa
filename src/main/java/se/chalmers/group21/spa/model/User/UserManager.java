@@ -5,6 +5,18 @@ import se.chalmers.group21.spa.model.interfaces.UserRepository;
 
 import java.util.UUID;
 
+/**
+ * User manager.
+ *
+ * This manager connects the user with the repository of our choice. I have only implemented InMemory and a Supabase
+ * repository. But this makes it easier for us to chose what kind of repo we want to use. It doesn't matter if we use
+ * inMemory or a DB the UserManger will update or retrieve the information from the correct place, since the repositories
+ * is an interface.
+ *
+ * @author Carl Juréus
+ *
+ */
+
 public class UserManager {
     private final UserRepository repo;
 
