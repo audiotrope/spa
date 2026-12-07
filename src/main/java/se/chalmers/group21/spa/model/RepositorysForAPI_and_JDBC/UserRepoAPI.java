@@ -5,7 +5,7 @@ import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 import se.chalmers.group21.spa.model.Database.SupabaseClient;
-import se.chalmers.group21.spa.model.Interfaces.UserRepository;
+import se.chalmers.group21.spa.model.interfaces.UserRepository;
 import se.chalmers.group21.spa.model.User.User;
 
 import java.io.IOException;

@@ -1,6 +1,6 @@
-package se.chalmers.group21.spa.model.Memory;
+package se.chalmers.group21.spa.model.memory;
 
-import se.chalmers.group21.spa.model.Interfaces.BoardRepository;
+import se.chalmers.group21.spa.model.interfaces.BoardRepository;
 import se.chalmers.group21.spa.model.entities.Board;
 
 import java.util.HashMap;

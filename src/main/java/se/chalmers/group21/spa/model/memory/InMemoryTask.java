@@ -1,6 +1,6 @@
-package se.chalmers.group21.spa.model.Memory;
+package se.chalmers.group21.spa.model.memory;
 
-import se.chalmers.group21.spa.model.Interfaces.TaskRepository;
+import se.chalmers.group21.spa.model.interfaces.TaskRepository;
 import se.chalmers.group21.spa.model.entities.Task;
 import se.chalmers.group21.spa.model.enums.TaskType;
 

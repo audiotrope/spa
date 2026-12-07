@@ -2,7 +2,6 @@ package se.chalmers.group21.spa.controller.ProfilePageControllers;
 
 import se.chalmers.group21.spa.model.Group.Group;
 import se.chalmers.group21.spa.model.Group.GroupManager;
-import se.chalmers.group21.spa.model.Interfaces.GroupRepository;
 import se.chalmers.group21.spa.model.User.User;
 import se.chalmers.group21.spa.view.GroupsView;
 

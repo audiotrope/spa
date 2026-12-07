@@ -1,8 +1,8 @@
 package se.chalmers.group21.spa.controller.kanbanController;
 
 import se.chalmers.group21.spa.controller.Controller;
-import se.chalmers.group21.spa.model.ManagerTodo.BoardManager;
-import se.chalmers.group21.spa.model.ManagerTodo.TaskManager;
+import se.chalmers.group21.spa.model.managerKanban.BoardManager;
+import se.chalmers.group21.spa.model.managerKanban.TaskManager;
 import se.chalmers.group21.spa.model.entities.TaskList;
 import se.chalmers.group21.spa.view.kanban.BoardView;
 import se.chalmers.group21.spa.view.kanban.TaskListViewModel;

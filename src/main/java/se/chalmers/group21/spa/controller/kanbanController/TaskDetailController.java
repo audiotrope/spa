@@ -2,7 +2,7 @@ package se.chalmers.group21.spa.controller.kanbanController;
 
 import javafx.scene.layout.StackPane;
 import se.chalmers.group21.spa.model.Group.Group;
-import se.chalmers.group21.spa.model.ManagerTodo.TaskManager;
+import se.chalmers.group21.spa.model.managerKanban.TaskManager;
 import se.chalmers.group21.spa.model.entities.Task;
 import se.chalmers.group21.spa.model.entities.TaskAssignment;
 import se.chalmers.group21.spa.model.enums.TaskType;

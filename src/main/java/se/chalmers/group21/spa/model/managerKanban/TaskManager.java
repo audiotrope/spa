@@ -1,7 +1,7 @@
-package se.chalmers.group21.spa.model.ManagerTodo;
+package se.chalmers.group21.spa.model.managerKanban;
 
-import se.chalmers.group21.spa.model.Interfaces.BoardRepository;
-import se.chalmers.group21.spa.model.Interfaces.TaskRepository;
+import se.chalmers.group21.spa.model.interfaces.BoardRepository;
+import se.chalmers.group21.spa.model.interfaces.TaskRepository;
 import se.chalmers.group21.spa.model.entities.Board;
 import se.chalmers.group21.spa.model.entities.Task;
 import se.chalmers.group21.spa.model.entities.TaskList;

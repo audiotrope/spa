@@ -1,7 +1,7 @@
 package se.chalmers.group21.spa.model.User;
 
 
-import se.chalmers.group21.spa.model.Interfaces.UserRepository;
+import se.chalmers.group21.spa.model.interfaces.UserRepository;
 
 import java.util.UUID;
 
