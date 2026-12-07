@@ -10,12 +10,12 @@ import java.util.Set;
 import java.util.UUID;
 
 /**
- * This class represents an individual task, it can be either personal och group-related.It stores information sush
- * as title, description, status, deadline and tasktype.
- * For personal tasks: it stores the unique ID of the user who owns the task.
- * For group tasks: it stores the board and list IDs and managers its assignments.
- * A Task handles changes to its own state, such as title, status, deadline and description. It also determines whether
- * a task is overdue or approaching its deadline (for dynamic change without users input).
+ * Represents a single task, which is either personal or belongs to a group. It stores the title, description,
+ * status, deadline and type. A personal task stores the ID of its owner. A group task stores the IDs of its board
+ * and list, and manages its assignments. A task handles changes to its own state and enforces its own rules: the
+ * title cannot be empty, and only group tasks can have assigned users. It also decides if the deadline has passed
+ * or is close, and a finished task is never overdue. New tasks are created with createPersonal and createGroup,
+ * and restore recreates a task that was read from storage with the ID, status and assignments it had.
  *
  * Methods genereated by AI: assignUser(UUID userId),
  * createPersonal(String title, String description, LocalDate deadline, UUID ownerId),

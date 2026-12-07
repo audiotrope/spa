@@ -11,7 +11,7 @@ import se.chalmers.group21.spa.view.HomePageView;
 import se.chalmers.group21.spa.controller.NavigationController;
 import se.chalmers.group21.spa.controller.ProfilePageControllers.ProfileController;
 import se.chalmers.group21.spa.controller.SignInController;
-import se.chalmers.group21.spa.controller.ToDoController.TaskDetailController;
+import se.chalmers.group21.spa.controller.kanbanController.TaskDetailController;
 import se.chalmers.group21.spa.model.Group.Group;
 import se.chalmers.group21.spa.model.Group.GroupManager;
 import se.chalmers.group21.spa.model.Interfaces.BoardRepository;

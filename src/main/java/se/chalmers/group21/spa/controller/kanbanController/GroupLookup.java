@@ -1,4 +1,4 @@
-package se.chalmers.group21.spa.controller.ToDoController;
+package se.chalmers.group21.spa.controller.kanbanController;
 
 import se.chalmers.group21.spa.model.Group.Group;
 

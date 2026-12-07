@@ -17,9 +17,11 @@ import java.util.Objects;
 import java.util.function.Consumer;
 
 /**
- * The page of a group: a back link, the group's name, a row of tab buttons and an area that shows the content of
- * the selected tab. The view contains no logic. It tells its controller when a tab is pressed, and the controller
- * decides what to show by calling showTab.
+ * The structure of this file was originally created by AI as a mockup. It has afterwards been changed by me to fit
+ * our application.
+ * The page of a group: a back link, the name of the group, a row of tab buttons and an area that shows the content
+ * of the selected tab. The view contains no logic. It tells its controller when a tab or the back link is pressed,
+ * and the controller decides what to show by calling showTab.
  * @author Thyra Öfverström
  */
 public class GroupPageView extends VBox {

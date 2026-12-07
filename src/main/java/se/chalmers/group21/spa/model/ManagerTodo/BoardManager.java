@@ -11,9 +11,10 @@ import java.util.List;
 import java.util.UUID;
 
 /**
- * This class handles board related operations. It creates and retrieves boards associated whit groups. It also
- * creates, deletes, renames and reoder task lists. It also handles moving tasks between lists on a board. Board and
- * task repositories are used to access presist data.
+ * Handles the board related use cases of the application. It creates and retrieves the board of a group, which
+ * starts with four default lists, and it creates, deletes, renames and reorders task lists. It also moves a task
+ * to another list, which gives the task the status of the list. The board and task repositories are used to
+ * access stored data.
  *
  * Methods genereated by AI: createBoard(UUID groupId), createTaskList(UUID boardId, String title),
  * deleteTaskList(UUID boardId, TaskList taskList), renameTaskList(UUID boardId, TaskList wantedTaskList, String title),

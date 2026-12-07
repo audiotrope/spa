@@ -1,4 +1,4 @@
-package se.chalmers.group21.spa.view.ToDo;
+package se.chalmers.group21.spa.view.kanban;
 
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
@@ -22,8 +22,10 @@ import java.util.function.Consumer;
 /**
  * The structure of this file was originally created by AI as a mockup. It has afterwards been changed by me to fit
  * our application.
- * This file handles the view for a task card by creating it as a VBox.
- * For the design of the card the file uses resourses-view-taskborad.css.
+ * Displays a single task as a card with the title, an optional description, the deadline with a colour that shows
+ * how urgent it is, and the number of assigned users. The card reports a click through a handler, and it can be
+ * dragged to move the task to another list. update fills the card with new data. The view only knows its
+ * TaskCardViewModel and contains no business logic. All colours and sizes are defined in taskboard.css.
  * @author Thyra Öfverström
  */
 

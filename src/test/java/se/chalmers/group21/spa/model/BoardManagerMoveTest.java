@@ -17,7 +17,8 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
 /**
- * This class handles the tests of the logic to move a task. This file is written by AI.
+ * This file was made by AI.
+ * This class handles the tests of the logic to move a task.
  * @author Thyra Öfverström
  */
 

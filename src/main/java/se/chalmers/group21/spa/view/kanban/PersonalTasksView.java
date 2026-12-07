@@ -1,4 +1,4 @@
-package se.chalmers.group21.spa.view.ToDo;
+package se.chalmers.group21.spa.view.kanban;
 
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Priority;
@@ -8,8 +8,8 @@ import java.util.List;
 /**
  * The structure of this file was originally created by AI as a mockup. It has afterwards been changed by me to fit
  * our application.
- * Shows the status columns of a user's personal task overview next to each other, sharing the width equally.
- * The view only receives ready-made TaskListViews.
+ * Displays the status columns of a user's personal task overview next to each other, sharing the width equally.
+ * The view only receives ready-made TaskListViews, so it knows nothing about tasks.
  * @author Thyra Öfverström
  */
 public class PersonalTasksView extends HBox {

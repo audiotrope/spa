@@ -1,4 +1,4 @@
-package se.chalmers.group21.spa.view.ToDo;
+package se.chalmers.group21.spa.view.kanban;
 
 import javafx.css.PseudoClass;
 import javafx.geometry.Insets;
@@ -23,7 +23,10 @@ import java.util.function.Consumer;
 /**
  * The structure of this file was originally created by AI as a mockup. It has afterwards been changed by me to fit
  * our application.
- * This file handles the view for a tasklist as a VBox.
+ * Displays one task list as a coloured column with a title, a counter, an add button and the task cards of the
+ * list. When the list has no cards a text is shown instead. The column is a drop target for cards, and reports a
+ * drop through a handler. The view only receives ready-made TaskCardViews and a TaskListViewModel, so it knows
+ * nothing about tasks. The colour is chosen from the position of the list through taskboard.css.
  * @author Thyra Öfverström
  */
 

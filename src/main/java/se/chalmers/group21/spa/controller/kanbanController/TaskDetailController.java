@@ -1,26 +1,28 @@
-package se.chalmers.group21.spa.controller.ToDoController;
+package se.chalmers.group21.spa.controller.kanbanController;
 
-import javafx.scene.Node;
 import javafx.scene.layout.StackPane;
-import se.chalmers.group21.spa.controller.Controller;
 import se.chalmers.group21.spa.model.Group.Group;
 import se.chalmers.group21.spa.model.ManagerTodo.TaskManager;
 import se.chalmers.group21.spa.model.entities.Task;
 import se.chalmers.group21.spa.model.entities.TaskAssignment;
 import se.chalmers.group21.spa.model.enums.TaskType;
-import se.chalmers.group21.spa.view.ToDo.AssigneeOption;
-import se.chalmers.group21.spa.view.ToDo.TaskDetailResult;
-import se.chalmers.group21.spa.view.ToDo.TaskDetailView;
-import se.chalmers.group21.spa.view.ToDo.TaskDetailViewModel;
+import se.chalmers.group21.spa.view.kanban.AssigneeOption;
+import se.chalmers.group21.spa.view.kanban.TaskDetailResult;
+import se.chalmers.group21.spa.view.kanban.TaskDetailView;
+import se.chalmers.group21.spa.view.kanban.TaskDetailViewModel;
 
 import java.util.*;
 import java.util.function.Consumer;
 import java.util.stream.Collectors;
 
 /**
- * Handles the panel used to edit an existing task or create a new one. It shows a TaskDetailView on top of the
- * application, passes the input to TaskManager when the user saves, and reports the result back to the caller
- * through a callback. If the model rejects the input, the error message is returned to the panel.
+ * The structure of this file was originally created by AI as a mockup. It has afterwards been changed by me to fit
+ * our application.
+ * Handles the panel used to create a new task or edit an existing one. It shows a TaskDetailView on top of the
+ * application and passes the input to TaskManager when the user saves. The result is reported to the caller
+ * through a callback. If the model rejects the input, the error message is returned to the panel, which stays
+ * open and shows it. The controller does not own a single view, so it does not implement Controller. It finds the
+ * group of a task through GroupLookup, so it works for tasks from any group.
  * @author Thyra Öfverström
  */
 public class TaskDetailController{

@@ -1,11 +1,11 @@
-package se.chalmers.group21.spa;
+/*package se.chalmers.group21.spa;
 
 import javafx.application.Application;
 import javafx.scene.Scene;
 import javafx.scene.layout.StackPane;
 import javafx.stage.Stage;
 import se.chalmers.group21.spa.controller.*;
-import se.chalmers.group21.spa.controller.ToDoController.TaskDetailController;
+import se.chalmers.group21.spa.controller.kanbanController.TaskDetailController;
 import se.chalmers.group21.spa.model.Group.Group;
 import se.chalmers.group21.spa.model.Interfaces.BoardRepository;
 import se.chalmers.group21.spa.model.Interfaces.TaskRepository;
@@ -91,3 +91,4 @@ public class GroupPagePreviewApp extends Application {
                 launch(args);
         }
 }
+*/

@@ -19,7 +19,8 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 
 /**
- * This class handles the tests of the logic that the tasks gets sorted by their deadlines. This file is written by AI.
+ * This file was made by AI.
+ * This class handles the tests of the logic that the tasks gets sorted by their deadlines.
  * @author Thyra Öfverström
  */
 
