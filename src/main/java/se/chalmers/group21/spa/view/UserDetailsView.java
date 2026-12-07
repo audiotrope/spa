@@ -4,6 +4,12 @@ import javafx.geometry.Pos;
 import javafx.scene.layout.VBox;
 import javafx.scene.control.Label;
 
+/**
+ * This is the user details view. This is where we display the username and the users unique code. The view has no
+ * application logic and only displays what the controller provides.
+ *
+ * @author Carl Juréus
+ */
 
 public class UserDetailsView extends VBox{
     private Label nameLabel;

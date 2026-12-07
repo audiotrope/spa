@@ -14,6 +14,19 @@ import java.nio.charset.StandardCharsets;
 import java.util.Map;
 import java.util.UUID;
 
+/**
+ * Defines the operations for accessing and managing users in the application.
+ *
+ * The UserRepoAPI acts as an interface between the application and supabase.
+ * It specifies methods for creating, retrieving, updating and deleting users.
+ *
+ * AI was used for the better part of this class since I haven't worked at all with connection to a database using API-keys.
+ * I wrote much of the GroupRepoJDBC and UserRepoJDBC before we decided to use and API based connection.
+ * Therefore, I used AI to help me translate the code I hade already written.
+ *
+ * @author Carl Juréus
+ */
+
 public class UserRepoAPI implements UserRepository {
     private final SupabaseClient supabase;
     private final Gson gson = new Gson();

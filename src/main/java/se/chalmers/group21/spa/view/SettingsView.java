@@ -5,7 +5,12 @@ import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
 import javafx.scene.layout.VBox;
-
+/**
+ * This is the Settings view. This is where the users can change their username. The view don't provide and logic on how
+ * the change is made. The logic is handeld by the controller. The settings view is then used in the profile view.
+ *
+ * @author Carl Juréus
+ */
 public class SettingsView extends VBox {
 
     private Label title;

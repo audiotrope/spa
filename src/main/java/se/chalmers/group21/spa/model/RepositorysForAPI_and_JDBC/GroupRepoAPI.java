@@ -19,17 +19,13 @@ import com.google.gson.JsonElement;
 /**
  * Defines the operations for accessing and managing groups in the application.
  *
- * The GroupRepoAPI acts as an interface between the application and supabas.
+ * The GroupRepoAPI acts as an interface between the application and supabase.
  * It specifies methods for creating, retrieving,
  * updating and deleting groups, as well as managing group membership.
  *
- * Different implementations can handle the data storage in different ways,
- * for example using an in-memory repository or a database.
- *
- * Much of the code below was given as a framework by AI but complemented by me. But I needed to use AI
- * for the better part of this class since I haven't worked at all with connection to a database using API-keys.
+ * AI was used for the better part of this class since I haven't worked at all with connection to a database using API-keys.
  * I wrote much of the GroupRepoJDBC and UserRepoJDBC before we decided to use and API based connection.
- * Therefore i used AI to translate the code I hade already written.
+ * Therefore, I used AI to help me translate the code I hade already written.
  *
  * @author Carl Juréus
  */
