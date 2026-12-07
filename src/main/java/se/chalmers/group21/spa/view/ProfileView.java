@@ -3,12 +3,8 @@ import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
-import javafx.scene.layout.ColumnConstraints;
-import javafx.scene.layout.Priority;
-import javafx.scene.layout.VBox;
+import javafx.scene.layout.*;
 import javafx.scene.text.Text;
-import javafx.scene.layout.GridPane;
-import javafx.scene.layout.RowConstraints;
 
 /**
  * The profile view. Displays the different subviews, user details, groups, settings and about views.
@@ -31,6 +27,7 @@ public class ProfileView {
     private AboutView aboutView;
     private SettingsView settingsView;
     private Label headding;
+    private Button backButton;
 
     public ProfileView() {
         createView();
@@ -51,7 +48,6 @@ public class ProfileView {
         root = new VBox();
         root.getStyleClass().add("profile-page");
         root.getStylesheets().add(getStylesheet());
-        //root.setPadding(new Insets(20));
 
 
         ColumnConstraints col1 = new ColumnConstraints();
@@ -82,6 +78,9 @@ public class ProfileView {
         grid.getRowConstraints().addAll(headerRow, row1, row2);
 
 
+        backButton = new Button("← Back");
+        HBox topBar = new HBox(backButton);
+        topBar.setPadding(new Insets(20, 20, 0, 20));
 
 
 
@@ -95,7 +94,7 @@ public class ProfileView {
         spa.getChildren().add(headding);
 
 
-        grid.add(spa, 0,0,1,3);
+        grid.add(topBar, 0,0,1,3);
         grid.add(userDetails, 0, 1, 1, 2);
         grid.add(groupsView, 1, 1, 2, 1);
         grid.add(aboutView, 1, 2);
@@ -132,6 +131,10 @@ public class ProfileView {
 
     public SettingsView getSettingsView() {
         return settingsView;
+    }
+
+    public Button getBackButton() {
+        return backButton;
     }
 
 

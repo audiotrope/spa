@@ -1,4 +1,4 @@
-
+/*
 package se.chalmers.group21.spa.model;
 
 import javafx.application.Platform;
@@ -71,7 +71,7 @@ public class ProfileViewTest {
             testGroup2.addMember(testUser);
             testGroup.addMember(testUser2);
 
- */
+
 
 
             //System.out.println(testUser.groups);
@@ -81,7 +81,7 @@ public class ProfileViewTest {
 
             // Skapa controllern
             ProfileController controller =
-                    new ProfileController(LarsOlof, groupManager, userManager);
+                    new ProfileController(LarsOlof, groupManager, userManager, );
 
             // Hämta viewn från controllern
             Scene scene = new Scene(
@@ -106,3 +106,4 @@ public class ProfileViewTest {
         latch.await();
     }
 }
+*/

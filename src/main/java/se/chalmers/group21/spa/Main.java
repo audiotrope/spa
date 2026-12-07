@@ -71,12 +71,14 @@ public class Main {
             Group group = groupManager.createGroup("Demo group", loggedInUser);
             boardManager.createBoard(group.getGroupCode());
 
-            header.setOnProfile(() -> navigation.navigateTo(
-                    new ProfileController(loggedInUser, groupManager, userManager)));
 
 
             // Used AI for help in creating this
             HomePageView homeView = new HomePageView(false);
+
+            header.setOnProfile(() -> navigation.navigateTo(
+                    new ProfileController(loggedInUser, groupManager, userManager, () -> navigation.navigateTo(() -> homeView))));
+
             HomePageController home = new HomePageController(
                     loggedInUser, groupManager, homeView, selectedGroup -> {
                         var details = new TaskDetailController(taskManager, overlayHost,

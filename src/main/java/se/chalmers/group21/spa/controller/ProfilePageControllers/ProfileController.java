@@ -28,18 +28,20 @@ public class ProfileController implements Controller {
     private final GroupManager groupManager;
     private final UserManager userManager;
 
-    public ProfileController(User loggedInUser,GroupManager groupManager, UserManager userManager) {
+    public ProfileController(User loggedInUser,GroupManager groupManager, UserManager userManager, Runnable onBackClick) {
         profileView = new ProfileView();
         this.groupManager = groupManager;
         this.userManager = userManager;
 
         UserDetailsView userDetailsView = profileView.getUserDetailsView();
 
+        profileView.getBackButton().setOnAction(e -> onBackClick.run());
 
         userDetailsController = new UserDetailsController(
                 loggedInUser,
                 profileView.getUserDetailsView()
         );
+
 
         SettingsController settingsController = new SettingsController(
                 loggedInUser,
