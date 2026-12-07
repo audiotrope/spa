@@ -1,4 +1,4 @@
-package se.chalmers.group21.spa;
+/*package se.chalmers.group21.spa;
 
 import javafx.application.Application;
 import javafx.scene.Scene;
@@ -91,3 +91,4 @@ public class GroupPagePreviewApp extends Application {
                 launch(args);
         }
 }
+*/
