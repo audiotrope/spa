@@ -1,4 +1,4 @@
-package se.chalmers.group21.spa.model.Interfaces;
+package se.chalmers.group21.spa.model.interfaces;
 
 import se.chalmers.group21.spa.model.Group.Group;
 import se.chalmers.group21.spa.model.enums.Roles;
@@ -6,7 +6,6 @@ import se.chalmers.group21.spa.model.User.User;
 
 import java.sql.SQLException;
 import java.util.HashMap;
-import java.util.List;
 import java.util.UUID;
 
 /**

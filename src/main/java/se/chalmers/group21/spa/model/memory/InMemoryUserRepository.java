@@ -1,6 +1,6 @@
-package se.chalmers.group21.spa.model.Memory;
+package se.chalmers.group21.spa.model.memory;
 
-import se.chalmers.group21.spa.model.Interfaces.UserRepository;
+import se.chalmers.group21.spa.model.interfaces.UserRepository;
 import se.chalmers.group21.spa.model.User.User;
 
 import java.util.*;

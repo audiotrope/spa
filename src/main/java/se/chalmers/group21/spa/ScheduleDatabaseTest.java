@@ -7,8 +7,8 @@ import java.util.Optional;
 import java.util.UUID;
 
 import se.chalmers.group21.spa.model.Database.SupabaseClient;
-import se.chalmers.group21.spa.model.Interfaces.GroupScheduleRepository;
-import se.chalmers.group21.spa.model.Interfaces.UserScheduleRepository;
+import se.chalmers.group21.spa.model.interfaces.GroupScheduleRepository;
+import se.chalmers.group21.spa.model.interfaces.UserScheduleRepository;
 import se.chalmers.group21.spa.model.RepositorysForAPI_and_JDBC.GroupScheduleRepoAPI;
 import se.chalmers.group21.spa.model.RepositorysForAPI_and_JDBC.UserScheduleRepoAPI;
 import se.chalmers.group21.spa.model.schedule.Event;

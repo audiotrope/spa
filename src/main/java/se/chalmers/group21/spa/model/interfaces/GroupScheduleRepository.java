@@ -1,4 +1,4 @@
-package se.chalmers.group21.spa.model.Interfaces;
+package se.chalmers.group21.spa.model.interfaces;
 
 import java.util.Optional;
 import java.util.UUID;
