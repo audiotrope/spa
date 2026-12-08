@@ -1,16 +1,8 @@
 package se.chalmers.group21.spa.controller;
 
-import javafx.concurrent.Task;
 import javafx.event.ActionEvent;
-import javafx.event.Event;
 import javafx.event.EventHandler;
-import se.chalmers.group21.spa.service.AuthService;
-import se.chalmers.group21.spa.service.Session;
 import se.chalmers.group21.spa.view.IntegrationsView;
-import se.chalmers.group21.spa.view.SignInView;
-import java.util.function.Consumer;
-
-
 
 public class IntegrationsController {
     private IntegrationsView integrationsView;

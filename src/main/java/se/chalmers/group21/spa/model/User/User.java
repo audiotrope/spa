@@ -1,9 +1,5 @@
 package se.chalmers.group21.spa.model.User;
 
-
-import se.chalmers.group21.spa.model.Group.Group;
-import se.chalmers.group21.spa.model.entities.TaskAssignment;
-
 import java.util.*;
 
 /**

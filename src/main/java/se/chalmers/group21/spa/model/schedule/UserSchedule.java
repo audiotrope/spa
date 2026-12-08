@@ -1,6 +1,5 @@
 package se.chalmers.group21.spa.model.schedule;
 
-import java.rmi.server.UID;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
