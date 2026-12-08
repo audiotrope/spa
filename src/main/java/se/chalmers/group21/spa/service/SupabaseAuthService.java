@@ -40,12 +40,15 @@ public class SupabaseAuthService implements AuthService, AccessTokenProvider{
      * using environment variables.
      */
     public SupabaseAuthService() {
-        String projectUrl = SupabaseConfig.getUrl().replaceFirst("/+$", "");
+        String projectUrl = SupabaseConfig.getUrl();
         publishableKey = SupabaseConfig.getKey();
         if (projectUrl == null || publishableKey == null) {
             throw new IllegalStateException(
                     "SUPABASE_URL och SUPABASE_PUBLISHABLE_KEY måste vara satta");
         }
+
+        projectUrl = projectUrl.replaceFirst("/+$", "");
+
         signInUri = URI.create(projectUrl + "/auth/v1/token?grant_type=password");
         refreshUri = URI.create(projectUrl + "/auth/v1/token?grant_type=refresh_token");
 
