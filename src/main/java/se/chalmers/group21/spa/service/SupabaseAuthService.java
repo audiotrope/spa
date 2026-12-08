@@ -21,7 +21,7 @@ import java.util.function.IntFunction;
 ///  Make this service agnostic by implemnting an AuthInterface which the Supabase class can implement
 
 
-public class SupabaseAuthService implements AuthService{
+public class SupabaseAuthService implements AuthService, AccessTokenProvider{
     private final HttpClient client = HttpClient.newBuilder()
             .connectTimeout(Duration.ofSeconds(10))
             .build();
@@ -137,7 +137,7 @@ public class SupabaseAuthService implements AuthService{
      * @throws InterruptedException
      * @throws RefreshTokenException
      */
-    private String getAcessToken() throws IOException, InterruptedException, RefreshTokenException {
+    public String getAccessToken() throws IOException, InterruptedException, RefreshTokenException {
         if (session == null) {
             throw new IllegalStateException("You need to be logged in before refreshing a session");
         }
