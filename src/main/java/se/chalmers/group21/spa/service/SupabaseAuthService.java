@@ -4,6 +4,8 @@ import com.google.gson.Gson;
 import com.google.gson.JsonParseException;
 import com.google.gson.annotations.SerializedName;
 
+import se.chalmers.group21.spa.model.Database.SupabaseConfig;
+
 import java.io.IOException;
 import java.net.URI;
 import java.net.http.HttpClient;
@@ -38,10 +40,15 @@ public class SupabaseAuthService implements AuthService, AccessTokenProvider{
      * using environment variables.
      */
     public SupabaseAuthService() {
-        String projectUrl = requireEnv("SUPABASE_URL").replaceFirst("/+$", "");
+        String projectUrl = SupabaseConfig.getUrl().replaceFirst("/+$", "");
+        publishableKey = SupabaseConfig.getKey();
+        if (projectUrl == null || publishableKey == null) {
+            throw new IllegalStateException(
+                    "SUPABASE_URL och SUPABASE_PUBLISHABLE_KEY måste vara satta");
+        }
         signInUri = URI.create(projectUrl + "/auth/v1/token?grant_type=password");
         refreshUri = URI.create(projectUrl + "/auth/v1/token?grant_type=refresh_token");
-        publishableKey = requireEnv("SUPABASE_PUBLISHABLE_KEY");
+
     }
 
     @Override
