@@ -142,7 +142,7 @@ public class SupabaseAuthService implements AuthService, AccessTokenProvider{
             throw new IllegalStateException("You need to be logged in before refreshing a session");
         }
 
-        if (!session.expiresAt().isAfter(Instant.now().minusSeconds(30))) {
+        if (!session.expiresAt().isAfter(Instant.now().plusSeconds(30))) {
             session = renewSession(session.refreshToken());
         }
 
