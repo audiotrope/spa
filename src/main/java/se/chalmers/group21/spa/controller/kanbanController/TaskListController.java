@@ -1,7 +1,10 @@
 package se.chalmers.group21.spa.controller.kanbanController;
 
+import javafx.application.Platform;
 import se.chalmers.group21.spa.controller.Controller;
 import se.chalmers.group21.spa.model.entities.Task;
+import se.chalmers.group21.spa.model.observer.ModelObserver;
+import se.chalmers.group21.spa.model.observer.ModelSubject;
 import se.chalmers.group21.spa.view.kanban.TaskListView;
 import se.chalmers.group21.spa.view.kanban.TaskListViewModel;
 
@@ -20,16 +23,20 @@ import java.util.function.Supplier;
  * @author Thyra Öfverström
  */
 public class TaskListController implements Controller {
+    private final ModelSubject subject;
     private final TaskDetailController taskDetailController;
     private final Supplier<List<Task>> tasks;
     private final TaskListView view;
+    private final ModelObserver observer = () -> Platform.runLater(this::refresh);
 
-    public TaskListController(TaskDetailController taskDetailController, TaskListViewModel viewModel,
+    public TaskListController(ModelSubject subject, TaskDetailController taskDetailController, TaskListViewModel viewModel,
                               Supplier<List<Task>> tasks) {
+        this.subject = subject;
         this.taskDetailController = taskDetailController;
         this.tasks = tasks;
         this.view = new TaskListView(viewModel);
         view.setAddButtonVisible(false);
+        subject.addObserver(observer);
         refresh();
     }
 
@@ -42,9 +49,13 @@ public class TaskListController implements Controller {
         view.setOnTaskDropped(onTaskDropped);
     }
 
+    public void dispose() {
+        subject.removeObserver(observer);
+    }
+
     public void refresh() {
         view.setCards(tasks.get().stream()
-                .map(task -> new TaskCardController(taskDetailController, task, this::refresh).getView())
+                .map(task -> new TaskCardController(taskDetailController, task).getView())
                 .toList());
     }
 

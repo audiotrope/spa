@@ -7,6 +7,9 @@ import javafx.scene.layout.StackPane;
 import javafx.stage.Stage;
 import se.chalmers.group21.spa.controller.GroupPageController;
 import se.chalmers.group21.spa.controller.HomePageController;
+import se.chalmers.group21.spa.model.observer.ModelSubject;
+import se.chalmers.group21.spa.model.observer.NotifyingBoardRepository;
+import se.chalmers.group21.spa.model.observer.NotifyingTaskRepository;
 import se.chalmers.group21.spa.view.HomePageView;
 import se.chalmers.group21.spa.controller.NavigationController;
 import se.chalmers.group21.spa.controller.ProfilePageControllers.ProfileController;
@@ -54,10 +57,11 @@ public class Main {
 
         NavigationController navigation = new NavigationController(root);
 
-        TaskRepository taskRepository = new InMemoryTask();
-        BoardRepository boardRepository = new InMemoryBoard();
-        BoardManager boardManager = new BoardManager(taskRepository, boardRepository);
+        ModelSubject subject = new ModelSubject();
+        TaskRepository taskRepository = new NotifyingTaskRepository(new InMemoryTask(), subject);
+        BoardRepository boardRepository = new NotifyingBoardRepository(new InMemoryBoard(), subject);
         TaskManager taskManager = new TaskManager(taskRepository, boardRepository);
+        BoardManager boardManager = new BoardManager(taskRepository, boardRepository);
         GroupScheduleManager scheduleManager = new GroupScheduleManager();
         StackPane overlayHost = new StackPane(root);
         UserRepository userRepository = new InMemoryUserRepository();
