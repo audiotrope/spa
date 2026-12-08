@@ -1,10 +1,8 @@
 package se.chalmers.group21.spa.view;
 import javafx.geometry.Insets;
-import javafx.geometry.Pos;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.layout.*;
-import javafx.scene.text.Text;
 
 /**
  * The profile view. Displays the different subviews, user details, groups, settings and about views.
