@@ -1,5 +1,5 @@
-package se.chalmers.group21.spa;
-
+package se.chalmers.group21.spa.NotUsed_Carl;
+/*
 import javafx.application.Application;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
@@ -54,3 +54,6 @@ public class HomePagePreview extends Application {
 
 
 }
+
+
+ */

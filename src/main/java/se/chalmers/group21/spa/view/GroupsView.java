@@ -67,7 +67,7 @@ public class GroupsView extends VBox {
 
         roleLabel.getStyleClass().add("body-text");
         roleLabel.getStyleClass().add("accent-text");
-
+        individualGroupBox.setMaxHeight(10);
         individualGroupBox.getChildren().addAll(group, roleLabel);
         groupBox.getChildren().add(individualGroupBox);
 

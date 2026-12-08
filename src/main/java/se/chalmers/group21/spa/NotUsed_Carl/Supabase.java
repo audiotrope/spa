@@ -1,4 +1,4 @@
-package se.chalmers.group21.spa.model.Database;
+package se.chalmers.group21.spa.NotUsed_Carl;
 /**
  * Probably to be deleted
  * @author Carl Juréus
