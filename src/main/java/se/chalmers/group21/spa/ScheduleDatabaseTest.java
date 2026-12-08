@@ -14,6 +14,7 @@ import se.chalmers.group21.spa.model.RepositorysForAPI_and_JDBC.UserScheduleRepo
 import se.chalmers.group21.spa.model.schedule.Event;
 import se.chalmers.group21.spa.model.schedule.GroupSchedule;
 import se.chalmers.group21.spa.model.schedule.UserSchedule;
+import se.chalmers.group21.spa.service.SupabaseAuthService;
 
 /**
  * Testar UserScheduleRepoAPI och GroupScheduleRepoAPI mot den riktiga
@@ -38,7 +39,8 @@ public class ScheduleDatabaseTest {
 
         // TODO: skapa SupabaseClient på samma sätt som när UserRepoAPI skapas i
         // projektet
-        SupabaseClient supabase = new SupabaseClient();
+        SupabaseAuthService authService = new SupabaseAuthService();
+        SupabaseClient supabase = new SupabaseClient(authService);
 
         UserScheduleRepository userRepo = new UserScheduleRepoAPI(supabase);
         GroupScheduleRepository groupRepo = new GroupScheduleRepoAPI(supabase, userRepo);

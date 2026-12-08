@@ -8,6 +8,7 @@ import com.google.gson.JsonParser;
 import se.chalmers.group21.spa.model.Database.SupabaseClient;
 import se.chalmers.group21.spa.model.interfaces.UserScheduleRepository;
 import se.chalmers.group21.spa.model.schedule.UserSchedule;
+import se.chalmers.group21.spa.service.SupabaseAuthService.RefreshTokenException;
 import se.chalmers.group21.spa.model.schedule.Event;
 
 import java.io.IOException;
@@ -44,7 +45,7 @@ public class UserScheduleRepoAPI implements UserScheduleRepository {
             if (!eventRows.isEmpty()) {
                 supabase.post("events", eventRows.toString());
             }
-        } catch (IOException e) {
+        } catch (IOException | RefreshTokenException e) {
             throw new RuntimeException(e);
         } catch (InterruptedException e) {
             Thread.currentThread().interrupt();
@@ -67,7 +68,7 @@ public class UserScheduleRepoAPI implements UserScheduleRepository {
         try {
             supabase.delete("user_schedules?id=eq." + id);
 
-        } catch (IOException e) {
+        } catch (IOException | RefreshTokenException e) {
             throw new RuntimeException(e);
         } catch (InterruptedException e) {
             Thread.currentThread().interrupt();
@@ -98,7 +99,7 @@ public class UserScheduleRepoAPI implements UserScheduleRepository {
 
             return Optional.of(new UserSchedule(scheduleId, userId, events)); // AI genorated line
 
-        } catch (IOException e) {
+        } catch (IOException | RefreshTokenException e) {
             throw new RuntimeException(e);
         } catch (InterruptedException e) {
             Thread.currentThread().interrupt();

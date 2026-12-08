@@ -12,6 +12,7 @@ import se.chalmers.group21.spa.model.Database.SupabaseClient;
 import se.chalmers.group21.spa.model.interfaces.GroupScheduleRepository;
 import se.chalmers.group21.spa.model.interfaces.UserScheduleRepository;
 import se.chalmers.group21.spa.model.schedule.UserSchedule;
+import se.chalmers.group21.spa.service.SupabaseAuthService.RefreshTokenException;
 import se.chalmers.group21.spa.model.schedule.Event;
 import se.chalmers.group21.spa.model.schedule.GroupSchedule;
 
@@ -38,7 +39,7 @@ public class GroupScheduleRepoAPI implements GroupScheduleRepository {
         try {
             supabase.post("group_schedules", json);
 
-        } catch (IOException e) {
+        } catch (IOException | RefreshTokenException e) {
             throw new RuntimeException(e);
         } catch (InterruptedException e) {
             Thread.currentThread().interrupt();
@@ -62,7 +63,7 @@ public class GroupScheduleRepoAPI implements GroupScheduleRepository {
             supabase.delete("group_schedules?id=eq." + id);
             ;
 
-        } catch (IOException e) {
+        } catch (IOException | RefreshTokenException e) {
             throw new RuntimeException(e);
         } catch (InterruptedException e) {
             Thread.currentThread().interrupt();
@@ -104,7 +105,7 @@ public class GroupScheduleRepoAPI implements GroupScheduleRepository {
 
             return Optional.of(new GroupSchedule(scheduleId, groupId, userschedules));
 
-        } catch (IOException e) {
+        } catch (IOException | RefreshTokenException e) {
             throw new RuntimeException(e);
         } catch (InterruptedException e) {
             Thread.currentThread().interrupt();

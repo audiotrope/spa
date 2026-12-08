@@ -6,6 +6,7 @@ import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 import se.chalmers.group21.spa.model.Database.SupabaseClient;
 import se.chalmers.group21.spa.model.interfaces.UserRepository;
+import se.chalmers.group21.spa.service.SupabaseAuthService.RefreshTokenException;
 import se.chalmers.group21.spa.model.User.User;
 
 import java.io.IOException;
@@ -42,7 +43,7 @@ public class UserRepoAPI implements UserRepository {
                 "username", user.getUsername()));
         try {
             supabase.post("users", json);
-        } catch (IOException e) {
+        } catch (IOException | RefreshTokenException e) {
             throw new RuntimeException(e);
         } catch (InterruptedException e) {
             Thread.currentThread().interrupt();
@@ -66,7 +67,7 @@ public class UserRepoAPI implements UserRepository {
         String json = gson.toJson(Map.of("username", newUsername));
         try {
             supabase.patch("users?id=eq." + userId, json);
-        } catch (IOException e) {
+        } catch (IOException | RefreshTokenException e) {
             throw new RuntimeException(e);
         } catch (InterruptedException e) {
             Thread.currentThread().interrupt();
@@ -86,7 +87,7 @@ public class UserRepoAPI implements UserRepository {
             return new User(
                     UUID.fromString(row.get("id").getAsString()),
                     row.get("username").getAsString());
-        } catch (IOException e) {
+        } catch (IOException | RefreshTokenException e) {
             throw new RuntimeException(e);
         } catch (InterruptedException e) {
             Thread.currentThread().interrupt();

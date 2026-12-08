@@ -62,7 +62,7 @@ public class SupabaseAuthService implements AuthService, AccessTokenProvider{
      * @throws InterruptedException
      * @throws RefreshTokenException
      */
-    public Session renewSession(String refresh_token)
+    private Session renewSession(String refresh_token)
             throws IOException, InterruptedException, RefreshTokenException {
         String response = callApi(refreshUri, Map.of("refresh_token", refresh_token), RefreshTokenException::new);
 
@@ -137,7 +137,7 @@ public class SupabaseAuthService implements AuthService, AccessTokenProvider{
      * @throws InterruptedException
      * @throws RefreshTokenException
      */
-    public String getAccessToken() throws IOException, InterruptedException, RefreshTokenException {
+    public synchronized String getAccessToken() throws IOException, InterruptedException, RefreshTokenException {
         if (session == null) {
             throw new IllegalStateException("You need to be logged in before refreshing a session");
         }
