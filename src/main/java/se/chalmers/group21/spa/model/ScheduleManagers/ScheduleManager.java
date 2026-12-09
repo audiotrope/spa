@@ -31,17 +31,8 @@ public class ScheduleManager {
         groupMembers.computeIfAbsent(groupId, id -> new HashSet<>()).add(userId);
     }
 
-    // AI-generated (Claude): free times for the group, based on the members'
-    // schedules and the group's bookings
     public List<Event> getMeetingTimes(UUID groupId) {
-        GroupSchedule stored = groupScheduleManager.getGroupScheduleByGroupId(groupId);
-
-        // a fresh copy, so member events are always up to date and never added twice
-        GroupSchedule withMembers = new GroupSchedule(stored.getId(), groupId, stored.getSchedule());
-        for (UUID userId : groupMembers.getOrDefault(groupId, Set.of())) {
-            withMembers.addMemberSchedule(userScheduleManager.getUserScheduleByUserId(userId));
-        }
-        return withMembers.getMetingTimes();
+        return getGroupScheduleWithMembers(groupId).getMetingTimes();
     }
 
     // AI-generated (Claude): the user's own events plus booked meetings from all
@@ -57,5 +48,18 @@ public class ScheduleManager {
 
         calendar.sort((a, b) -> a.getStart().compareTo(b.getStart()));
         return calendar;
+    }
+
+    // AI-generated (Claude): the group's schedule with all members' events added,
+    // ready to show
+    public GroupSchedule getGroupScheduleWithMembers(UUID groupId) {
+        GroupSchedule stored = groupScheduleManager.getGroupScheduleByGroupId(groupId);
+
+        // a fresh copy, so member events are always up to date and never added twice
+        GroupSchedule withMembers = new GroupSchedule(stored.getId(), groupId, stored.getSchedule());
+        for (UUID userId : groupMembers.getOrDefault(groupId, Set.of())) {
+            withMembers.addMemberSchedule(userScheduleManager.getUserScheduleByUserId(userId));
+        }
+        return withMembers;
     }
 }

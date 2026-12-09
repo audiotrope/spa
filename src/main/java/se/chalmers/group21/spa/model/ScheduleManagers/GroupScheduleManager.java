@@ -1,17 +1,18 @@
 package se.chalmers.group21.spa.model.ScheduleManagers;
 
 import se.chalmers.group21.spa.model.schedule.GroupSchedule;
+import se.chalmers.group21.spa.model.schedule.Event;
 
 import java.time.LocalDateTime;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.UUID;
-import se.chalmers.group21.spa.model.schedule.Event;
 
 public class GroupScheduleManager {
 
     private final Map<UUID, GroupSchedule> groupSchedules = new HashMap<>();
+    private GroupSchedule groupSchedule;
 
     public void addGroupSchedule(GroupSchedule groupSchedule) {
         groupSchedules.put(groupSchedule.getGroupId(), groupSchedule);
@@ -35,4 +36,14 @@ public class GroupScheduleManager {
     public List<Event> getBookedMeetings(UUID groupId) {
         return getGroupScheduleByGroupId(groupId).getSchedule();
     }
+
+    // AI-generated (Claude): saves a meeting that was already created, e.g. in
+    // BookingView
+    public void addBookedMeeting(UUID groupId, Event meeting) {
+        if (!meeting.getEnd().isAfter(meeting.getStart())) {
+            throw new IllegalArgumentException("The meeting must end after it starts");
+        }
+        getGroupScheduleByGroupId(groupId).addEvent(meeting);
+    }
+
 }
