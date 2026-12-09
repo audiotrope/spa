@@ -7,6 +7,7 @@ import javafx.scene.layout.StackPane;
 import javafx.stage.Stage;
 import se.chalmers.group21.spa.controller.GroupPageController;
 import se.chalmers.group21.spa.controller.HomePageController;
+import se.chalmers.group21.spa.model.Database.SupabaseClient;
 import se.chalmers.group21.spa.view.HomePageView;
 import se.chalmers.group21.spa.controller.NavigationController;
 import se.chalmers.group21.spa.controller.ProfilePageControllers.ProfileController;
