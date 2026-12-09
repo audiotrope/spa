@@ -4,6 +4,8 @@ import com.google.gson.Gson;
 import com.google.gson.JsonParseException;
 import com.google.gson.annotations.SerializedName;
 
+import se.chalmers.group21.spa.model.Database.SupabaseConfig;
+
 import java.io.IOException;
 import java.net.URI;
 import java.net.http.HttpClient;
@@ -21,7 +23,7 @@ import java.util.function.IntFunction;
 ///  Make this service agnostic by implemnting an AuthInterface which the Supabase class can implement
 
 
-public class SupabaseAuthService implements AuthService{
+public class SupabaseAuthService implements AuthService, AccessTokenProvider{
     private final HttpClient client = HttpClient.newBuilder()
             .connectTimeout(Duration.ofSeconds(10))
             .build();
@@ -36,12 +38,20 @@ public class SupabaseAuthService implements AuthService{
     /**
      * Initializes the Supabase authentication service
      * using environment variables.
-     */
+     */ 
     public SupabaseAuthService() {
-        String projectUrl = requireEnv("SUPABASE_URL").replaceFirst("/+$", "");
+        String projectUrl = SupabaseConfig.getUrl();
+        publishableKey = SupabaseConfig.getKey();
+        if (projectUrl == null || publishableKey == null) {
+            throw new IllegalStateException(
+                    "SUPABASE_URL och SUPABASE_PUBLISHABLE_KEY måste vara satta");
+        }
+
+        projectUrl = projectUrl.replaceFirst("/+$", "");
+
         signInUri = URI.create(projectUrl + "/auth/v1/token?grant_type=password");
         refreshUri = URI.create(projectUrl + "/auth/v1/token?grant_type=refresh_token");
-        publishableKey = requireEnv("SUPABASE_PUBLISHABLE_KEY");
+
     }
 
     @Override
@@ -62,7 +72,7 @@ public class SupabaseAuthService implements AuthService{
      * @throws InterruptedException
      * @throws RefreshTokenException
      */
-    public Session renewSession(String refresh_token)
+    private Session renewSession(String refresh_token)
             throws IOException, InterruptedException, RefreshTokenException {
         String response = callApi(refreshUri, Map.of("refresh_token", refresh_token), RefreshTokenException::new);
 
@@ -137,25 +147,16 @@ public class SupabaseAuthService implements AuthService{
      * @throws InterruptedException
      * @throws RefreshTokenException
      */
-    private String getAcessToken() throws IOException, InterruptedException, RefreshTokenException {
+    public synchronized String getAccessToken() throws IOException, InterruptedException, RefreshTokenException {
         if (session == null) {
             throw new IllegalStateException("You need to be logged in before refreshing a session");
         }
 
-        if (!session.expiresAt().isAfter(Instant.now().minusSeconds(30))) {
+        if (!session.expiresAt().isAfter(Instant.now().plusSeconds(30))) {
             session = renewSession(session.refreshToken());
         }
 
         return session.accessToken();
-    }
-
-    ///  Fancy environemnet variable getter
-    private static String requireEnv(String name) {
-        String value = System.getenv(name);
-        if (value == null || value.isBlank()) {
-            throw new IllegalStateException("Missing environement variable!!");
-        }
-        return value;
     }
 
     private record Credentials(String email, String password) {}

@@ -7,6 +7,9 @@ import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
 import java.time.Duration;
 
+import se.chalmers.group21.spa.service.AccessTokenProvider;
+import se.chalmers.group21.spa.service.SupabaseAuthService.RefreshTokenException;
+
 /**
  *
  * Client responsible for communicating with the Supabase database through its REST API.
@@ -28,8 +31,9 @@ public class SupabaseClient {
     private final String baseUrl;
     private final String apiKey;
     private final HttpClient client = HttpClient.newHttpClient();
+    private final AccessTokenProvider tokenProvider;
 
-    public SupabaseClient() {
+    public SupabaseClient(AccessTokenProvider tokenProvider) {
         String url = SupabaseConfig.getUrl();
         String key = SupabaseConfig.getKey();
         if (url == null || key == null) {
@@ -38,14 +42,15 @@ public class SupabaseClient {
         }
         this.baseUrl = url + "/rest/v1/";
         this.apiKey = key;
+        this.tokenProvider = tokenProvider;
     }
 
-    private HttpRequest.Builder request(String path) {                      //returns a builder which is used to create and HTTP-request
+    private HttpRequest.Builder request(String path) throws IOException, InterruptedException, RefreshTokenException {                      //returns a builder which is used to create and HTTP-request
         return HttpRequest.newBuilder()                                     // creates the builder
                 .uri(URI.create(baseUrl + path))                            // Decides where to send the request. URI.create makes the text to URI-object tha java can read
                 .timeout(Duration.ofSeconds(10))                            // sets the maximum time that the program waits for the request to be made
                 .header("apikey", apiKey)                             // attaches the API-key so that supabase know which project to connect to
-                .header("Authorization", "Bearer " + apiKey)    // authentication method
+                .header("Authorization", "Bearer " + tokenProvider.getAccessToken())    // authentication method
                 .header("Content-Type", "application/json");    // tells supabase the we send the information i JSON-format
     }
     // Sends the request created above,
@@ -57,19 +62,19 @@ public class SupabaseClient {
         return res.body();
     }
 
-    public String get(String path) throws IOException, InterruptedException {
+    public String get(String path) throws IOException, InterruptedException, RefreshTokenException {
         return send(request(path).GET().build());
     }
 
-    public String post(String table, String json) throws IOException, InterruptedException {
+    public String post(String table, String json) throws IOException, InterruptedException, RefreshTokenException {
         return send(request(table).POST(HttpRequest.BodyPublishers.ofString(json)).build());
     }
 
-    public String patch(String path, String json) throws IOException, InterruptedException {
+    public String patch(String path, String json) throws IOException, InterruptedException, RefreshTokenException {
         return send(request(path).method("PATCH", HttpRequest.BodyPublishers.ofString(json)).build());
     }
 
-    public String delete(String path) throws IOException, InterruptedException {
+    public String delete(String path) throws IOException, InterruptedException, RefreshTokenException {
         return send(request(path).DELETE().build());
     }
 }

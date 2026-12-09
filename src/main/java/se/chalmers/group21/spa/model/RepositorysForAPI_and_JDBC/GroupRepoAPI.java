@@ -8,6 +8,7 @@ import se.chalmers.group21.spa.model.Database.SupabaseClient;
 import se.chalmers.group21.spa.model.Group.Group;
 import se.chalmers.group21.spa.model.enums.Roles;
 import se.chalmers.group21.spa.model.interfaces.GroupRepository;
+import se.chalmers.group21.spa.service.SupabaseAuthService.RefreshTokenException;
 import se.chalmers.group21.spa.model.User.User;
 
 import java.io.IOException;
@@ -52,7 +53,7 @@ public class GroupRepoAPI implements GroupRepository {
                 addMember(group.getGroupCode(), entry.getKey(), entry.getValue());
             }
 
-        } catch (IOException | InterruptedException  | SQLException e) {
+        } catch (IOException | InterruptedException  | SQLException | RefreshTokenException e) {
             throw new RuntimeException(e);
         }
     }
@@ -71,7 +72,7 @@ public class GroupRepoAPI implements GroupRepository {
                 "role", role.name().toLowerCase()));
         try {
             supabase.post("group_members", json);
-        } catch (IOException | InterruptedException e) {
+        } catch (IOException | InterruptedException | RefreshTokenException e) {
             throw new SQLException(e);
         }
     }
@@ -81,7 +82,7 @@ public class GroupRepoAPI implements GroupRepository {
         try {
             supabase.delete("group_members?group_id=eq." + groupId
                     + "&user_id=eq." + user.getUserId());
-        } catch (IOException | InterruptedException e) {
+        } catch (IOException | InterruptedException | RefreshTokenException e) {
             throw new SQLException(e);
         }
     }
@@ -113,7 +114,7 @@ public class GroupRepoAPI implements GroupRepository {
             return group;
 
 
-        } catch (IOException | InterruptedException e) {
+        } catch (IOException | InterruptedException | RefreshTokenException e) {
             throw new RuntimeException(e);
         }
     }
@@ -125,7 +126,7 @@ public class GroupRepoAPI implements GroupRepository {
         try {
             supabase.patch("group_members?group_id=eq." + groupId
                     + "&user_id=eq." + userToChange.getUserId(), json);
-        } catch (IOException | InterruptedException e) {
+        } catch (IOException | InterruptedException | RefreshTokenException e) {
             throw new SQLException(e);
         }
     }
@@ -153,7 +154,7 @@ public class GroupRepoAPI implements GroupRepository {
 
             return groupIdsAndRole;
 
-        } catch (IOException | InterruptedException e) {
+        } catch (IOException | InterruptedException | RefreshTokenException e) {
             throw new RuntimeException(e);
         }
     }

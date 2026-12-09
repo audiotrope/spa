@@ -1,7 +1,9 @@
 package se.chalmers.group21.spa;
 
+import java.io.Console;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
@@ -14,6 +16,8 @@ import se.chalmers.group21.spa.model.RepositorysForAPI_and_JDBC.UserScheduleRepo
 import se.chalmers.group21.spa.model.schedule.Event;
 import se.chalmers.group21.spa.model.schedule.GroupSchedule;
 import se.chalmers.group21.spa.model.schedule.UserSchedule;
+import se.chalmers.group21.spa.service.SupabaseAuthService;
+import se.chalmers.group21.spa.service.Session;
 
 /**
  * Testar UserScheduleRepoAPI och GroupScheduleRepoAPI mot den riktiga
@@ -34,16 +38,34 @@ public class ScheduleDatabaseTest {
     private static final UUID MEMBER_1 = null;
     private static final UUID MEMBER_2 = null;
 
-    public static void main(String[] args) {
+    // AI have added the login console stuff to speed up development
+    public static void main(String[] args) throws Exception {
+        Console console = System.console();
+        if (console == null) {
+            System.out.println("Run ScheduleDatabaseTest from a terminal.");
+            return;
+        }
 
-        // TODO: skapa SupabaseClient på samma sätt som när UserRepoAPI skapas i
-        // projektet
-        SupabaseClient supabase = new SupabaseClient();
+        String email = console.readLine("Email: ");
+        char[] password = console.readPassword("Password: ");
+        if (email == null || password == null) {
+            return;
+        }
+
+        Session session;
+        SupabaseAuthService authService = new SupabaseAuthService();
+        try {
+            session = authService.signIn(email.trim(), new String(password));
+        } finally {
+            Arrays.fill(password, '\0');
+        }
+
+        SupabaseClient supabase = new SupabaseClient(authService);
 
         UserScheduleRepository userRepo = new UserScheduleRepoAPI(supabase);
         GroupScheduleRepository groupRepo = new GroupScheduleRepoAPI(supabase, userRepo);
 
-        testUserSchedule(userRepo);
+        testUserSchedule(userRepo, UUID.fromString(session.userId()));
 
         if (GROUP_ID != null && MEMBER_1 != null && MEMBER_2 != null) {
             testGroupSchedule(userRepo, groupRepo);
@@ -52,10 +74,9 @@ public class ScheduleDatabaseTest {
         }
     }
 
-    private static void testUserSchedule(UserScheduleRepository userRepo) {
+    private static void testUserSchedule(UserScheduleRepository userRepo, UUID userId) {
         System.out.println("=== Test 1: UserSchedule ===");
 
-        UUID userId = UUID.randomUUID();
         UserSchedule schedule = new UserSchedule(userId);
         schedule.addEvent(new Event(
                 LocalDateTime.of(2026, 12, 1, 10, 0),
