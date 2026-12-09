@@ -32,6 +32,15 @@ public class UserManager {
         repo.saveUser(user);
         return user;
     }
+    public User getOrCreateUser(UUID id, String defaultUsername) {
+        User existing = repo.findUserById(id);
+        if (existing != null) {
+            return existing;
+        }
+        User user = new User(id, defaultUsername.trim());
+        repo.saveUser(user);
+        return user;
+    }
     public User changeUsername(UUID id, String newName) {
         User user = repo.findUserById(id);
         if (user == null) {
