@@ -36,7 +36,7 @@ public class TaskDetailController{
         this.groupLookup = groupLookup;
     }
 
-    public void openEdit(UUID taskId, Consumer<Task> onSaved) {
+    public void openEdit(UUID taskId, Consumer<Task> onSaved, Runnable onDeleted) {
         Task task = taskManager.getTaskById(taskId);
         List<AssigneeOption> options = task.getType() == TaskType.GROUP
                 ? assigneeOptions(groupLookup.forBoard(task.getBoardId()), assignedIds(task))
@@ -46,7 +46,18 @@ public class TaskDetailController{
 
         TaskDetailView detail = new TaskDetailView("Edit task", viewModel, options);
         detail.setOnSave(result -> saveEdit(taskId, result, onSaved));
+        detail.setOnDelete(() -> delete(taskId, onDeleted));
         detail.showIn(overlayHost);
+    }
+
+    private Optional<String> delete(UUID taskId, Runnable onDeleted) {
+        try {
+            taskManager.deleteTask(taskId);
+            onDeleted.run();
+            return Optional.empty();
+        } catch (IllegalArgumentException | IllegalStateException e) {
+            return Optional.of(e.getMessage());
+        }
     }
 
     public void openCreate(UUID boardId, UUID listId, Consumer<Task> onCreated) {

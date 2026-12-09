@@ -5,13 +5,11 @@ import javafx.geometry.Pos;
 import javafx.scene.Node;
 import javafx.scene.control.*;
 import javafx.scene.input.KeyCode;
-import javafx.scene.layout.HBox;
-import javafx.scene.layout.Region;
-import javafx.scene.layout.StackPane;
-import javafx.scene.layout.VBox;
+import javafx.scene.layout.*;
 
 import java.util.*;
 import java.util.function.Function;
+import java.util.function.Supplier;
 
 /**
  * The structure of this file was originally created by AI as a mockup. It has afterwards been changed by me to fit
@@ -32,7 +30,9 @@ public class TaskDetailView extends StackPane {
     private final DatePicker deadlinePicker = new DatePicker();
     private final Map<UUID, CheckBox> assigneeBoxes = new LinkedHashMap<>();
     private final Label errorLabel = new Label();
-
+    private final Button deleteButton = new Button("Delete");
+    private Supplier<Optional<String>> onDelete = Optional::empty;
+    private boolean confirmingDelete = false;
     private StackPane host;
     private Function<TaskDetailResult, Optional<String>> onSave = result -> Optional.empty();
 
@@ -118,6 +118,11 @@ public class TaskDetailView extends StackPane {
     }
 
     private HBox createButtons() {
+        deleteButton.getStyleClass().add("button-danger");
+        deleteButton.setVisible(false);
+        deleteButton.setManaged(false);
+        deleteButton.setOnAction(event -> delete());
+
         Button cancel = new Button("Cancel");
         cancel.getStyleClass().add("button-secondary");
         cancel.setOnAction(event -> close());
@@ -126,7 +131,10 @@ public class TaskDetailView extends StackPane {
         save.getStyleClass().add("button-primary");
         save.setOnAction(event -> save());
 
-        HBox buttons = new HBox(10, cancel, save);
+        Region spacer = new Region();
+        HBox.setHgrow(spacer, Priority.ALWAYS);
+
+        HBox buttons = new HBox(10, deleteButton, spacer, cancel, save);
         buttons.setAlignment(Pos.CENTER_RIGHT);
         return buttons;
     }
@@ -135,6 +143,27 @@ public class TaskDetailView extends StackPane {
         Optional<String> error = onSave.apply(readInput());
         if (error.isPresent()) {
             errorLabel.setText(error.get());   // stay open and show the reason
+        } else {
+            close();
+        }
+    }
+
+    public void setOnDelete(Supplier<Optional<String>> onDelete) {
+        this.onDelete = Objects.requireNonNull(onDelete);
+        deleteButton.setVisible(true);
+        deleteButton.setManaged(true);
+    }
+
+    private void delete() {
+        if (!confirmingDelete) {
+            confirmingDelete = true;
+            deleteButton.setText("Click again to delete");
+            deleteButton.getStyleClass().add("button-danger-confirm");
+            return;
+        }
+        Optional<String> error = onDelete.get();
+        if (error.isPresent()) {
+            errorLabel.setText(error.get());     // stay open and show the reason
         } else {
             close();
         }
