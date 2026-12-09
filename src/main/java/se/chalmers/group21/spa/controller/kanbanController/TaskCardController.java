@@ -18,10 +18,12 @@ public class TaskCardController implements Controller {
 
     public TaskCardController(TaskDetailController taskDetailController, Task task, Runnable onSaved) {
         TaskCardView cardView = new TaskCardView(toViewModel(task));
-        cardView.setOnClicked(id -> taskDetailController.openEdit(id, saved -> {
-            cardView.update(toViewModel(saved));
-            onSaved.run();
-        }));
+        cardView.setOnClicked(id -> taskDetailController.openEdit(id,
+                saved -> {
+                    cardView.update(toViewModel(saved));
+                    onSaved.run();
+                },
+                onSaved));
         this.view = cardView;
     }
 

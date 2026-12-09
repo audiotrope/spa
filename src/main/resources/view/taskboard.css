@@ -93,6 +93,22 @@
     -fx-text-fill: #A12C2C;
 }
 
+.button-danger {
+    -fx-background-color: transparent;
+    -fx-text-fill: #A12C2C;
+    -fx-border-color: #E9B9B9;
+    -fx-border-radius: 8;
+    -fx-background-radius: 8;
+    -fx-padding: 8 20 8 20;
+    -fx-cursor: hand;
+}
+
+.button-danger-confirm {
+    -fx-background-color: #A12C2C;
+    -fx-text-fill: white;
+    -fx-border-color: #A12C2C;
+}
+
 .button-primary {
     -fx-background-color: #1C3B63;
     -fx-text-fill: white;
