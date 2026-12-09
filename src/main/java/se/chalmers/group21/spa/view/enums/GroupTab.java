@@ -7,7 +7,7 @@ package se.chalmers.group21.spa.view.enums;
 
 public enum GroupTab {
     SCHEDULE("Schedule"),
-    FILES("Files"),
+    //FILES("Files"),
     TODOS("To do's");
 
     private final String label;

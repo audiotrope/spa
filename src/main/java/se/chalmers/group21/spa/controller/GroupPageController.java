@@ -48,7 +48,7 @@ public class GroupPageController implements Controller {
 
         registerTab(GroupTab.TODOS, this::createTodoSection);
         registerTab(GroupTab.SCHEDULE, this::createScheduleSection);
-        registerTab(GroupTab.FILES, group -> placeholder("Files"));
+        //registerTab(GroupTab.FILES, group -> placeholder("Files"));
     }
 
     public void registerTab(GroupTab tab, Function<Group, Node> content) {
@@ -82,7 +82,6 @@ public class GroupPageController implements Controller {
         GroupScheduleView scheduleView = new GroupScheduleView(schedule);
         return new SectionView("Schedule", "Here can you see when the whole group is free", scheduleView.createView());
     }
-
     private Node placeholder(String title) {
         return new SectionView(title, "Coming soon", new Region());
     }
