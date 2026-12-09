@@ -13,11 +13,11 @@ import se.chalmers.group21.spa.model.interfaces.GroupScheduleRepository;
 import se.chalmers.group21.spa.model.interfaces.UserScheduleRepository;
 import se.chalmers.group21.spa.model.schedule.UserSchedule;
 import se.chalmers.group21.spa.service.SupabaseAuthService.RefreshTokenException;
-import se.chalmers.group21.spa.model.schedule.Event;
 import se.chalmers.group21.spa.model.schedule.GroupSchedule;
 
 import java.io.IOException;
 import java.util.ArrayList;
+import java.util.List;
 import java.util.Map;
 
 public class GroupScheduleRepoAPI implements GroupScheduleRepository {
@@ -93,17 +93,19 @@ public class GroupScheduleRepoAPI implements GroupScheduleRepository {
                 usersID.add(UUID.fromString(r.getAsJsonObject().get("user_id").getAsString())); // AI genorated line
             }
 
-            ArrayList<ArrayList<Event>> userschedules = new ArrayList<>();
+            // AI-genererad (Claude): bokade tider hämtas när databasen har stöd för det
+            GroupSchedule groupSchedule = new GroupSchedule(scheduleId, groupId, new ArrayList<>());
+
             for (UUID userID : usersID) {
                 Optional<UserSchedule> userSchedule = userScheduleRepo.findByUserId(userID);
 
                 if (userSchedule.isPresent()) {
-                    userschedules.add(userSchedule.get().getSchedule());
+                    groupSchedule.addMemberSchedule(userSchedule.get());
                 }
 
             }
 
-            return Optional.of(new GroupSchedule(scheduleId, groupId, userschedules));
+            return Optional.of(groupSchedule);
 
         } catch (IOException | RefreshTokenException e) {
             throw new RuntimeException(e);
