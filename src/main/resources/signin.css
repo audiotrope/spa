@@ -7,7 +7,7 @@
 
 .welcome-title {
     -fx-font-size: 35px;
-    -fx-text-fill: #60b8d1;
+    -fx-text-fill: #1C304E;
     -fx-text-alignment: center;
 }
 
@@ -29,7 +29,7 @@
 .login-button {
     -fx-max-width: 340;
     -fx-pref-height: 44;
-    -fx-background-color: #63b7ce;
+    -fx-background-color: #1C3B63;
     -fx-background-radius: 28;
     -fx-text-fill: white;
     -fx-font-size: 22px;
