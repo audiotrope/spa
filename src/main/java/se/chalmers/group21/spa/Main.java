@@ -8,6 +8,8 @@ import javafx.stage.Stage;
 import se.chalmers.group21.spa.controller.GroupPageController;
 import se.chalmers.group21.spa.controller.HomePageController;
 import se.chalmers.group21.spa.model.Database.SupabaseClient;
+import se.chalmers.group21.spa.model.RepositorysForAPI_and_JDBC.TaskRepoAPI;
+import se.chalmers.group21.spa.service.SupabaseAuthService;
 import se.chalmers.group21.spa.view.HomePageView;
 import se.chalmers.group21.spa.controller.NavigationController;
 import se.chalmers.group21.spa.controller.ProfilePageControllers.ProfileController;
@@ -48,14 +50,15 @@ public class Main {
             return new Session("demo-access", "demo-refresh", "demo-user",
                     email, Instant.now().plusSeconds(3600));
         };
-
+        SupabaseAuthService supabaseAuthService = new SupabaseAuthService();
+        SupabaseClient client = new SupabaseClient(supabaseAuthService);
         BorderPane root = new BorderPane();
         HeaderView header = new HeaderView();
         root.setTop(header);
 
         NavigationController navigation = new NavigationController(root);
 
-        TaskRepository taskRepository = new InMemoryTask();
+        TaskRepository taskRepository = new TaskRepoAPI(client);
         BoardRepository boardRepository = new InMemoryBoard();
         BoardManager boardManager = new BoardManager(taskRepository, boardRepository);
         TaskManager taskManager = new TaskManager(taskRepository, boardRepository);
