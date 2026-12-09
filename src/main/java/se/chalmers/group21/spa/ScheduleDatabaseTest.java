@@ -38,6 +38,7 @@ public class ScheduleDatabaseTest {
     private static final UUID MEMBER_1 = null;
     private static final UUID MEMBER_2 = null;
 
+    // AI have added the login console stuff to speed up development
     public static void main(String[] args) throws Exception {
         Console console = System.console();
         if (console == null) {
