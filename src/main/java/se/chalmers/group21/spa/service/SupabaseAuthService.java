@@ -38,7 +38,7 @@ public class SupabaseAuthService implements AuthService, AccessTokenProvider{
     /**
      * Initializes the Supabase authentication service
      * using environment variables.
-     */
+     */ 
     public SupabaseAuthService() {
         String projectUrl = SupabaseConfig.getUrl();
         publishableKey = SupabaseConfig.getKey();
@@ -157,15 +157,6 @@ public class SupabaseAuthService implements AuthService, AccessTokenProvider{
         }
 
         return session.accessToken();
-    }
-
-    ///  Fancy environemnet variable getter
-    private static String requireEnv(String name) {
-        String value = System.getenv(name);
-        if (value == null || value.isBlank()) {
-            throw new IllegalStateException("Missing environement variable!!");
-        }
-        return value;
     }
 
     private record Credentials(String email, String password) {}
