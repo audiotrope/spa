@@ -39,4 +39,8 @@ public class PersonalTasksController implements Controller {
     public PersonalTasksView getView() {
         return view;
     }
+
+    public void refresh() {
+        columns.forEach(TaskListController::refresh);
+    }
 }
