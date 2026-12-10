@@ -49,39 +49,36 @@ public class ProfileView {
 
 
         ColumnConstraints col1 = new ColumnConstraints();
-        col1.setPercentWidth(58);
+        col1.setPercentWidth(40);
 
         ColumnConstraints col2 = new ColumnConstraints();
-        col2.setPercentWidth(21);
+        col2.setPercentWidth(30);
 
         ColumnConstraints col3 = new ColumnConstraints();
-        col3.setPercentWidth(21);
+        col3.setPercentWidth(30);
 
         grid.getColumnConstraints().addAll(col1, col2, col3);
 
 
         RowConstraints headerRow = new RowConstraints();
-        headerRow.setPercentHeight(15);
+        headerRow.setPercentHeight(4);
         headerRow.setMinHeight(0);
 
         RowConstraints row1 = new RowConstraints();
-        row1.setPercentHeight(40);
+        row1.setPercentHeight(48);
         row1.setMinHeight(0);
 
 
         RowConstraints row2 = new RowConstraints();
-        row2.setPercentHeight(45);
+        row2.setPercentHeight(48);
         row2.setMinHeight(0);
 
         grid.getRowConstraints().addAll(headerRow, row1, row2);
 
 
         backButton = new Button("← Back");
+        backButton.getStyleClass().add("groups-scroll");
         HBox topBar = new HBox(backButton);
-        topBar.setPadding(new Insets(20, 20, 0, 20));
-
-
-
 
         groupsView.setMinHeight(0);
         GridPane.setVgrow(groupsView, Priority.ALWAYS);

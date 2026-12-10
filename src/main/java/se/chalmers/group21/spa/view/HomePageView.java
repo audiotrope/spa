@@ -4,10 +4,9 @@ import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
-import javafx.scene.layout.HBox;
-import javafx.scene.layout.Priority;
-import javafx.scene.layout.Region;
-import javafx.scene.layout.VBox;
+import javafx.scene.control.ScrollPane;
+import javafx.scene.layout.*;
+import se.chalmers.group21.spa.view.kanban.PersonalTasksView;
 
 /**
  * This is the home page view. Here we display the differents groups that a members is a part of. This is also where you
@@ -28,6 +27,8 @@ public class HomePageView extends VBox {
     private Label title;
     private Button createGroup;
     private VBox groupList;
+    private VBox personalTasksBox;
+    private PersonalTasksView personalTasksView;
 
     public HomePageView() {
         this(true);
@@ -43,12 +44,44 @@ public class HomePageView extends VBox {
     }
 
     public void createView(){
+
+        personalTasksBox = new VBox();
+        personalTasksBox.setPadding(new Insets(60, 25, 30, 0));
+        personalTasksBox.setMaxSize(Double.MAX_VALUE, Double.MAX_VALUE);
+
+        GridPane.setHgrow(personalTasksBox, Priority.ALWAYS);
+        GridPane.setVgrow(personalTasksBox, Priority.ALWAYS);
+
+
+
+
+
+
+
         header = new HeaderView();
+
+        GridPane grid = new GridPane();
+        grid.setHgap(15);
+        grid.setVgap(15);
+
+
+
+        VBox.setVgrow(grid, Priority.ALWAYS);
+        grid.setMaxSize(Double.MAX_VALUE, Double.MAX_VALUE);
+
+
+        ColumnConstraints col1 = new ColumnConstraints();
+        col1.setPercentWidth(50);
+
+        ColumnConstraints col2 = new ColumnConstraints();
+        col2.setPercentWidth(50);
+        grid.getColumnConstraints().addAll(col1, col2);
 
         title = new Label("Your groups");
         title.getStyleClass().add("title");
 
         createGroup = new Button("+ Create Group");
+        createGroup.getStyleClass().add("button");
 
         Region spacer = new Region();
         HBox.setHgrow(spacer, Priority.ALWAYS);
@@ -57,14 +90,22 @@ public class HomePageView extends VBox {
         titleRow.setAlignment(Pos.CENTER_LEFT);
 
         groupList = new VBox(10);
+        ScrollPane scrollPane = new ScrollPane(groupList);
+        scrollPane.setFitToWidth(true);
+        scrollPane.setHbarPolicy(ScrollPane.ScrollBarPolicy.NEVER);
+        scrollPane.setVbarPolicy(ScrollPane.ScrollBarPolicy.AS_NEEDED);
+        VBox.setVgrow(scrollPane, Priority.ALWAYS);
+        scrollPane.getStyleClass().add("groups-scroll");
 
+        VBox content = new VBox(25, titleRow, scrollPane);
 
-        VBox content = new VBox(25, titleRow, groupList);
         content.setPadding(new Insets(60, 50, 30, 50));
         VBox.setVgrow(content, Priority.ALWAYS);
 
         setSpacing(20);
-        getChildren().addAll(header, content);
+        grid.add(content,0,0);
+        grid.add(personalTasksBox,1,0);
+        getChildren().addAll(header, grid);
 
     }
 
@@ -78,6 +119,7 @@ public class HomePageView extends VBox {
 
 
         Button goToButton = new Button("Go to");
+        goToButton.getStyleClass().add("button");
         goToButton.getStyleClass().add("pill-button");
 
         //Help from AI
@@ -88,7 +130,7 @@ public class HomePageView extends VBox {
 
         HBox row = new HBox(nameLabel, spacer, goToButton);
         row.setAlignment(Pos.CENTER_LEFT);
-        row.getStyleClass().add("group-box");
+        row.getStyleClass().add("homepage-group-box");
 
         groupList.getChildren().add(row);
     }
@@ -96,5 +138,11 @@ public class HomePageView extends VBox {
     public Button getCreateGroup() {
         return createGroup;
 
+    }
+
+    public void setPersonalTasksView(PersonalTasksView view) {
+        personalTasksBox.getChildren().setAll(view);
+        VBox.setVgrow(view, Priority.ALWAYS);
+        view.setMaxSize(Double.MAX_VALUE, Double.MAX_VALUE);
     }
 }

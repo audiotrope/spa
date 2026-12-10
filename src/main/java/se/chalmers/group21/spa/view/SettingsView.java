@@ -26,8 +26,8 @@ public class SettingsView extends VBox {
     private void createView() {
         setSpacing(15);
         setAlignment(Pos.TOP_CENTER);
-        getStyleClass().add("sub-category1");
-        title = new Label("SETTINGS");
+        getStyleClass().add("setting");
+        title = new Label("Settings");
         title.getStyleClass().add("title-dark");
 
         usernameLabel = new Label("Change username");
