@@ -1,8 +1,12 @@
 package se.chalmers.group21.spa.view;
 import javafx.geometry.Insets;
+import javafx.geometry.Pos;
+import javafx.scene.control.Accordion;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
+import javafx.scene.control.TitledPane;
 import javafx.scene.layout.*;
+import javafx.scene.text.Text;
 
 /**
  * The profile view. Displays the different subviews, user details, groups, settings and about views.
@@ -38,73 +42,63 @@ public class ProfileView {
         aboutView = new AboutView();
         settingsView = new SettingsView();
         headding = new Label();
+        backButton = new Button("Home");
+        backButton.getStyleClass().add("groups-scroll");
+
+
+        VBox left = new VBox(30,headding, userDetails);
+        left.getStyleClass().add("profile-page-right");
+        left.setPadding(new Insets(40));
+        left.setAlignment(Pos.TOP_LEFT);
+
+
+
+        groupsView.setPrefHeight(250);
+
+        TitledPane groupsPane = new TitledPane("My groups",groupsView);
+        groupsPane.setPadding(new Insets(5));
+
+
+        TitledPane aboutPane = new TitledPane("About SPA",aboutView);
+        aboutPane.setPadding(new Insets(5));
+
+        TitledPane settingsPane = new TitledPane("Settings",settingsView);
+        settingsPane.setPadding(new Insets(5));
+
+        Accordion accordion = new Accordion(groupsPane, aboutPane, settingsPane);
+
+
+        HBox topBar = new HBox(backButton);
+        topBar.setAlignment(Pos.TOP_RIGHT);
+        VBox right = new VBox(60, topBar,accordion);
+        right.getStyleClass().add("profile-page");
+        right.setPadding(new Insets(40));
+        right.setAlignment(Pos.TOP_RIGHT);
+        VBox.setVgrow(accordion, Priority.NEVER);
+
 
         GridPane grid = new GridPane();
-        grid.setHgap(15);
-        grid.setVgap(15);
-        grid.setPadding(new Insets(20));
-        root = new VBox();
-        root.getStyleClass().add("profile-page");
-        root.getStylesheets().add(getStylesheet());
-
-
         ColumnConstraints col1 = new ColumnConstraints();
-        col1.setPercentWidth(40);
-
+        col1.setPercentWidth(45);
         ColumnConstraints col2 = new ColumnConstraints();
-        col2.setPercentWidth(30);
-
-        ColumnConstraints col3 = new ColumnConstraints();
-        col3.setPercentWidth(30);
-
-        grid.getColumnConstraints().addAll(col1, col2, col3);
+        col2.setPercentWidth(55);
+        grid.getColumnConstraints().addAll(col1, col2);
 
 
-        RowConstraints headerRow = new RowConstraints();
-        headerRow.setPercentHeight(4);
-        headerRow.setMinHeight(0);
+        RowConstraints r = new RowConstraints();
+        r.setPercentHeight(100);
+        grid.getRowConstraints().add(r);
 
-        RowConstraints row1 = new RowConstraints();
-        row1.setPercentHeight(48);
-        row1.setMinHeight(0);
+        grid.add(left, 0, 0);
+        grid.add(right, 1, 0);
 
-
-        RowConstraints row2 = new RowConstraints();
-        row2.setPercentHeight(48);
-        row2.setMinHeight(0);
-
-        grid.getRowConstraints().addAll(headerRow, row1, row2);
-
-
-        backButton = new Button("← Back");
-        backButton.getStyleClass().add("groups-scroll");
-        HBox topBar = new HBox(backButton);
-
-        groupsView.setMinHeight(0);
-        GridPane.setVgrow(groupsView, Priority.ALWAYS);
-        VBox spa = new VBox();
-        headding.setText("SPA");
-        spa.setPadding(new Insets(25, 0,0,15));
-        headding.getStyleClass().add("main-title");
-        spa.getChildren().add(headding);
-
-
-        grid.add(topBar, 0,0,1,3);
-        grid.add(userDetails, 0, 1, 1, 2);
-        grid.add(groupsView, 1, 1, 2, 1);
-        grid.add(aboutView, 1, 2);
-        grid.add(settingsView, 2, 2);
-
+        root = new VBox(grid);
         root.setFillWidth(true);
+        root.getStylesheets().add(getStylesheet());
         root.setPrefSize(Double.MAX_VALUE, Double.MAX_VALUE);
-
-
         VBox.setVgrow(grid, Priority.ALWAYS);
 
-        grid.setMaxSize(Double.MAX_VALUE, Double.MAX_VALUE);
-        grid.setMinSize(0, 0);
 
-        root.getChildren().add(grid);
     }
 
     public VBox getView() {

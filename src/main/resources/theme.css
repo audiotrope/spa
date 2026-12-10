@@ -4,6 +4,9 @@
 .root, .profile-page, .home-page {
     -fx-background-color: #EFF4FA;
 }
+.profile-page-right{
+    -fx-background-color: #1C304E;
+}
 
 .label {
     -fx-text-fill: #1C304E;
