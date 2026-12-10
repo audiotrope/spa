@@ -22,13 +22,6 @@ import java.util.Map;
 import java.util.function.Function;
 
 /**
- * The structure of this file was originally created by AI as a mockup. It has afterwards been changed by me to fit
- * our application.
- * Controller for the page of a group. It builds the page and decides what each tab shows: the To do's tab shows
- * the board of the group, the Schedule tab shows the group's schedule, and the other tabs show a placeholder.
- * Other code can add content to a tab with registerTab, so a new tab does not require any change here. The back
- * link is handled by whoever creates the page, through a callback.
- *
  * @author Thyra Öfverström
  */
 public class GroupPageController implements Controller {
@@ -36,17 +29,15 @@ public class GroupPageController implements Controller {
     private final TaskManager taskManager;
     private final TaskDetailController taskDetailController;
     private final GroupScheduleManager scheduleManager;
-    private final GroupManager groupManager;
     private final Map<GroupTab, Function<Group, Node>> tabContent = new EnumMap<>(GroupTab.class);
     private GroupPageView view;
 
     public GroupPageController(BoardManager boardManager, TaskManager taskManager,
-            TaskDetailController taskDetailController, GroupScheduleManager scheduleManager, GroupManager groupManager) {
+            TaskDetailController taskDetailController, GroupScheduleManager scheduleManager) {
         this.boardManager = boardManager;
         this.taskManager = taskManager;
         this.taskDetailController = taskDetailController;
         this.scheduleManager = scheduleManager;
-        this.groupManager = groupManager;
         this.view = null;
 
         registerTab(GroupTab.TODOS, this::createTodoSection);

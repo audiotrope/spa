@@ -68,6 +68,7 @@ public class Main {
         navigation.navigateTo(new SignInController(authService, session -> {
             // TODO: This needs to be cleaned up!
             User loggedInUser = userManager.getOrCreateUser(UUID.fromString(session.userId()), session.userEmail());
+            UUID loggedInUserID = loggedInUser.getUserId();
             for(Group group : groupManager.getGroupsForUser(loggedInUser).keySet()){
                 boardManager.createBoard(group.getGroupCode());
             }
@@ -83,9 +84,9 @@ public class Main {
                     loggedInUser, groupManager, homeView, selectedGroup -> {
                 var details = new TaskDetailController(taskManager, overlayHost,
                         boardId -> groupManager.getGroup(boardManager.getBoardById(boardId).getGroupId()));
-                var page = new GroupPageController(boardManager, taskManager, details, scheduleManager, groupManager);
+                var page = new GroupPageController(boardManager, taskManager, details, scheduleManager);
                 var groupView = page.createView(selectedGroup,
-                        () -> navigation.navigateTo(() -> homeView, () -> addMemberDetailController.add()));
+                        () -> navigation.navigateTo(() -> homeView), () -> addMemberDetailController.add(selectedGroup, loggedInUserID));
                 groupView.getStyleClass().add("board-background");
                 navigation.navigateTo(page);
 

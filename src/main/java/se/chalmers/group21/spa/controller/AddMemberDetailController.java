@@ -16,6 +16,7 @@ import se.chalmers.group21.spa.view.kanban.TaskDetailResult;
 import se.chalmers.group21.spa.view.kanban.TaskDetailView;
 import se.chalmers.group21.spa.view.kanban.TaskDetailViewModel;
 
+import java.sql.SQLException;
 import java.util.*;
 import java.util.function.Consumer;
 import java.util.stream.Collectors;
@@ -34,12 +35,18 @@ public class AddMemberDetailController{
         this.overlayHost = overlayHost;
     }
 
+    /*public void open(Group group) {
+        AddMemberDetailView view = new AddMemberDetailView(new AddMemberDetailViewModel(group.getGroupName()));
+        view.setOnAdd(username -> add(group, username));
+        view.showIn(overlayHost);
+    }*/
+
     public Optional<String> add(Group group, UUID id) {
         try {
             User user = userManager.getUser(id);
             groupManager.joinGroup(group.getGroupCode(), user);
             return Optional.empty();
-        } catch (IllegalArgumentException | IllegalStateException e) {
+        } catch (IllegalArgumentException | IllegalStateException | SQLException e) {
             return Optional.of(e.getMessage());
         }
     }

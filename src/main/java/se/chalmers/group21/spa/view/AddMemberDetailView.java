@@ -20,23 +20,34 @@ import java.util.function.Supplier;
 public class AddMemberDetailView extends StackPane {
     private final Map<UUID, CheckBox> assigneeBoxes = new LinkedHashMap<>();
     private final Label errorLabel = new Label();
-    private Supplier<Optional<String>> onDelete = Optional::empty;
-    private boolean confirmingDelete = false;
     private StackPane host;
+    private Function<String, Optional<String>> onAdd;
 
-    public AddMemberDetailView(String headingText, AddMemberDetailViewModel viewModel, List<AssigneeOption> assigneeOptions) {
-        getStyleClass().add("overlay-backdrop");
-        setAlignment(Pos.CENTER);
-        setMaxSize(Double.MAX_VALUE, Double.MAX_VALUE);
-        setOnMouseClicked(event -> {
-            if (event.getTarget() == this) {
-                close();
-            }
-        });
+    public AddMemberDetailView(AddMemberDetailViewModel viewModel) {
+        Label heading = new Label("Add member to " + viewModel.groupName());
+        heading.getStyleClass().add("detail-heading");
+
+        Label fieldLabel = new Label("Username");
+        fieldLabel.getStyleClass().add("field-label");
+        //usernameField.setOnAction(event -> add());
+
         errorLabel.getStyleClass().add("error-label");
         errorLabel.setWrapText(true);
 
-        getChildren().add(createPanel(headingText, assigneeOptions));
+        Button cancel = new Button("Cancel");
+        cancel.getStyleClass().add("button-secondary");
+        cancel.setOnAction(event -> close());
+        Button add = new Button("Add");
+        add.getStyleClass().add("button-primary");
+        //add.setOnAction(event -> add());
+        HBox buttons = new HBox(10, cancel, add);
+        buttons.setAlignment(Pos.CENTER_RIGHT);
+
+        VBox panel = new VBox(14, heading, new VBox(4, fieldLabel/*usernameField*/), errorLabel, buttons);
+        panel.getStyleClass().add("detail-panel");
+        panel.setMaxWidth(420);
+        panel.setMaxHeight(Region.USE_PREF_SIZE);
+        createPanel(panel);
     }
 
     /*public void setOnSave(Function<Optional<String>> onSave) {
@@ -54,11 +65,7 @@ public class AddMemberDetailView extends StackPane {
         }
     }
 
-    private VBox createPanel(String headingText, List<AssigneeOption> assigneeOptions) {
-        Label heading = new Label(headingText);
-        heading.getStyleClass().add("detail-heading");
-
-        VBox panel = new VBox(14);
+    private VBox createPanel(VBox panel) {
         panel.getStyleClass().add("detail-panel");
         panel.setMaxWidth(420);
         panel.setMaxHeight(Region.USE_PREF_SIZE);
@@ -68,12 +75,7 @@ public class AddMemberDetailView extends StackPane {
             }
         });
 
-        panel.getChildren().addAll(
-                heading);
-        if (!assigneeOptions.isEmpty()) {
-            panel.getChildren().add(labeled("Assigned", createAssigneeList(assigneeOptions)));
-        }
-        panel.getChildren().addAll(errorLabel, createButtons());
+        panel.getChildren().addAll(errorLabel);
         return panel;
     }
 
@@ -94,22 +96,8 @@ public class AddMemberDetailView extends StackPane {
         return box;
     }
 
-    private HBox createButtons() {
-
-        Button cancel = new Button("Cancel");
-        cancel.getStyleClass().add("button-secondary");
-        cancel.setOnAction(event -> close());
-
-        Button save = new Button("Save");
-        save.getStyleClass().add("button-primary");
-        //save.setOnAction(event -> save());
-
-        Region spacer = new Region();
-        HBox.setHgrow(spacer, Priority.ALWAYS);
-
-        HBox buttons = new HBox(10, spacer, cancel, save);
-        buttons.setAlignment(Pos.CENTER_RIGHT);
-        return buttons;
+    public void setOnAdd(Function<String, Optional<String>> onAdd) {
+        this.onAdd = Objects.requireNonNull(onAdd);
     }
 
    /* private void save() {
