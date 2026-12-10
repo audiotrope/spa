@@ -65,7 +65,10 @@ public class InMemoryGroupRepo implements GroupRepository{
         HashMap<Group, String> GroupAndRole = new HashMap<>();
         for(Group group : groups){
             Roles role = group.getMembers().get(user);
-            GroupAndRole.put(group, role.toString());
+            if (role != null){
+                GroupAndRole.put(group, role.toString());
+            }
+
         }
         return GroupAndRole;
     }

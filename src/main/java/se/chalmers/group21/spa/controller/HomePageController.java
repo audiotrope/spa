@@ -1,10 +1,14 @@
 package se.chalmers.group21.spa.controller;
 
 import javafx.scene.control.TextInputDialog;
+import se.chalmers.group21.spa.controller.kanbanController.PersonalTasksController;
+import se.chalmers.group21.spa.controller.kanbanController.TaskDetailController;
+import se.chalmers.group21.spa.controller.kanbanController.TaskListController;
 import se.chalmers.group21.spa.model.Group.Group;
 import se.chalmers.group21.spa.model.Group.GroupManager;
 import se.chalmers.group21.spa.model.managerKanban.BoardManager;
 import se.chalmers.group21.spa.model.User.User;
+import se.chalmers.group21.spa.model.managerKanban.TaskManager;
 import se.chalmers.group21.spa.view.HomePageView;
 
 import java.util.function.Consumer;
@@ -22,12 +26,23 @@ public class HomePageController implements se.chalmers.group21.spa.controller.Co
     private final BoardManager boardManager;
     private final HomePageView view;
     private final Consumer<Group> onGoTo;
-    public HomePageController(User user, GroupManager groupManager, HomePageView view, Consumer<Group> onGoTo, BoardManager boardManager){
+    private PersonalTasksController personalTaskController;
+    private TaskManager taskManager;
+
+    public HomePageController(User user, GroupManager groupManager, HomePageView view, Consumer<Group> onGoTo, BoardManager boardManager, TaskManager taskManager, TaskDetailController taskDetailController){
         this.user = user;
         this.groupManager = groupManager;
         this.view = view;
         this.onGoTo = onGoTo;
         this.boardManager = boardManager;
+
+        personalTaskController = new PersonalTasksController(
+                taskManager,
+                taskDetailController,
+                user.getUserId()
+        );
+        view.setPersonalTasksView(personalTaskController.getView());
+
 
         view.getCreateGroup().setOnAction(e -> {
             TextInputDialog input = new TextInputDialog();

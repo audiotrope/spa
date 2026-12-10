@@ -8,6 +8,9 @@ import javafx.stage.Stage;
 import se.chalmers.group21.spa.controller.GroupPageController;
 import se.chalmers.group21.spa.controller.HomePageController;
 import se.chalmers.group21.spa.model.Database.SupabaseClient;
+import se.chalmers.group21.spa.model.RepositorysForAPI_and_JDBC.GroupRepoAPI;
+import se.chalmers.group21.spa.model.RepositorysForAPI_and_JDBC.UserRepoAPI;
+import se.chalmers.group21.spa.service.*;
 import se.chalmers.group21.spa.view.HomePageView;
 import se.chalmers.group21.spa.controller.NavigationController;
 import se.chalmers.group21.spa.controller.ProfilePageControllers.ProfileController;
@@ -28,12 +31,10 @@ import se.chalmers.group21.spa.model.memory.InMemoryUserRepository;
 import se.chalmers.group21.spa.model.ScheduleManagers.GroupScheduleManager;
 import se.chalmers.group21.spa.model.User.UserManager;
 import se.chalmers.group21.spa.model.User.User;
-import se.chalmers.group21.spa.service.AuthService;
-import se.chalmers.group21.spa.service.Session;
-import se.chalmers.group21.spa.service.SignInException;
 import se.chalmers.group21.spa.view.HeaderView;
 
 import java.time.Instant;
+import java.util.UUID;
 
 public class Main {
     public static void main(String[] args) {
@@ -41,13 +42,7 @@ public class Main {
     }
 
     private static void show() {
-        AuthService demoAuth = (email, password) -> {
-            if (!email.equals("demo@example.com") || !password.equals("demo")) {
-                throw new SignInException(400);
-            }
-            return new Session("demo-access", "demo-refresh", "demo-user",
-                    email, Instant.now().plusSeconds(3600));
-        };
+
 
         BorderPane root = new BorderPane();
         HeaderView header = new HeaderView();
@@ -61,36 +56,43 @@ public class Main {
         TaskManager taskManager = new TaskManager(taskRepository, boardRepository);
         GroupScheduleManager scheduleManager = new GroupScheduleManager();
         StackPane overlayHost = new StackPane(root);
-        UserRepository userRepository = new InMemoryUserRepository();
+
+        SupabaseAuthService authService = new SupabaseAuthService();
+        SupabaseClient client = new SupabaseClient(authService);
+
+        UserRepository userRepository = new UserRepoAPI(client);
         UserManager userManager = new UserManager(userRepository);
-        GroupRepository groupRepository = new InMemoryGroupRepo(userRepository);
+        GroupRepository groupRepository = new GroupRepoAPI(client);
         GroupManager groupManager = new GroupManager(groupRepository);
 
-        navigation.navigateTo(new SignInController(demoAuth, session -> {
-            // TODO: This needs to be cleaned up! 
-            User loggedInUser = userManager.createUser(session.userEmail());
-            Group group = groupManager.createGroup("Demo group", loggedInUser);
-            boardManager.createBoard(group.getGroupCode());
+
+
+        navigation.navigateTo(new SignInController(authService, session -> {
+            // TODO: This needs to be cleaned up!
+            User loggedInUser = userManager.getOrCreateUser(UUID.fromString(session.userId()), session.userEmail());
+            for(Group group : groupManager.getGroupsForUser(loggedInUser).keySet()){
+                boardManager.createBoard(group.getGroupCode());
+            }
+            TaskDetailController taskDetailController = new TaskDetailController(taskManager, overlayHost,boardId -> groupManager.getGroup(boardManager.getBoardById(boardId).getGroupId()));
 
 
 
             // Used AI for help in creating this
             HomePageView homeView = new HomePageView(false);
-
             header.setOnProfile(() -> navigation.navigateTo(
                     new ProfileController(loggedInUser, groupManager, userManager, () -> navigation.navigateTo(() -> homeView))));
 
             HomePageController home = new HomePageController(
                     loggedInUser, groupManager, homeView, selectedGroup -> {
-                        var details = new TaskDetailController(taskManager, overlayHost,
-                                boardId -> groupManager.getGroup(boardManager.getBoardById(boardId).getGroupId()));
-                        var page = new GroupPageController(boardManager, taskManager, details, scheduleManager);
-                        var groupView = page.createView(selectedGroup,
-                                () -> navigation.navigateTo(() -> homeView));
-                        groupView.getStyleClass().add("board-background");
-                        navigation.navigateTo(page);
+                var details = new TaskDetailController(taskManager, overlayHost,
+                        boardId -> groupManager.getGroup(boardManager.getBoardById(boardId).getGroupId()));
+                var page = new GroupPageController(boardManager, taskManager, details, scheduleManager);
+                var groupView = page.createView(selectedGroup,
+                        () -> navigation.navigateTo(() -> homeView));
+                groupView.getStyleClass().add("board-background");
+                navigation.navigateTo(page);
 
-                    }, boardManager);
+            }, boardManager, taskManager, taskDetailController);
             header.setOnTitle(() -> navigation.navigateTo(home));
             navigation.navigateTo(home);
         }));

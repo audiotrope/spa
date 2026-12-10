@@ -2,11 +2,14 @@
 /* -- Colours -- */
 
 .root, .profile-page, .home-page {
-    -fx-background-color: #F3F0FA;
+    -fx-background-color: #EFF4FA;
+}
+.profile-page-right{
+    -fx-background-color: #1C304E;
 }
 
 .label {
-    -fx-text-fill: #332846;
+    -fx-text-fill: #1C304E;
     -fx-font-family: "Arial";
 }
 
@@ -16,45 +19,63 @@
     -fx-font-family: "Arial";
     -fx-font-size: 50px;
     -fx-font-weight: bold;
-    -fx-text-fill: #7546B5;
+    -fx-text-fill: #1C304E;
 }
 
 .title {
     -fx-font-family: "Arial";
     -fx-font-size: 28px;
     -fx-font-weight: bold;
-    -fx-text-fill: #7546B5;
+    -fx-text-fill: #1C304E;
 }
 
 .title-dark {
     -fx-font-family: "Arial";
     -fx-font-size: 28px;
     -fx-font-weight: bold;
-    -fx-text-fill: #332846;
+    -fx-text-fill: #1C304E;
 }
+.panes{
+    -fx-box-border: transparent;
+    -fx-background-color: transparent;
 
+}
+.panes > .title {
+    -fx-body-color: white;
+    -fx-background-color: white;
+    -fx-background-insets: 0;
+    -fx-background-radius: 0;
+    -fx-border-color: transparent;
+    -fx-border-width: 0;
+}
 .subtitle {
     -fx-font-size: 20px;
     -fx-font-weight: bold;
-    -fx-text-fill: #332846;
+    -fx-text-fill: #1C304E;
 }
 
 .body-text {
     -fx-font-size: 14px;
-    -fx-text-fill: #756B85;
+    -fx-text-fill: #1C304E;
 }
 
 /* -- HomePage -- */
 
 .group-box {
-    -fx-background-color: #9A78D0;
+    -fx-background-color: #F1E4CC;
+    -fx-padding: 20px;
+    -fx-spacing: 10px;
+    -fx-background-radius: 10px;
+}
+.homepage-group-box {
+    -fx-background-color: #D3E5FA;
     -fx-padding: 20px;
     -fx-spacing: 10px;
     -fx-background-radius: 10px;
 }
 .page-title {
     -fx-font-size: 32px;
-    -fx-text-fill: black;
+    -fx-text-fill: #1C304E;
     -fx-underline: true;
 }
 
@@ -76,43 +97,61 @@
 
 .group-row-name {
     -fx-font-size: 20px;
-    -fx-text-fill: black;
+    -fx-text-fill: #1C304E;
 }
 
 
 /* Main profile box - lavender */
 .profile-details {
-    -fx-background-color: #E9E0F9;
-    -fx-background-radius: 30px;
-    -fx-padding: 30px;
+    -fx-background-color: #E1E6ED;
+    -fx-background-radius: 20px;
+    -fx-padding: 15px;
+}
+.individual-group-details{
+
+    -fx-background-color: #FFFFFF;
+    -fx-background-radius: 10px;
+    -fx-padding: 5px;
+}
+
+.profile-icon-box {
+    -fx-background-color: white;
+    -fx-background-radius: 20;
+
 }
 
 .group-details {
     -fx-background-color: #E9E0F9;
-    -fx-background-radius: 10;
+    -fx-background-radius: 10px;
     -fx-padding: 10px;
 }
 
 /* About box - mint green */
 .sub-category1 {
-    -fx-background-color: #E0F1E7;
-    -fx-background-radius: 30px;
+    -fx-background-color: #E7DFF2;
+    -fx-background-radius: 20px;
     -fx-padding: 20px;
     -fx-spacing: 10px;
 }
 
 /* Groups box - peach */
 .sub-category2 {
-    -fx-background-color: #F9E7D9;
-    -fx-background-radius: 30px;
+    -fx-background-color: #F1E4CC;
+    -fx-background-radius: 20px;
     -fx-padding: 20px;
     -fx-spacing: 10px;
 }
 
 /* Settings box - light blue */
 .primary-box {
-    -fx-background-color: #E7ECF8;
+    -fx-background-color: #D3E5FA;
     -fx-background-radius: 30px;
+    -fx-padding: 20px;
+    -fx-spacing: 10px;
+}
+.setting {
+    -fx-background-color: #D3E5FA;
+    -fx-background-radius: 20px;
     -fx-padding: 20px;
     -fx-spacing: 10px;
 }
@@ -120,11 +159,21 @@
 /* -- Accent text -- */
 
 .accent-text {
-    -fx-text-fill: #7546B5;
+    -fx-text-fill: #1C304E;
 }
 
 .accent-text-dark {
-    -fx-text-fill: #332846;
+    -fx-text-fill: #1C304E;
+}
+
+/* Better buttons */
+.button {
+    -fx-background-color: #EFF4FA;
+    -fx-background: transparent;
+    -fx-padding: 5;
+    -fx-background-radius: 8px;
+    -fx-text-fill: #1C304E;
+    -fx-font-size: 15px;
 }
 
 /* -- Scroll Pane -- */ /* Ai created this custom scroll pane */
@@ -181,3 +230,5 @@
 .groups-scroll .scroll-bar:vertical .thumb:hover {
     -fx-background-color: #9A78D0;
 }
+
+
