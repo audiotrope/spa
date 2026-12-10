@@ -20,7 +20,6 @@ import java.util.function.Supplier;
 public class AddMemberDetailView extends StackPane {
     private final Map<UUID, CheckBox> assigneeBoxes = new LinkedHashMap<>();
     private final Label errorLabel = new Label();
-    private final Button deleteButton = new Button("Delete");
     private Supplier<Optional<String>> onDelete = Optional::empty;
     private boolean confirmingDelete = false;
     private StackPane host;
@@ -96,10 +95,6 @@ public class AddMemberDetailView extends StackPane {
     }
 
     private HBox createButtons() {
-        deleteButton.getStyleClass().add("button-danger");
-        deleteButton.setVisible(false);
-        deleteButton.setManaged(false);
-        deleteButton.setOnAction(event -> delete());
 
         Button cancel = new Button("Cancel");
         cancel.getStyleClass().add("button-secondary");
@@ -112,7 +107,7 @@ public class AddMemberDetailView extends StackPane {
         Region spacer = new Region();
         HBox.setHgrow(spacer, Priority.ALWAYS);
 
-        HBox buttons = new HBox(10, deleteButton, spacer, cancel, save);
+        HBox buttons = new HBox(10, spacer, cancel, save);
         buttons.setAlignment(Pos.CENTER_RIGHT);
         return buttons;
     }
@@ -126,24 +121,4 @@ public class AddMemberDetailView extends StackPane {
         }
     }*/
 
-    public void setOnDelete(Supplier<Optional<String>> onDelete) {
-        this.onDelete = Objects.requireNonNull(onDelete);
-        deleteButton.setVisible(true);
-        deleteButton.setManaged(true);
-    }
-
-    private void delete() {
-        if (!confirmingDelete) {
-            confirmingDelete = true;
-            deleteButton.setText("Click again to delete");
-            deleteButton.getStyleClass().add("button-danger-confirm");
-            return;
-        }
-        Optional<String> error = onDelete.get();
-        if (error.isPresent()) {
-            errorLabel.setText(error.get());     // stay open and show the reason
-        } else {
-            close();
-        }
-    }
 }
