@@ -51,6 +51,9 @@ public class ProfileView {
         left.setPadding(new Insets(40));
         left.setAlignment(Pos.TOP_LEFT);
 
+        VBox.setVgrow(userDetails, Priority.ALWAYS);
+        userDetails.setMaxHeight(Double.MAX_VALUE);
+
 
 
         groupsView.setPrefHeight(250);
