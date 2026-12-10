@@ -59,6 +59,11 @@ public class GroupPageView extends VBox {
         backButton.setOnAction(event -> onBackClicked.run());
     }
 
+    public void setOnAddClicked(Runnable onAddClicked) {
+        Objects.requireNonNull(onAddClicked);
+        backButton.setOnAction(event -> onAddClicked.run());
+    }
+
     public void showTab(GroupTab selected, Node content) {
         tabButtons.forEach((tab, button) -> {
             button.getStyleClass().remove("tab-selected");

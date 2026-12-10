@@ -5,6 +5,7 @@ import javafx.scene.layout.Region;
 import se.chalmers.group21.spa.controller.kanbanController.BoardController;
 import se.chalmers.group21.spa.controller.kanbanController.TaskDetailController;
 import se.chalmers.group21.spa.model.Group.Group;
+import se.chalmers.group21.spa.model.Group.GroupManager;
 import se.chalmers.group21.spa.model.managerKanban.BoardManager;
 import se.chalmers.group21.spa.model.managerKanban.TaskManager;
 import se.chalmers.group21.spa.model.ScheduleManagers.GroupScheduleManager;
@@ -35,15 +36,17 @@ public class GroupPageController implements Controller {
     private final TaskManager taskManager;
     private final TaskDetailController taskDetailController;
     private final GroupScheduleManager scheduleManager;
+    private final GroupManager groupManager;
     private final Map<GroupTab, Function<Group, Node>> tabContent = new EnumMap<>(GroupTab.class);
     private GroupPageView view;
 
     public GroupPageController(BoardManager boardManager, TaskManager taskManager,
-            TaskDetailController taskDetailController, GroupScheduleManager scheduleManager) {
+            TaskDetailController taskDetailController, GroupScheduleManager scheduleManager, GroupManager groupManager) {
         this.boardManager = boardManager;
         this.taskManager = taskManager;
         this.taskDetailController = taskDetailController;
         this.scheduleManager = scheduleManager;
+        this.groupManager = groupManager;
         this.view = null;
 
         registerTab(GroupTab.TODOS, this::createTodoSection);
@@ -55,10 +58,11 @@ public class GroupPageController implements Controller {
         tabContent.put(tab, content);
     }
 
-    public GroupPageView createView(Group group, Runnable onBackClicked) {
+    public GroupPageView createView(Group group, Runnable onBackClicked, Runnable onAddClicked) {
         view = new GroupPageView(new GroupPageViewModel(group.getGroupName()));
         view.setOnTabSelected(tab -> show(view, tab, group));
         view.setOnBackClicked(onBackClicked);
+        view.setOnAddClicked(onAddClicked);
         show(view, GroupTab.TODOS, group);
         return view;
     }

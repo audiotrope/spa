@@ -5,16 +5,14 @@ import javafx.scene.Scene;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.StackPane;
 import javafx.stage.Stage;
-import se.chalmers.group21.spa.controller.GroupPageController;
-import se.chalmers.group21.spa.controller.HomePageController;
+import se.chalmers.group21.spa.controller.*;
 import se.chalmers.group21.spa.model.Database.SupabaseClient;
 import se.chalmers.group21.spa.model.RepositorysForAPI_and_JDBC.GroupRepoAPI;
 import se.chalmers.group21.spa.model.RepositorysForAPI_and_JDBC.UserRepoAPI;
 import se.chalmers.group21.spa.service.*;
+import se.chalmers.group21.spa.view.AddMemberDetailView;
 import se.chalmers.group21.spa.view.HomePageView;
-import se.chalmers.group21.spa.controller.NavigationController;
 import se.chalmers.group21.spa.controller.ProfilePageControllers.ProfileController;
-import se.chalmers.group21.spa.controller.SignInController;
 import se.chalmers.group21.spa.controller.kanbanController.TaskDetailController;
 import se.chalmers.group21.spa.model.Group.Group;
 import se.chalmers.group21.spa.model.Group.GroupManager;
@@ -74,8 +72,7 @@ public class Main {
                 boardManager.createBoard(group.getGroupCode());
             }
             TaskDetailController taskDetailController = new TaskDetailController(taskManager, overlayHost,boardId -> groupManager.getGroup(boardManager.getBoardById(boardId).getGroupId()));
-
-
+            AddMemberDetailController addMemberDetailController = new AddMemberDetailController(groupManager, overlayHost);
 
             // Used AI for help in creating this
             HomePageView homeView = new HomePageView(false);
@@ -86,9 +83,9 @@ public class Main {
                     loggedInUser, groupManager, homeView, selectedGroup -> {
                 var details = new TaskDetailController(taskManager, overlayHost,
                         boardId -> groupManager.getGroup(boardManager.getBoardById(boardId).getGroupId()));
-                var page = new GroupPageController(boardManager, taskManager, details, scheduleManager);
+                var page = new GroupPageController(boardManager, taskManager, details, scheduleManager, groupManager);
                 var groupView = page.createView(selectedGroup,
-                        () -> navigation.navigateTo(() -> homeView));
+                        () -> navigation.navigateTo(() -> homeView, () -> addMemberDetailController.openMember()));
                 groupView.getStyleClass().add("board-background");
                 navigation.navigateTo(page);
 
