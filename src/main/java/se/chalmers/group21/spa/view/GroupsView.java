@@ -28,7 +28,7 @@ public class GroupsView extends VBox {
     public void createView(){
         setSpacing(15);
         setAlignment(Pos.TOP_CENTER);
-        getStyleClass().add("sub-category2");
+        getStyleClass().add("setting");
 
         groupsLabel = new Label("Groups");
         groupsLabel.getStyleClass().add("title");
