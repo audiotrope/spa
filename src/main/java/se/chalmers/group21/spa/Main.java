@@ -72,7 +72,7 @@ public class Main {
                 boardManager.createBoard(group.getGroupCode());
             }
             TaskDetailController taskDetailController = new TaskDetailController(taskManager, overlayHost,boardId -> groupManager.getGroup(boardManager.getBoardById(boardId).getGroupId()));
-            AddMemberDetailController addMemberDetailController = new AddMemberDetailController(groupManager, overlayHost);
+            AddMemberDetailController addMemberDetailController = new AddMemberDetailController(userManager,groupManager, overlayHost);
 
             // Used AI for help in creating this
             HomePageView homeView = new HomePageView(false);
@@ -85,7 +85,7 @@ public class Main {
                         boardId -> groupManager.getGroup(boardManager.getBoardById(boardId).getGroupId()));
                 var page = new GroupPageController(boardManager, taskManager, details, scheduleManager, groupManager);
                 var groupView = page.createView(selectedGroup,
-                        () -> navigation.navigateTo(() -> homeView, () -> addMemberDetailController.openMember()));
+                        () -> navigation.navigateTo(() -> homeView, () -> addMemberDetailController.add()));
                 groupView.getStyleClass().add("board-background");
                 navigation.navigateTo(page);
 

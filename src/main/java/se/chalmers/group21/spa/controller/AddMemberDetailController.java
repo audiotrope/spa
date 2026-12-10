@@ -3,6 +3,8 @@ package se.chalmers.group21.spa.controller;
 import javafx.scene.layout.StackPane;
 import se.chalmers.group21.spa.model.Group.Group;
 import se.chalmers.group21.spa.model.Group.GroupManager;
+import se.chalmers.group21.spa.model.User.User;
+import se.chalmers.group21.spa.model.User.UserManager;
 import se.chalmers.group21.spa.model.managerKanban.TaskManager;
 import se.chalmers.group21.spa.model.entities.Task;
 import se.chalmers.group21.spa.model.entities.TaskAssignment;
@@ -19,30 +21,27 @@ import java.util.function.Consumer;
 import java.util.stream.Collectors;
 
 /**
- * The structure of this file was originally created by AI as a mockup. It has afterwards been changed by me to fit
- * our application.
- * Handles the panel used to create a new task or edit an existing one. It shows a TaskDetailView on top of the
- * application and passes the input to TaskManager when the user saves. The result is reported to the caller
- * through a callback. If the model rejects the input, the error message is returned to the panel, which stays
- * open and shows it. The controller does not own a single view, so it does not implement Controller. It finds the
- * group of a task through GroupLookup, so it works for tasks from any group.
  * @author Thyra Öfverström
  */
 public class AddMemberDetailController{
     private final GroupManager groupManager;
+    private final UserManager userManager;
     private final StackPane overlayHost;
 
-    public AddMemberDetailController(GroupManager groupManager, StackPane overlayHost) {
+    public AddMemberDetailController(UserManager userManager, GroupManager groupManager, StackPane overlayHost) {
+        this.userManager = userManager;
         this.groupManager = groupManager;
         this.overlayHost = overlayHost;
     }
 
-    public void openMember(Consumer<Task> onSaved, Runnable onDeleted) {
-        List<AssigneeOption> options = new ArrayList<>();
-        AddMemberDetailViewModel viewModel= new AddMemberDetailViewModel("gruppnamn");
-        AddMemberDetailView detail = new AddMemberDetailView("Add member2",viewModel, options);
-        //detail.setOnSave(result -> saveEdit(taskId, result, onSaved));
-        detail.showIn(overlayHost);
+    public Optional<String> add(Group group, UUID id) {
+        try {
+            User user = userManager.getUser(id);
+            groupManager.joinGroup(group.getGroupCode(), user);
+            return Optional.empty();
+        } catch (IllegalArgumentException | IllegalStateException e) {
+            return Optional.of(e.getMessage());
+        }
     }
 
 
