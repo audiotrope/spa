@@ -35,8 +35,19 @@
     -fx-font-weight: bold;
     -fx-text-fill: #1C304E;
 }
+.panes{
+    -fx-box-border: transparent;
+    -fx-background-color: transparent;
 
-
+}
+.panes > .title {
+    -fx-body-color: white;
+    -fx-background-color: white;
+    -fx-background-insets: 0;
+    -fx-background-radius: 0;
+    -fx-border-color: transparent;
+    -fx-border-width: 0;
+}
 .subtitle {
     -fx-font-size: 20px;
     -fx-font-weight: bold;
@@ -98,7 +109,7 @@
 }
 .individual-group-details{
 
-    -fx-background-color: #F5EFE3;
+    -fx-background-color: #FFFFFF;
     -fx-background-radius: 10px;
     -fx-padding: 5px;
 }
