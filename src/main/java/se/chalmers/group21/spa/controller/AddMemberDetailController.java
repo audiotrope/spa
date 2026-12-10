@@ -39,7 +39,7 @@ public class AddMemberDetailController{
 
     public void openMember(Consumer<Task> onSaved, Runnable onDeleted) {
         List<AssigneeOption> options = new ArrayList<>();
-        AddMemberDetailViewModel viewModel= new AddMemberDetailViewModel("Add member", options);
+        AddMemberDetailViewModel viewModel= new AddMemberDetailViewModel("gruppnamn");
         AddMemberDetailView detail = new AddMemberDetailView("Add member2",viewModel, options);
         //detail.setOnSave(result -> saveEdit(taskId, result, onSaved));
         detail.showIn(overlayHost);
