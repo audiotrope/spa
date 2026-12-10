@@ -8,6 +8,8 @@ import java.util.UUID;
 import se.chalmers.group21.spa.model.ScheduleManagers.GroupScheduleManager;
 import se.chalmers.group21.spa.model.ScheduleManagers.ScheduleManager;
 import se.chalmers.group21.spa.model.ScheduleManagers.UserScheduleManager;
+import se.chalmers.group21.spa.model.memory.InMemoryGroupScheduleRepository;
+import se.chalmers.group21.spa.model.memory.InMemoryUserScheduleRepository;
 import se.chalmers.group21.spa.model.schedule.Event;
 
 // AI-generated (Claude): tests the schedule managers in memory, without database, User or Group
@@ -15,8 +17,8 @@ public class TestScheduleMemory {
 
     public static void main(String[] args) {
 
-        UserScheduleManager userManager = new UserScheduleManager();
-        GroupScheduleManager groupManager = new GroupScheduleManager();
+        UserScheduleManager userManager = new UserScheduleManager(new InMemoryUserScheduleRepository());
+        GroupScheduleManager groupManager = new GroupScheduleManager(new InMemoryGroupScheduleRepository());
         ScheduleManager scheduleManager = new ScheduleManager(userManager, groupManager);
 
         UUID alice = UUID.randomUUID();
