@@ -97,15 +97,15 @@ public class Main {
 
             HomePageController home = new HomePageController(
                     loggedInUser, groupManager, homeView, selectedGroup -> {
-                        var details = new TaskDetailController(taskManager, overlayHost,
-                                boardId -> groupManager.getGroup(boardManager.getBoardById(boardId).getGroupId()));
-                        var page = new GroupPageController(boardManager, taskManager, details, scheduleController);
-                        var groupView = page.createView(selectedGroup,
-                                () -> navigation.navigateTo(() -> homeView));
-                        groupView.getStyleClass().add("board-background");
-                        navigation.navigateTo(page);
+                var details = new TaskDetailController(taskManager, overlayHost,
+                        boardId -> groupManager.getGroup(boardManager.getBoardById(boardId).getGroupId()));
+                var page = new GroupPageController(boardManager, taskManager, details, scheduleManager);
+                var groupView = page.createView(selectedGroup,
+                        () -> navigation.navigateTo(() -> homeView));
+                groupView.getStyleClass().add("board-background");
+                navigation.navigateTo(page);
 
-                    }, boardManager, taskManager, taskDetailController);
+            }, boardManager, taskManager, taskDetailController);
             header.setOnTitle(() -> navigation.navigateTo(home));
             navigation.navigateTo(home);
         }));
