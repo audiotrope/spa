@@ -52,23 +52,14 @@ public class HomePageView extends VBox {
         GridPane.setHgrow(personalTasksBox, Priority.ALWAYS);
         GridPane.setVgrow(personalTasksBox, Priority.ALWAYS);
 
-
-
-
-
-
-
         header = new HeaderView();
 
         GridPane grid = new GridPane();
         grid.setHgap(15);
         grid.setVgap(15);
 
-
-
         VBox.setVgrow(grid, Priority.ALWAYS);
         grid.setMaxSize(Double.MAX_VALUE, Double.MAX_VALUE);
-
 
         ColumnConstraints col1 = new ColumnConstraints();
         col1.setPercentWidth(50);
