@@ -1,6 +1,7 @@
 package se.chalmers.group21.spa.model.ScheduleManagers;
 
 import se.chalmers.group21.spa.model.schedule.GroupSchedule;
+import se.chalmers.group21.spa.model.interfaces.GroupScheduleRepository;
 import se.chalmers.group21.spa.model.schedule.Event;
 
 import java.time.LocalDateTime;
@@ -13,6 +14,12 @@ public class GroupScheduleManager {
 
     private final Map<UUID, GroupSchedule> groupSchedules = new HashMap<>();
     private GroupSchedule groupSchedule;
+
+    private final GroupScheduleRepository groupScheduleRepository;
+
+    public GroupScheduleManager(GroupScheduleRepository groupScheduleRepository) {
+        this.groupScheduleRepository = groupScheduleRepository;
+    }
 
     public void addGroupSchedule(GroupSchedule groupSchedule) {
         groupSchedules.put(groupSchedule.getGroupId(), groupSchedule);
