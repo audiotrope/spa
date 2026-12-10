@@ -57,13 +57,16 @@ public class ProfileView {
 
         TitledPane groupsPane = new TitledPane("My groups",groupsView);
         groupsPane.setPadding(new Insets(5));
+        groupsPane.getStyleClass().add("panes");
 
 
         TitledPane aboutPane = new TitledPane("About SPA",aboutView);
         aboutPane.setPadding(new Insets(5));
+        aboutPane.getStyleClass().add("panes");
 
         TitledPane settingsPane = new TitledPane("Settings",settingsView);
         settingsPane.setPadding(new Insets(5));
+        settingsPane.getStyleClass().add("panes");
 
         Accordion accordion = new Accordion(groupsPane, aboutPane, settingsPane);
 
