@@ -1,7 +1,6 @@
 package se.chalmers.group21.spa.model.ScheduleManagers;
 
 import se.chalmers.group21.spa.model.schedule.UserSchedule;
-import se.chalmers.group21.spa.model.interfaces.UserScheduleRepository;
 import se.chalmers.group21.spa.model.schedule.Event;
 
 import java.util.ArrayList;
@@ -16,12 +15,6 @@ public class UserScheduleManager {
 
     private final Map<UUID, UserSchedule> userSchedules = new HashMap<>();
     private Consumer<Event> onAddEvent = event -> System.out.println("New event: " + event.getEventName());
-
-    private final UserScheduleRepository userScheduleRepository;
-
-    public UserScheduleManager(UserScheduleRepository userScheduleRepository) {
-        this.userScheduleRepository = userScheduleRepository;
-    }
 
     public void addUserSchedule(UserSchedule userSchedule) {
         userSchedules.put(userSchedule.getUserId(), userSchedule);

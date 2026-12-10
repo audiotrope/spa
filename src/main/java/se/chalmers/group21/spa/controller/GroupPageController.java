@@ -21,15 +21,11 @@ import java.util.Map;
 import java.util.function.Function;
 
 /**
- * The structure of this file was originally created by AI as a mockup. It has
- * afterwards been changed by me to fit
+ * The structure of this file was originally created by AI as a mockup. It has afterwards been changed by me to fit
  * our application.
- * Controller for the page of a group. It builds the page and decides what each
- * tab shows: the To do's tab shows
- * the board of the group, the Schedule tab shows the group's schedule, and the
- * other tabs show a placeholder.
- * Other code can add content to a tab with registerTab, so a new tab does not
- * require any change here. The back
+ * Controller for the page of a group. It builds the page and decides what each tab shows: the To do's tab shows
+ * the board of the group, the Schedule tab shows the group's schedule, and the other tabs show a placeholder.
+ * Other code can add content to a tab with registerTab, so a new tab does not require any change here. The back
  * link is handled by whoever creates the page, through a callback.
  *
  * @author Thyra Öfverström
@@ -38,21 +34,21 @@ public class GroupPageController implements Controller {
     private final BoardManager boardManager;
     private final TaskManager taskManager;
     private final TaskDetailController taskDetailController;
-    private final ScheduleController scheduleController;
+    private final GroupScheduleManager scheduleManager;
     private final Map<GroupTab, Function<Group, Node>> tabContent = new EnumMap<>(GroupTab.class);
     private GroupPageView view;
 
     public GroupPageController(BoardManager boardManager, TaskManager taskManager,
-            TaskDetailController taskDetailController, ScheduleController scheduleController) {
+            TaskDetailController taskDetailController, GroupScheduleManager scheduleManager) {
         this.boardManager = boardManager;
         this.taskManager = taskManager;
         this.taskDetailController = taskDetailController;
-        this.scheduleController = scheduleController;
+        this.scheduleManager = scheduleManager;
         this.view = null;
 
         registerTab(GroupTab.TODOS, this::createTodoSection);
         registerTab(GroupTab.SCHEDULE, this::createScheduleSection);
-        // registerTab(GroupTab.FILES, group -> placeholder("Files"));
+        //registerTab(GroupTab.FILES, group -> placeholder("Files"));
     }
 
     public void registerTab(GroupTab tab, Function<Group, Node> content) {
@@ -79,9 +75,13 @@ public class GroupPageController implements Controller {
     }
 
     private Node createScheduleSection(Group group) {
-        return scheduleController.createGroupScheduleSection(group.getGroupCode());
+        GroupSchedule schedule = scheduleManager.getGroupScheduleByGroupId(group.getGroupCode());
+        if (schedule == null) {
+            return placeholder("Schedule");
+        }
+        GroupScheduleView scheduleView = new GroupScheduleView(schedule);
+        return new SectionView("Schedule", "Here can you see when the whole group is free", scheduleView.createView());
     }
-
     private Node placeholder(String title) {
         return new SectionView(title, "Coming soon", new Region());
     }
