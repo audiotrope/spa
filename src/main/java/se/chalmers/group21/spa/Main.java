@@ -37,72 +37,106 @@ import java.time.Instant;
 import java.util.UUID;
 
 public class Main {
+    private static NavigationController navigation;
+    private static AuthService authService;
+    private static HeaderView header;
+    private static StackPane overlayHost;
+    private static BoardManager boardManager;
+    private static TaskManager taskManager;
+    private static GroupScheduleManager scheduleManager;
+    private static UserManager userManager;
+    private static GroupManager groupManager;
+
+
     public static void main(String[] args) {
         Platform.startup(Main::show);
     }
 
     private static void show() {
+        createDependencies();
+        showSignIn();
+        createStage();
+    }
 
-
+    private static void createDependencies() {
         BorderPane root = new BorderPane();
-        HeaderView header = new HeaderView();
+        header = new HeaderView();
         root.setTop(header);
+        
 
-        NavigationController navigation = new NavigationController(root);
+        navigation = new NavigationController(root);
 
         TaskRepository taskRepository = new InMemoryTask();
         BoardRepository boardRepository = new InMemoryBoard();
-        BoardManager boardManager = new BoardManager(taskRepository, boardRepository);
-        TaskManager taskManager = new TaskManager(taskRepository, boardRepository);
-        GroupScheduleManager scheduleManager = new GroupScheduleManager();
-        StackPane overlayHost = new StackPane(root);
+        boardManager = new BoardManager(taskRepository, boardRepository);
+        taskManager = new TaskManager(taskRepository, boardRepository);
+        scheduleManager = new GroupScheduleManager();
+        overlayHost = new StackPane(root);
 
-        SupabaseAuthService authService = new SupabaseAuthService();
-        SupabaseClient client = new SupabaseClient(authService);
+        SupabaseAuthService supabaseAuth = new SupabaseAuthService();
+
+        authService = supabaseAuth;
+        SupabaseClient client = new SupabaseClient(supabaseAuth);
 
         UserRepository userRepository = new UserRepoAPI(client);
-        UserManager userManager = new UserManager(userRepository);
+        userManager = new UserManager(userRepository);
         GroupRepository groupRepository = new GroupRepoAPI(client);
-        GroupManager groupManager = new GroupManager(groupRepository);
+        groupManager = new GroupManager(groupRepository);
+    }
+
+    private static void showSignIn() {
+        navigation.navigateTo(
+            new SignInController(authService, Main::showHome)
+        );
+    }
+
+    private static void showHome(Session session) {
+        User loggedInUser = userManager.getOrCreateUser(UUID.fromString(session.userId()), session.userEmail());
+        for(Group group : groupManager.getGroupsForUser(loggedInUser).keySet()){
+            boardManager.createBoard(group.getGroupCode());
+        }
+        TaskDetailController taskDetailController = new TaskDetailController(taskManager, overlayHost,boardId -> groupManager.getGroup(boardManager.getBoardById(boardId).getGroupId()));
 
 
 
-        navigation.navigateTo(new SignInController(authService, session -> {
-            // TODO: This needs to be cleaned up!
-            User loggedInUser = userManager.getOrCreateUser(UUID.fromString(session.userId()), session.userEmail());
-            for(Group group : groupManager.getGroupsForUser(loggedInUser).keySet()){
-                boardManager.createBoard(group.getGroupCode());
-            }
-            TaskDetailController taskDetailController = new TaskDetailController(taskManager, overlayHost,boardId -> groupManager.getGroup(boardManager.getBoardById(boardId).getGroupId()));
+        // Used AI for help in creating this
+        HomePageView homeView = new HomePageView(false);
+        header.setOnProfile(() -> navigation.navigateTo(
+                new ProfileController(loggedInUser, groupManager, userManager, () -> navigation.navigateTo(() -> homeView))));
 
+        HomePageController home = new HomePageController(
+            loggedInUser,
+            groupManager,
+            homeView,
+            selectedGroup -> showGroup(
+                    selectedGroup,
+                    () -> navigation.navigateTo(() -> homeView)),
+            boardManager,
+            taskManager,
+            taskDetailController);
+        header.setOnTitle(() -> navigation.navigateTo(home));
+        navigation.navigateTo(home);
 
+    }
+    
+    private static void showGroup(Group group, Runnable onBack) {
+        var details = new TaskDetailController(taskManager, overlayHost, boardId -> groupManager.getGroup(boardManager.getBoardByGroupId(boardId).getGroupId()));
 
-            // Used AI for help in creating this
-            HomePageView homeView = new HomePageView(false);
-            header.setOnProfile(() -> navigation.navigateTo(
-                    new ProfileController(loggedInUser, groupManager, userManager, () -> navigation.navigateTo(() -> homeView))));
+        var page = new GroupPageController(boardManager, taskManager, details, scheduleManager);
+        var groupView = page.createView(group, onBack);
+        groupView.getStyleClass().add("board-background");
+        navigation.navigateTo(page);
+    }
 
-            HomePageController home = new HomePageController(
-                    loggedInUser, groupManager, homeView, selectedGroup -> {
-                var details = new TaskDetailController(taskManager, overlayHost,
-                        boardId -> groupManager.getGroup(boardManager.getBoardById(boardId).getGroupId()));
-                var page = new GroupPageController(boardManager, taskManager, details, scheduleManager);
-                var groupView = page.createView(selectedGroup,
-                        () -> navigation.navigateTo(() -> homeView));
-                groupView.getStyleClass().add("board-background");
-                navigation.navigateTo(page);
-
-            }, boardManager, taskManager, taskDetailController);
-            header.setOnTitle(() -> navigation.navigateTo(home));
-            navigation.navigateTo(home);
-        }));
-
+    private static void createStage() {
         Stage stage = new Stage();
-        stage.setTitle("Sign-in preview");
+        stage.setTitle("Student Planning App");
+
         Scene scene = new Scene(overlayHost, 1000, 620);
         scene.getStylesheets().add(
-                Main.class.getResource("/view/taskboard.css").toExternalForm());
+            Main.class.getResource("/view/taskboard.css").toExternalForm());
         stage.setScene(scene);
         stage.show();
+
     }
 }
