@@ -159,7 +159,7 @@ public class Main {
     }
     
     private static void showGroup(Group group, Runnable onBack) {
-        var details = new TaskDetailController(taskManager, overlayHost, boardId -> groupManager.getGroup(boardManager.getBoardByGroupId(boardId).getGroupId()));
+        var details = new TaskDetailController(taskManager, overlayHost, boardId -> groupManager.getGroup(boardManager.getBoardById(boardId).getGroupId()));
 
         var page = new GroupPageController(boardManager, taskManager, details, scheduleManager);
         var groupView = page.createView(group, onBack);
