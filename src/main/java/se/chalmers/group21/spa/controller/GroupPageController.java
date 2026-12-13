@@ -45,7 +45,8 @@ public class GroupPageController implements Controller {
     private final AddMemberDetailController addMemberController;
 
     public GroupPageController(BoardManager boardManager, TaskManager taskManager,
-            TaskDetailController taskDetailController, GroupScheduleManager scheduleManager, AddMemberDetailController addMemberDetailController) {
+            TaskDetailController taskDetailController, ScheduleController scheduleController,
+            AddMemberDetailController addMemberDetailController) {
         this.boardManager = boardManager;
         this.taskManager = taskManager;
         this.taskDetailController = taskDetailController;
