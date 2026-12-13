@@ -11,6 +11,7 @@ import se.chalmers.group21.spa.model.User.User;
 import se.chalmers.group21.spa.model.managerKanban.TaskManager;
 import se.chalmers.group21.spa.view.HomePageView;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.function.Consumer;
 
@@ -37,7 +38,7 @@ public class HomePageController implements se.chalmers.group21.spa.controller.Co
         this.view = view;
         this.onGoTo = onGoTo;
         this.boardManager = boardManager;
-        this.groups = groups;
+        this.groups = new ArrayList<>(groups);
 
         personalTaskController = new PersonalTasksController(
                 taskManager,
