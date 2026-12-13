@@ -43,15 +43,15 @@ public class AddMemberDetailController {
         view.showIn(overlayHost);
     }
 
-    private Optional<String> add(Group group, String username) {
+    private Optional<String> add(Group group, String enteredUserId) {
         UUID userId;
         try {
-            userId = UUID.fromString(username.trim());
+            userId = UUID.fromString(enteredUserId.trim());
         } catch (IllegalArgumentException e) {
             return Optional.of("That is not a valid user ID");
         }
         try {
-            User user = userManager.getUser(userId);                  // throws if there is no such user
+            User user = userManager.getUser(userId);
             groupManager.joinGroup(group.getGroupCode(), user);
             return Optional.empty();
         } catch (IllegalArgumentException | IllegalStateException | SQLException e) {

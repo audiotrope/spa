@@ -15,7 +15,7 @@ import java.util.function.Supplier;
 
 /**
  * Panel for adding a member to a group by typing the member's username. It is shown on top of the rest of the
- * application in the same window, so it shares the application's stylesheet. The view contains no business logic.
+ * application in the same window, just like TaskDetailView. The view contains no business logic.
  * When the user presses Add, the username is handed to a handler set by the controller. The handler returns an
  * error message if the member cannot be added, and the panel then stays open and shows the message.
  *
