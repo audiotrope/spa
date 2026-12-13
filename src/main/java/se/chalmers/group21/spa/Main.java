@@ -1,7 +1,10 @@
 package se.chalmers.group21.spa;
 
 import javafx.application.Platform;
+import javafx.concurrent.Task;
 import javafx.scene.Scene;
+import javafx.scene.control.Alert;
+import javafx.scene.control.Alert.AlertType;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.StackPane;
 import javafx.stage.Stage;
@@ -34,6 +37,7 @@ import se.chalmers.group21.spa.model.User.User;
 import se.chalmers.group21.spa.view.HeaderView;
 
 import java.time.Instant;
+import java.util.List;
 import java.util.UUID;
 
 public class Main {
@@ -90,19 +94,53 @@ public class Main {
         );
     }
 
+    private record HomeData(User user, List<Group> groups) {}
+
+    // Used AI for help in running tasks on another thread
     private static void showHome(Session session) {
-        User loggedInUser = userManager.getOrCreateUser(UUID.fromString(session.userId()), session.userEmail());
-        for(Group group : groupManager.getGroupsForUser(loggedInUser).keySet()){
-            boardManager.createBoard(group.getGroupCode());
-        }
+        overlayHost.setDisable(true);
+        Task<HomeData> load = new Task<>() {
+            @Override
+            protected HomeData call() {
+                User user = userManager.getOrCreateUser(
+                    UUID.fromString(session.userId()), 
+                    session.userEmail());
+
+                var groups = List.copyOf(groupManager.getGroupsForUser(user).keySet());
+                
+                return new HomeData(user, groups);
+            }
+        };
+
+        load.setOnSucceeded(event -> {
+            overlayHost.setDisable(false);
+            HomeData data = load.getValue();
+
+            for (Group group : data.groups()) {
+                boardManager.createBoard(group.getGroupCode());
+            }
+
+            showHomeView(data.user(), data.groups());
+        });
+
+        load.setOnFailed(event -> {
+            overlayHost.setDisable(false);
+            var alert = new Alert(AlertType.ERROR);
+            alert.setContentText("Could not load your account! Please try again.");
+            alert.show();
+        });
+
+        Thread.startVirtualThread(load);
+    }
+
+    private static void showHomeView(User loggedInUser, List<Group> groups) {
         TaskDetailController taskDetailController = new TaskDetailController(taskManager, overlayHost,boardId -> groupManager.getGroup(boardManager.getBoardById(boardId).getGroupId()));
-
-
-
+        
         // Used AI for help in creating this
         HomePageView homeView = new HomePageView(false);
         header.setOnProfile(() -> navigation.navigateTo(
                 new ProfileController(loggedInUser, groupManager, userManager, () -> navigation.navigateTo(() -> homeView))));
+
 
         HomePageController home = new HomePageController(
             loggedInUser,
@@ -113,7 +151,8 @@ public class Main {
                     () -> navigation.navigateTo(() -> homeView)),
             boardManager,
             taskManager,
-            taskDetailController);
+            taskDetailController,
+            groups);
         header.setOnTitle(() -> navigation.navigateTo(home));
         navigation.navigateTo(home);
 

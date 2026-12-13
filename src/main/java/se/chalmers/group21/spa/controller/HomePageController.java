@@ -11,6 +11,7 @@ import se.chalmers.group21.spa.model.User.User;
 import se.chalmers.group21.spa.model.managerKanban.TaskManager;
 import se.chalmers.group21.spa.view.HomePageView;
 
+import java.util.List;
 import java.util.function.Consumer;
 
 /**
@@ -28,13 +29,15 @@ public class HomePageController implements se.chalmers.group21.spa.controller.Co
     private final Consumer<Group> onGoTo;
     private PersonalTasksController personalTaskController;
     private TaskManager taskManager;
+    private final List<Group> groups;
 
-    public HomePageController(User user, GroupManager groupManager, HomePageView view, Consumer<Group> onGoTo, BoardManager boardManager, TaskManager taskManager, TaskDetailController taskDetailController){
+    public HomePageController(User user, GroupManager groupManager, HomePageView view, Consumer<Group> onGoTo, BoardManager boardManager, TaskManager taskManager, TaskDetailController taskDetailController, List<Group> groups){
         this.user = user;
         this.groupManager = groupManager;
         this.view = view;
         this.onGoTo = onGoTo;
         this.boardManager = boardManager;
+        this.groups = groups;
 
         personalTaskController = new PersonalTasksController(
                 taskManager,
@@ -68,7 +71,7 @@ public class HomePageController implements se.chalmers.group21.spa.controller.Co
 
     public void updateView(){
         view.clearGroups();
-        for(Group group : groupManager.getGroupsForUser(user).keySet()){
+        for(Group group : groups){
             view.addGroupRow(group.getGroupName(), () -> onGoTo.accept(group));
         }
 
