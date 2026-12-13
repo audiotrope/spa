@@ -19,8 +19,8 @@ import java.util.function.Supplier;
  * When the user presses Add, the username is handed to a handler set by the controller. The handler returns an
  * error message if the member cannot be added, and the panel then stays open and shows the message.
  *
- * The structure of this file was originally taken from TaskDetailView and was refactored by me
- * to fit for add member panel instead. TaskDetailView has a structure that was made by AI.
+ * The structure of this file was taken from TaskDetailView and was refactored by me
+ * to fit for add member panel instead.
  * @author Thyra Öfverström
  */
 public class AddMemberDetailView extends StackPane {

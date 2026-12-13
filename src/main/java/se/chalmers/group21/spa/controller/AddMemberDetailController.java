@@ -20,10 +20,9 @@ import static java.awt.SystemColor.text;
  * looks up the user that was typed in through UserManager and adds the user through GroupManager. If the model
  * rejects the input, for example an unknown username or a user that is already a member, the error message is
  * returned to the panel, which stays open and shows it. The controller does not own a single view, so it does not
- * implement Controller.
+ * implement Controller just like TaskDetailController.
  *
- * The structure of this file was originally created by AI as a mockup. It has afterwards been changed by me to fit
- * our application.
+ * The methods of this file was taken from TaskDetailController and refactored by me to work for an AddMember panel.
  * @author Thyra Öfverström
  */
 public class AddMemberDetailController {
