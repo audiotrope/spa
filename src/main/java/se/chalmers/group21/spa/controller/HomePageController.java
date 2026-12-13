@@ -1,5 +1,7 @@
 package se.chalmers.group21.spa.controller;
 
+import javafx.concurrent.Task;
+import javafx.scene.control.Alert;
 import javafx.scene.control.TextInputDialog;
 import se.chalmers.group21.spa.controller.kanbanController.PersonalTasksController;
 import se.chalmers.group21.spa.controller.kanbanController.TaskDetailController;
@@ -53,24 +55,37 @@ public class HomePageController implements se.chalmers.group21.spa.controller.Co
             input.setTitle("Create group");
             input.setContentText("My group");
 
-            input.showAndWait().ifPresent(name ->{
-                String groupname = name.trim();
-                if (groupname.isEmpty()) {
-                    return;
-                }
-                Group group = groupManager.createGroup(groupname, user);
-                boardManager.createBoard(group.getGroupCode());
-
-                groups.add(group);
-
-                updateView();
-
-                });
+            input.showAndWait().map(String::trim)
+                    .filter(name -> !name.isEmpty())
+                    .ifPresent(this::createGroup);
         });
         updateView();
     }
 
 
+
+    private void createGroup(String name) {
+        Task<Group> request = new Task<>() {
+            @Override
+            protected Group call() {
+                return groupManager.createGroup(name, user);
+            }
+        };
+
+        view.getCreateGroup().setDisable(true);
+        request.setOnSucceeded(event -> {
+            view.getCreateGroup().setDisable(false);
+            Group group = request.getValue();
+            boardManager.createBoard(group.getGroupCode());
+            groups.add(group);
+            updateView();
+        });
+        request.setOnFailed(event -> {
+            view.getCreateGroup().setDisable(false);
+            new Alert(Alert.AlertType.ERROR, "Could not create the group.").show();
+        });
+        Thread.startVirtualThread(request);
+    }
 
     public void updateView(){
         view.clearGroups();
