@@ -40,6 +40,11 @@ import java.time.Instant;
 import java.util.List;
 import java.util.UUID;
 
+/**
+ * Entry point for the app.
+ * Responsible for initinalizing dependencies, statring Javafx and coordinating navigation between the sign in,
+ * home, profile and group pages
+ */
 public class Main {
     private static NavigationController navigation;
     private static AuthService authService;
@@ -77,6 +82,7 @@ public class Main {
         scheduleManager = new GroupScheduleManager();
         overlayHost = new StackPane(root);
 
+        // Share the same authentication instance so database requests use the acess token from the signed in user.
         SupabaseAuthService supabaseAuth = new SupabaseAuthService();
 
         authService = supabaseAuth;
@@ -88,14 +94,23 @@ public class Main {
         groupManager = new GroupManager(groupRepository);
     }
 
+    /**
+     * Displays the sign in page and navigates to the home page on correct login
+     */
     private static void showSignIn() {
         navigation.navigateTo(
             new SignInController(authService, Main::showHome)
         );
     }
 
+    // Holds the user and groups loaded in the background 
     private record HomeData(User user, List<Group> groups) {}
 
+    /**
+     * Loads the autenticated user and thier groups from Supabase 
+     * on a background thread to not lock up the application
+     * @param session the session returned after sucessful authentication
+     */
     // Used AI for help in running tasks on another thread
     private static void showHome(Session session) {
         overlayHost.setDisable(true);
@@ -113,6 +128,7 @@ public class Main {
         };
 
         load.setOnSucceeded(event -> {
+            // Prevent further user interaction while app is loading
             overlayHost.setDisable(false);
             HomeData data = load.getValue();
 
@@ -133,6 +149,11 @@ public class Main {
         Thread.startVirtualThread(load);
     }
 
+    /**
+     * Inits the home page and configures navigation for user profile and groups
+     * @param loggedInUser the autenticated user
+     * @param groups the groups the user belongs to
+     */
     private static void showHomeView(User loggedInUser, List<Group> groups) {
         TaskDetailController taskDetailController = new TaskDetailController(taskManager, overlayHost,boardId -> groupManager.getGroup(boardManager.getBoardById(boardId).getGroupId()));
         
@@ -158,6 +179,11 @@ public class Main {
 
     }
     
+    /**
+     * Displays the selected group's page and configures navigation back to the previous view
+     * @param group the group to display
+     * @param onBack callback that is exectuted when the user navigates back
+     */
     private static void showGroup(Group group, Runnable onBack) {
         var details = new TaskDetailController(taskManager, overlayHost, boardId -> groupManager.getGroup(boardManager.getBoardById(boardId).getGroupId()));
 
