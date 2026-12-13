@@ -30,6 +30,7 @@ public class AppController {
     private final GroupManager groupManager;
     private final HeaderView header;
     private final StackPane overlayHost;
+    private final TaskDetailController taskDetailController;
 
     public AppController(
             NavigationController navigation,
@@ -50,6 +51,8 @@ public class AppController {
         this.groupManager = groupManager;
         this.header = header;
         this.overlayHost = overlayHost;
+        this.taskDetailController = new TaskDetailController(taskManager, overlayHost,
+                boardId -> groupManager.getGroup(boardManager.getBoardById(boardId).getGroupId()));
     }
 
     public void start() {
@@ -119,9 +122,6 @@ public class AppController {
      * @param groups       the groups the user belongs to
      */
     private void showHomeView(User loggedInUser, List<Group> groups) {
-        TaskDetailController taskDetailController = new TaskDetailController(taskManager, overlayHost,
-                boardId -> groupManager.getGroup(boardManager.getBoardById(boardId).getGroupId()));
-
         // Used AI for help in creating this
         HomePageView homeView = new HomePageView(false);
         header.setOnProfile(() -> navigation.navigateTo(
@@ -152,10 +152,7 @@ public class AppController {
      * @param onBack callback that is exectuted when the user navigates back
      */
     private void showGroup(Group group, Runnable onBack) {
-        var details = new TaskDetailController(taskManager, overlayHost,
-                boardId -> groupManager.getGroup(boardManager.getBoardById(boardId).getGroupId()));
-
-        var page = new GroupPageController(boardManager, taskManager, details, scheduleController);
+        var page = new GroupPageController(boardManager, taskManager, taskDetailController, scheduleController);
         var groupView = page.createView(group, onBack);
         groupView.getStyleClass().add("board-background");
         navigation.navigateTo(page);
