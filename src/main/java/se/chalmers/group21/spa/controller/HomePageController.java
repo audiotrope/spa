@@ -61,6 +61,8 @@ public class HomePageController implements se.chalmers.group21.spa.controller.Co
                 Group group = groupManager.createGroup(groupname, user);
                 boardManager.createBoard(group.getGroupCode());
 
+                groups.add(group);
+
                 updateView();
 
                 });
