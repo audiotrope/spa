@@ -89,18 +89,16 @@ public class AppController {
 
                 var groups = List.copyOf(groupManager.getGroupsForUser(user).keySet());
 
+                for (Group group : groups) {
+                    boardManager.getOrCreateBoard(group.getGroupCode());
+                }
                 return new HomeData(user, groups);
             }
         };
 
         load.setOnSucceeded(event -> {
-            // Prevent further user interaction while app is loading
             overlayHost.setDisable(false);
             HomeData data = load.getValue();
-
-            for (Group group : data.groups()) {
-                boardManager.createBoard(group.getGroupCode());
-            }
 
             showHomeView(data.user(), data.groups());
         });
