@@ -1,5 +1,7 @@
 package se.chalmers.group21.spa.controller;
 
+import javafx.concurrent.Task;
+import javafx.scene.control.Alert;
 import javafx.scene.control.TextInputDialog;
 import se.chalmers.group21.spa.controller.kanbanController.PersonalTasksController;
 import se.chalmers.group21.spa.controller.kanbanController.TaskDetailController;
@@ -11,6 +13,8 @@ import se.chalmers.group21.spa.model.User.User;
 import se.chalmers.group21.spa.model.managerKanban.TaskManager;
 import se.chalmers.group21.spa.view.HomePageView;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.function.Consumer;
 
 /**
@@ -28,13 +32,15 @@ public class HomePageController implements se.chalmers.group21.spa.controller.Co
     private final Consumer<Group> onGoTo;
     private PersonalTasksController personalTaskController;
     private TaskManager taskManager;
+    private final List<Group> groups;
 
-    public HomePageController(User user, GroupManager groupManager, HomePageView view, Consumer<Group> onGoTo, BoardManager boardManager, TaskManager taskManager, TaskDetailController taskDetailController){
+    public HomePageController(User user, GroupManager groupManager, HomePageView view, Consumer<Group> onGoTo, BoardManager boardManager, TaskManager taskManager, TaskDetailController taskDetailController, List<Group> groups){
         this.user = user;
         this.groupManager = groupManager;
         this.view = view;
         this.onGoTo = onGoTo;
         this.boardManager = boardManager;
+        this.groups = new ArrayList<>(groups);
 
         personalTaskController = new PersonalTasksController(
                 taskManager,
@@ -49,26 +55,41 @@ public class HomePageController implements se.chalmers.group21.spa.controller.Co
             input.setTitle("Create group");
             input.setContentText("My group");
 
-            input.showAndWait().ifPresent(name ->{
-                String groupname = name.trim();
-                if (groupname.isEmpty()) {
-                    return;
-                }
-                Group group = groupManager.createGroup(groupname, user);
-                boardManager.createBoard(group.getGroupCode());
-
-                updateView();
-
-                });
+            input.showAndWait().map(String::trim)
+                    .filter(name -> !name.isEmpty())
+                    .ifPresent(this::createGroup);
         });
         updateView();
     }
 
 
 
+    private void createGroup(String name) {
+        Task<Group> request = new Task<>() {
+            @Override
+            protected Group call() {
+                return groupManager.createGroup(name, user);
+            }
+        };
+
+        view.getCreateGroup().setDisable(true);
+        request.setOnSucceeded(event -> {
+            view.getCreateGroup().setDisable(false);
+            Group group = request.getValue();
+            boardManager.createBoard(group.getGroupCode());
+            groups.add(group);
+            updateView();
+        });
+        request.setOnFailed(event -> {
+            view.getCreateGroup().setDisable(false);
+            new Alert(Alert.AlertType.ERROR, "Could not create the group.").show();
+        });
+        Thread.startVirtualThread(request);
+    }
+
     public void updateView(){
         view.clearGroups();
-        for(Group group : groupManager.getGroupsForUser(user).keySet()){
+        for(Group group : groups){
             view.addGroupRow(group.getGroupName(), () -> onGoTo.accept(group));
         }
 

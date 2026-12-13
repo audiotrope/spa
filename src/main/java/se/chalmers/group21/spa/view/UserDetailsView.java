@@ -2,6 +2,8 @@ package se.chalmers.group21.spa.view;
 
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
+import javafx.scene.layout.Priority;
+import javafx.scene.layout.Region;
 import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
 import javafx.scene.control.Label;
@@ -12,6 +14,7 @@ import javafx.scene.shape.Rectangle;
 /**
  * This is the user details view. This is where we display the username and the users unique code. The view has no
  * application logic and only displays what the controller provides.
+ * AI created the profile icon, see below.
  *
  * @author Carl Juréus
  */
@@ -34,13 +37,17 @@ public class UserDetailsView extends VBox{
 
         nameLabel.getStyleClass().add("title");
         nameLabel.getStyleClass().add("accent-text");
-        nameLabel.setPadding(new Insets(100,0,5,0));
+        nameLabel.setPadding(new Insets(0,0,20,0));
+
 
         userIdLabel.getStyleClass().add("body-text");
+        userIdLabel.setPadding(new Insets(0,0,20,0));
+        Region spacer = new Region();
+        VBox.setVgrow(spacer, Priority.ALWAYS);
 
 
 
-        getChildren().addAll(createProfileIcon(),nameLabel, userIdLabel);
+        getChildren().addAll(createProfileIcon(),spacer,nameLabel, userIdLabel);
 
 
     }
@@ -55,22 +62,24 @@ public class UserDetailsView extends VBox{
     }
     //AI created profile icon
     private StackPane createProfileIcon() {
+        double s = 1.8;
+
         // Huvud
-        Circle head = new Circle(17, Color.web("#0d0d0d"));
-        head.setTranslateY(-18);
+        Circle head = new Circle(17 * s, Color.web("#0d0d0d"));
+        head.setTranslateY(-18 * s);
 
         // Axlar/kropp
-        Rectangle body = new Rectangle(54, 36);
-        body.setArcWidth(40);
-        body.setArcHeight(40);
+        Rectangle body = new Rectangle(54 * s, 36 * s);
+        body.setArcWidth(40 * s);
+        body.setArcHeight(40 * s);
         body.setFill(Color.web("#0d0d0d"));
-        body.setTranslateY(20);
+        body.setTranslateY(20 * s);
 
         StackPane box = new StackPane(body, head);
         box.getStyleClass().add("profile-icon-box");
-        box.setPrefSize(90, 90);
-        box.setMinSize(90, 90);
-        box.setMaxSize(90, 90);
+        box.setPrefSize(90 * s, 90 * s);
+        box.setMinSize(90 * s, 90 * s);
+        box.setMaxSize(90 * s, 90 * s);
         return box;
     }
 

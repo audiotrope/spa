@@ -136,7 +136,7 @@ public class ScheduleDatabaseTest {
         userRepo.save(s1);
         userRepo.save(s2);
 
-        GroupSchedule group = new GroupSchedule(GROUP_ID, new ArrayList<>());
+        GroupSchedule group = new GroupSchedule(GROUP_ID);
         groupRepo.save(group);
         System.out.println("Sparade gruppschema " + group.getId());
 

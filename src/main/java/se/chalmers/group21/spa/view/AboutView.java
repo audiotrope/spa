@@ -21,7 +21,7 @@ public class AboutView extends VBox {
     public void createView(){
         setSpacing(10);
         setAlignment(Pos.TOP_CENTER);
-        getStyleClass().add("sub-category1");
+        getStyleClass().add("setting");
 
         title = new Label("About us");
         title.getStyleClass().add("title-dark");

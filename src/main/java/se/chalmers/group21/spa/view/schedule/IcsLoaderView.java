@@ -13,8 +13,17 @@ import javafx.scene.layout.HBox;
 import javafx.scene.layout.Priority;
 import javafx.scene.layout.Region;
 
-// AI-genererad (Claude): ruta där man klistrar in en ics-länk
+// AI-generated (Claude): a box where you paste an .ics link, styled like the "New task" box
 public class IcsLoaderView extends GridPane {
+
+    // AI-generated (Claude): colors that match the "New task" box
+    private static final String TITLE_COLOR = "#1E3A5F";
+    private static final String LABEL_COLOR = "#4A5A72";
+    private static final String HELP_COLOR = "#756B85";
+    private static final String FIELD_COLOR = "#F4F1FB";
+    private static final String FIELD_BORDER = "#D9D2EE";
+    private static final String CANCEL_COLOR = "#ECE8F7";
+    private static final String ERROR_COLOR = "#C0392B";
 
     private final TextField linkField = new TextField();
     private final Label errorLabel = new Label();
@@ -23,63 +32,88 @@ public class IcsLoaderView extends GridPane {
     public IcsLoaderView(Consumer<String> onImport, Runnable onClose) {
         this.onImport = onImport;
 
-        Label title = new Label("Importera schema");
-        title.setStyle("-fx-font-size: 18px; -fx-font-weight: bold;");
+        Label title = new Label("Import schedule");
+        title.setStyle("-fx-font-size: 22px; -fx-font-weight: bold; -fx-text-fill: " + TITLE_COLOR + ";");
 
-        Button closeButton = new Button("✕");
-        closeButton.setStyle("-fx-background-color: transparent; -fx-font-size: 14px;");
-        closeButton.setOnAction(e -> onClose.run());
+        Label fieldLabel = new Label("ICS link");
+        fieldLabel.setStyle("-fx-font-size: 13px; -fx-text-fill: " + LABEL_COLOR + ";");
 
-        Label description = new Label("Klistra in en ics-länk från TimeEdit, Google Kalender eller Outlook.");
-        description.setWrapText(true); // radbryt om rutan blir smal
-        description.setStyle("-fx-text-fill: #666666;");
-
-        linkField.setPromptText("https://cloud.timeedit.net/.../schema.ics");
-        linkField.setOnAction(e -> tryImport()); // Enter i fältet = importera
-        // ta bort felmeddelandet så fort man börjar skriva igen
+        linkField.setPromptText("https://cloud.timeedit.net/.../schedule.ics");
+        setFieldBorder(FIELD_BORDER);
+        linkField.setOnAction(e -> tryImport()); // Enter in the field = import
+        // remove the error message as soon as you start typing again
         linkField.textProperty().addListener((obs, oldText, newText) -> errorLabel.setText(""));
+        // AI-generated (Claude): dark border while the field is selected, like in "New
+        // task"
+        linkField.focusedProperty()
+                .addListener((obs, wasFocused, isFocused) -> setFieldBorder(isFocused ? TITLE_COLOR : FIELD_BORDER));
 
-        errorLabel.setStyle("-fx-text-fill: #c0392b; -fx-font-size: 12px;");
+        Label help = new Label("Paste the subscription link from TimeEdit.");
+        help.setWrapText(true); // wrap the text if the box gets narrow
+        help.setStyle("-fx-font-size: 12px; -fx-text-fill: " + HELP_COLOR + ";");
 
-        Button cancelButton = new Button("Avbryt");
+        errorLabel.setStyle("-fx-font-size: 12px; -fx-text-fill: " + ERROR_COLOR + ";");
+
+        Button cancelButton = new Button("Cancel");
+        cancelButton.setStyle(buttonStyle(CANCEL_COLOR, TITLE_COLOR));
         cancelButton.setOnAction(e -> onClose.run());
 
-        Button importButton = new Button("Importera");
-        importButton.setStyle("-fx-background-color: #4fa9c4; -fx-text-fill: white;");
+        Button importButton = new Button("Import");
+        importButton.setStyle(buttonStyle(TITLE_COLOR, "white"));
         importButton.setOnAction(e -> tryImport());
 
-        HBox buttons = new HBox(8, cancelButton, importButton);
+        HBox buttons = new HBox(10, cancelButton, importButton);
         buttons.setAlignment(Pos.CENTER_RIGHT);
+        buttons.setPadding(new Insets(10, 0, 0, 0));
 
-        // kolumn 0 tar all bredd, kolumn 1 är bara för krysset
+        // one column that takes all the width
         ColumnConstraints mainColumn = new ColumnConstraints();
         mainColumn.setHgrow(Priority.ALWAYS);
-        getColumnConstraints().addAll(mainColumn, new ColumnConstraints());
+        getColumnConstraints().add(mainColumn);
 
         add(title, 0, 0);
-        add(closeButton, 1, 0);
-        add(description, 0, 1, 2, 1);
-        add(linkField, 0, 2, 2, 1);
-        add(errorLabel, 0, 3, 2, 1);
-        add(buttons, 0, 4, 2, 1);
+        add(fieldLabel, 0, 1);
+        add(linkField, 0, 2);
+        add(help, 0, 3);
+        add(errorLabel, 0, 4);
+        add(buttons, 0, 5);
 
-        setVgap(10);
-        setPadding(new Insets(20, 24, 20, 24));
+        setVgap(6);
+        GridPane.setMargin(title, new Insets(0, 0, 8, 0));
+        setPadding(new Insets(22, 24, 22, 24));
         setStyle("-fx-background-color: white; -fx-background-radius: 12;");
 
-        // max 420 bred och bara så hög som innehållet, men får krympa i små fönster
+        // max 420 wide and only as tall as the content, but it may shrink in small
+        // windows
         setPrefWidth(420);
         setMaxWidth(420);
         setMaxHeight(Region.USE_PREF_SIZE);
     }
 
-    // kontrollerar länken och skickar den vidare om den ser rätt ut
+    // AI-generated (Claude): light purple field with rounded corners and the given
+    // border color
+    private void setFieldBorder(String borderColor) {
+        linkField.setStyle("-fx-background-color: " + FIELD_COLOR + ";"
+                + "-fx-border-color: " + borderColor + ";"
+                + "-fx-border-radius: 8; -fx-background-radius: 8;"
+                + "-fx-pref-height: 38px; -fx-font-size: 13px;"
+                + "-fx-text-fill: #332846; -fx-prompt-text-fill: #8A80A0;");
+    }
+
+    // AI-generated (Claude): rounded button with the given colors
+    private String buttonStyle(String background, String text) {
+        return "-fx-background-color: " + background + "; -fx-text-fill: " + text + ";"
+                + "-fx-background-radius: 8; -fx-font-size: 14px;"
+                + "-fx-padding: 9 22 9 22; -fx-cursor: hand;";
+    }
+
+    // checks the link and passes it on if it looks right
     private void tryImport() {
         String link = linkField.getText().trim();
         if (link.isEmpty()) {
-            errorLabel.setText("Klistra in en länk först.");
+            errorLabel.setText("Paste a link first.");
         } else if (!link.toLowerCase().contains(".ics")) {
-            errorLabel.setText("Länken måste vara en .ics-länk.");
+            errorLabel.setText("The link must be an .ics link.");
         } else {
             onImport.accept(link);
         }

@@ -24,7 +24,7 @@ public class TestUserSchedule {
     public static class TestApp extends Application {
         @Override
         public void start(Stage stage) {
-            UserScheduleview view = new UserScheduleview(createTestEvents());
+            UserScheduleView view = new UserScheduleView(createTestEvents());
 
             // testar att man kan bestämma utifrån vad som händer med ics-länken
             view.setOnIcsImport(link -> System.out.println("Testet fick länken: " + link));

@@ -53,10 +53,16 @@ public class GroupManager {
         group.removeMember(user);
         repo.removeMember(groupId, user);
         for(User member : group.getMembers().keySet()){
-            if(!group.getMembers().get(member).equals(rolesBefore.get(member))){      //Kollar om rollen har uppdaterats
-                Roles newRole = group.getMembers().get(user);                         //
-                repo.changeRole(groupId, user, member, newRole);                      // om den har det så byter vi roll
-            }                                                                         // i repot också.
+            if(!group.getMembers().get(member).equals(rolesBefore.get(member))){     //Kollar om rollen har uppdaterats
+                Roles newRole = group.getMembers().get(member);
+                for(User newAdmin : group.getMembers().keySet()){
+                    if(group.getMembers().get(newAdmin).equals(Roles.ADMIN)){       // om den har det så byter vi roll
+                        repo.changeRole(groupId, newAdmin, member, newRole);        // i repot också.
+                    }
+
+                }
+
+            }
         }
     }
 

@@ -1,5 +1,6 @@
 package se.chalmers.group21.spa.controller.kanbanController;
 
+import javafx.scene.control.Alert;
 import javafx.scene.layout.StackPane;
 import se.chalmers.group21.spa.model.Group.Group;
 import se.chalmers.group21.spa.model.managerKanban.TaskManager;
@@ -38,9 +39,16 @@ public class TaskDetailController{
 
     public void openEdit(UUID taskId, Consumer<Task> onSaved, Runnable onDeleted) {
         Task task = taskManager.getTaskById(taskId);
-        List<AssigneeOption> options = task.getType() == TaskType.GROUP
-                ? assigneeOptions(groupLookup.forBoard(task.getBoardId()), assignedIds(task))
-                : List.of();
+        if (task.getType() == TaskType.GROUP) {
+            loadAssignees(task.getBoardId(), assignedIds(task),
+                    options -> showEdit(task, options, onSaved, onDeleted));
+        } else {
+            showEdit(task, List.of(), onSaved, onDeleted);
+        }
+    }
+
+    private void showEdit(Task task, List<AssigneeOption> options, Consumer<Task> onSaved, Runnable onDeleted) {
+        UUID taskId = task.getId();
         TaskDetailViewModel viewModel =
                 new TaskDetailViewModel(task.getTitle(), task.getDescription(), task.getDeadline());
 
@@ -61,11 +69,32 @@ public class TaskDetailController{
     }
 
     public void openCreate(UUID boardId, UUID listId, Consumer<Task> onCreated) {
-        TaskDetailViewModel viewModel = new TaskDetailViewModel("", "", null);
-        TaskDetailView detail = new TaskDetailView("New task", viewModel,
-                assigneeOptions(groupLookup.forBoard(boardId), Set.of()));
-        detail.setOnSave(result -> saveCreate(boardId, listId, result, onCreated));
-        detail.showIn(overlayHost);
+        loadAssignees(boardId, Set.of(), options -> {
+            TaskDetailViewModel viewModel = new TaskDetailViewModel("", "", null);
+            TaskDetailView detail = new TaskDetailView("New task", viewModel, options);
+            detail.setOnSave(result -> saveCreate(boardId, listId, result, onCreated));
+            detail.showIn(overlayHost);
+        });
+    }
+
+    private void loadAssignees(UUID boardId, Set<UUID> assigned, Consumer<List<AssigneeOption>> onLoaded) {
+        var request = new javafx.concurrent.Task<List<AssigneeOption>>() {
+            @Override
+            protected List<AssigneeOption> call() {
+                return assigneeOptions(groupLookup.forBoard(boardId), assigned);
+            }
+        };
+
+        overlayHost.setDisable(true);
+        request.setOnSucceeded(event -> {
+            overlayHost.setDisable(false);
+            onLoaded.accept(request.getValue());
+        });
+        request.setOnFailed(event -> {
+            overlayHost.setDisable(false);
+            new Alert(Alert.AlertType.ERROR, "Could not load group members.").show();
+        });
+        Thread.startVirtualThread(request);
     }
 
     private Optional<String> saveEdit(UUID taskId, TaskDetailResult result, Consumer<Task> onSaved) {

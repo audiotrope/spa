@@ -21,7 +21,7 @@ public class TestGroupSchedule {
     public static class TestApp extends Application {
         @Override
         public void start(Stage stage) {
-            GroupSchedule groupSchedule = new GroupSchedule(UUID.randomUUID(), createMembers());
+            GroupSchedule groupSchedule = new GroupSchedule(UUID.randomUUID());
             GroupScheduleView view = new GroupScheduleView(groupSchedule);
 
             // gör samma sak som ScheduleController ska göra senare:
