@@ -31,15 +31,16 @@ public class GroupPageController implements Controller {
     private final GroupScheduleManager scheduleManager;
     private final Map<GroupTab, Function<Group, Node>> tabContent = new EnumMap<>(GroupTab.class);
     private GroupPageView view;
+    private final AddMemberDetailController addMemberController;
 
     public GroupPageController(BoardManager boardManager, TaskManager taskManager,
-            TaskDetailController taskDetailController, GroupScheduleManager scheduleManager) {
+            TaskDetailController taskDetailController, GroupScheduleManager scheduleManager, AddMemberDetailController addMemberDetailController) {
         this.boardManager = boardManager;
         this.taskManager = taskManager;
         this.taskDetailController = taskDetailController;
         this.scheduleManager = scheduleManager;
         this.view = null;
-
+        this.addMemberController = addMemberDetailController;
         registerTab(GroupTab.TODOS, this::createTodoSection);
         registerTab(GroupTab.SCHEDULE, this::createScheduleSection);
         //registerTab(GroupTab.FILES, group -> placeholder("Files"));
@@ -53,7 +54,7 @@ public class GroupPageController implements Controller {
         view = new GroupPageView(new GroupPageViewModel(group.getGroupName()));
         view.setOnTabSelected(tab -> show(view, tab, group));
         view.setOnBackClicked(onBackClicked);
-        view.setOnAddClicked(onAddClicked);
+        view.setOnAddMemberClicked(() -> addMemberController.open(group));
         show(view, GroupTab.TODOS, group);
         return view;
     }

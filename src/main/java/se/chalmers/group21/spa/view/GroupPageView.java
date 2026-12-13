@@ -28,7 +28,7 @@ public class GroupPageView extends VBox {
     private final Map<GroupTab, Button> tabButtons = new EnumMap<>(GroupTab.class);
     private final StackPane contentArea = new StackPane();
     private final Button backButton = new Button("←  All Groups");
-    private final Button addButton = new Button("+ Add member");
+    private final Button addMemberButton = new Button("+ Add member");
 
     private Consumer<GroupTab> onTabSelected = tab -> { };
 
@@ -38,8 +38,8 @@ public class GroupPageView extends VBox {
 
         backButton.getStyleClass().add("back-link");
         backButton.setMaxWidth(Region.USE_PREF_SIZE);
-        addButton.getStyleClass().add("back-link");
-        addButton.setMaxWidth(Region.USE_PREF_SIZE);
+        addMemberButton.getStyleClass().add("button-secondary");
+        addMemberButton.setMaxWidth(Region.USE_PREF_SIZE);
 
         Label title = new Label("Group: " + viewModel.groupName());
         title.getStyleClass().add("page-title");
@@ -47,7 +47,7 @@ public class GroupPageView extends VBox {
         contentArea.setMaxSize(Double.MAX_VALUE, Double.MAX_VALUE);
         VBox.setVgrow(contentArea, Priority.ALWAYS);
 
-        getChildren().addAll(backButton, addButton, title, createTabBar(), contentArea);
+        getChildren().addAll(backButton, addMemberButton, title, createTabBar(), contentArea);
     }
 
     public void setOnTabSelected(Consumer<GroupTab> onTabSelected) {
@@ -59,9 +59,9 @@ public class GroupPageView extends VBox {
         backButton.setOnAction(event -> onBackClicked.run());
     }
 
-    public void setOnAddClicked(Runnable onAddClicked) {
-        Objects.requireNonNull(onAddClicked);
-        backButton.setOnAction(event -> onAddClicked.run());
+    public void setOnAddMemberClicked(Runnable onAddMemberClicked) {
+        Objects.requireNonNull(onAddMemberClicked);
+        addMemberButton.setOnAction(event -> onAddMemberClicked.run());
     }
 
     public void showTab(GroupTab selected, Node content) {
