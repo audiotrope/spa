@@ -19,9 +19,6 @@ import se.chalmers.group21.spa.service.Session;
 import se.chalmers.group21.spa.view.HeaderView;
 import se.chalmers.group21.spa.view.HomePageView;
 import javafx.concurrent.Task;
-import javafx.scene.layout.StackPane;
-import se.chalmers.group21.spa.model.Group.Group;
-import se.chalmers.group21.spa.view.HeaderView;
 
 public class AppController {
     private final NavigationController navigation;
