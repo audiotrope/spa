@@ -5,6 +5,7 @@ import javafx.scene.layout.Region;
 import se.chalmers.group21.spa.controller.kanbanController.BoardController;
 import se.chalmers.group21.spa.controller.kanbanController.TaskDetailController;
 import se.chalmers.group21.spa.model.Group.Group;
+import se.chalmers.group21.spa.model.Group.GroupManager;
 import se.chalmers.group21.spa.model.managerKanban.BoardManager;
 import se.chalmers.group21.spa.model.managerKanban.TaskManager;
 import se.chalmers.group21.spa.model.ScheduleManagers.GroupScheduleManager;
@@ -41,15 +42,16 @@ public class GroupPageController implements Controller {
     private final ScheduleController scheduleController;
     private final Map<GroupTab, Function<Group, Node>> tabContent = new EnumMap<>(GroupTab.class);
     private GroupPageView view;
+    private final AddMemberDetailController addMemberController;
 
     public GroupPageController(BoardManager boardManager, TaskManager taskManager,
-            TaskDetailController taskDetailController, ScheduleController scheduleController) {
+            TaskDetailController taskDetailController, GroupScheduleManager scheduleManager, AddMemberDetailController addMemberDetailController) {
         this.boardManager = boardManager;
         this.taskManager = taskManager;
         this.taskDetailController = taskDetailController;
         this.scheduleController = scheduleController;
         this.view = null;
-
+        this.addMemberController = addMemberDetailController;
         registerTab(GroupTab.TODOS, this::createTodoSection);
         registerTab(GroupTab.SCHEDULE, this::createScheduleSection);
         // registerTab(GroupTab.FILES, group -> placeholder("Files"));
@@ -59,10 +61,11 @@ public class GroupPageController implements Controller {
         tabContent.put(tab, content);
     }
 
-    public GroupPageView createView(Group group, Runnable onBackClicked) {
+    public GroupPageView createView(Group group, Runnable onBackClicked, Runnable onAddClicked) {
         view = new GroupPageView(new GroupPageViewModel(group.getGroupName()));
         view.setOnTabSelected(tab -> show(view, tab, group));
         view.setOnBackClicked(onBackClicked);
+        view.setOnAddMemberClicked(() -> addMemberController.open(group));
         show(view, GroupTab.TODOS, group);
         return view;
     }
