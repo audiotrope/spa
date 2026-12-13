@@ -60,7 +60,7 @@ public class Main {
     private static StackPane overlayHost;
     private static BoardManager boardManager;
     private static TaskManager taskManager;
-    private static GroupScheduleManager scheduleManager;
+    private static ScheduleController scheduleController;
     private static UserManager userManager;
     private static GroupManager groupManager;
 
@@ -87,7 +87,15 @@ public class Main {
         BoardRepository boardRepository = new InMemoryBoard();
         boardManager = new BoardManager(taskRepository, boardRepository);
         taskManager = new TaskManager(taskRepository, boardRepository);
-        scheduleManager = new GroupScheduleManager();
+        GroupScheduleRepository groupScheduleRepository = new InMemoryGroupScheduleRepository();
+        UserScheduleRepository userScheduleRepository = new InMemoryUserScheduleRepository();
+
+        GroupScheduleManager groupScheduleManager = new GroupScheduleManager(groupScheduleRepository);
+        UserScheduleManager userScheduleManager = new UserScheduleManager(userScheduleRepository);
+
+        ScheduleManager scheduleManager = new ScheduleManager(userScheduleManager, groupScheduleManager);
+
+        scheduleController = new ScheduleController(scheduleManager, userScheduleManager, groupScheduleManager);
         overlayHost = new StackPane(root);
 
         // Share the same authentication instance so database requests use the acess token from the signed in user.
@@ -195,7 +203,7 @@ public class Main {
     private static void showGroup(Group group, Runnable onBack) {
         var details = new TaskDetailController(taskManager, overlayHost, boardId -> groupManager.getGroup(boardManager.getBoardById(boardId).getGroupId()));
 
-        var page = new GroupPageController(boardManager, taskManager, details, scheduleManager);
+        var page = new GroupPageController(boardManager, taskManager, details, scheduleController);
         var groupView = page.createView(group, onBack);
         groupView.getStyleClass().add("board-background");
         navigation.navigateTo(page);
