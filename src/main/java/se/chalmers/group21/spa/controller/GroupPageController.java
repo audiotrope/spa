@@ -62,7 +62,7 @@ public class GroupPageController implements Controller {
         tabContent.put(tab, content);
     }
 
-    public GroupPageView createView(Group group, Runnable onBackClicked, Runnable onAddClicked) {
+    public GroupPageView createView(Group group, Runnable onBackClicked) {
         view = new GroupPageView(new GroupPageViewModel(group.getGroupName()));
         view.setOnTabSelected(tab -> show(view, tab, group));
         view.setOnBackClicked(onBackClicked);

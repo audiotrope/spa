@@ -31,6 +31,7 @@ public class AppController {
     private final HeaderView header;
     private final StackPane overlayHost;
     private final TaskDetailController taskDetailController;
+    private final AddMemberDetailController addMemberDetailController;
 
     public AppController(
             NavigationController navigation,
@@ -53,6 +54,7 @@ public class AppController {
         this.overlayHost = overlayHost;
         this.taskDetailController = new TaskDetailController(taskManager, overlayHost,
                 boardId -> groupManager.getGroup(boardManager.getBoardById(boardId).getGroupId()));
+        this.addMemberDetailController = new AddMemberDetailController(groupManager, userManager, overlayHost);
     }
 
     public void start() {
@@ -150,7 +152,7 @@ public class AppController {
      * @param onBack callback that is exectuted when the user navigates back
      */
     private void showGroup(Group group, Runnable onBack) {
-        var page = new GroupPageController(boardManager, taskManager, taskDetailController, scheduleController);
+        var page = new GroupPageController(boardManager, taskManager, taskDetailController, scheduleController, addMemberDetailController);
         var groupView = page.createView(group, onBack);
         groupView.getStyleClass().add("board-background");
         navigation.navigateTo(page);
