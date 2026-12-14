@@ -38,6 +38,14 @@ public class BoardManager {
             throw new IllegalArgumentException(
                     "Group already has a board");
         }
+        return saveNewBoard(groupId);
+    }
+
+    public Board getOrCreateBoard(UUID groupId) {
+        return boardRepository.findByGroupId(groupId).orElseGet(() -> saveNewBoard(groupId));
+    }
+
+    private Board saveNewBoard(UUID groupId) {
         Board board = Board.create(groupId);
         boardRepository.save(board);
         return board;
