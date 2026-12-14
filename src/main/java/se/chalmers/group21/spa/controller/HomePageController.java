@@ -24,7 +24,7 @@ import java.util.function.Consumer;
  * @author Carl Juréus
  */
 
-public class HomePageController implements se.chalmers.group21.spa.controller.Controller {
+public class HomePageController implements Controller {
     private final User user;
     private final GroupManager groupManager;
     private final BoardManager boardManager;
@@ -47,6 +47,7 @@ public class HomePageController implements se.chalmers.group21.spa.controller.Co
                 taskDetailController,
                 user.getUserId()
         );
+
         view.setPersonalTasksView(personalTaskController.getView());
 
 
@@ -91,6 +92,8 @@ public class HomePageController implements se.chalmers.group21.spa.controller.Co
         view.clearGroups();
         for(Group group : groups){
             view.addGroupRow(group.getGroupName(), () -> onGoTo.accept(group));
+            personalTaskController.refresh();
+            view.setPersonalTasksView(personalTaskController.getView());
         }
 
     }
