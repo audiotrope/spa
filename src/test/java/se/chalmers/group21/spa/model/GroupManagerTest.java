@@ -64,4 +64,10 @@ public class GroupManagerTest {
         assertEquals(Roles.ADMIN, manager.getGroup(group.getGroupCode()).getMembers().get(b));
     }
 
+    @Test
+    void getGroupsForUser(){
+        Group group = manager.createGroup("Test", a);
+        assertTrue(manager.getGroupsForUser(a).keySet().contains(group));
+    }
+
 }
