@@ -12,9 +12,11 @@ import javafx.scene.layout.GridPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Priority;
 import javafx.scene.layout.Region;
+import se.chalmers.group21.spa.model.schedule.providers.IcsImporter;
 
 // AI-generated (Claude): a box where you paste an .ics link, styled like the "New task" box
 public class IcsLoaderView extends GridPane {
+    private IcsImporter icsImporter;
 
     // AI-generated (Claude): colors that match the "New task" box
     private static final String TITLE_COLOR = "#1E3A5F";

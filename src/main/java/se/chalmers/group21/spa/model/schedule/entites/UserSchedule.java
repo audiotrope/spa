@@ -57,8 +57,8 @@ public class UserSchedule implements Schedule {
     }
 
     public void addIcs(String url) {
-        // ArrayList<Event> newEvents = icsImporter.fromUrl(url);
-        // addEvents(newEvents);
+        ArrayList<Event> newEvents = icsImporter.fromUrl(url);
+        addEvents(newEvents);
     }
 
     public void addEvents(ArrayList<Event> events) {
