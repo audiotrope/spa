@@ -81,7 +81,7 @@ public class GroupPageController implements Controller {
     }
 
     private Node createScheduleSection(Group group) {
-        return scheduleController.createGroupScheduleSection(group.getGroupCode());
+        return scheduleController.createGroupScheduleSection(group);
     }
 
     private Node placeholder(String title) {

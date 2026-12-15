@@ -15,6 +15,7 @@ import se.chalmers.group21.spa.model.user.User;
 import se.chalmers.group21.spa.model.user.UserManager;
 import se.chalmers.group21.spa.model.kanban.managerKanban.BoardManager;
 import se.chalmers.group21.spa.model.kanban.managerKanban.TaskManager;
+import se.chalmers.group21.spa.model.schedule.managers.ScheduleManager;
 import se.chalmers.group21.spa.service.AuthService;
 import se.chalmers.group21.spa.service.Session;
 import se.chalmers.group21.spa.view.HeaderView;
@@ -126,7 +127,7 @@ public class AppController {
         // Used AI for help in creating this
         HomePageView homeView = new HomePageView(false);
         header.setOnProfile(() -> navigation.navigateTo(
-                new ProfileController(loggedInUser, groupManager, userManager,
+                new ProfileController(loggedInUser, groupManager, userManager, scheduleController,
                         () -> navigation.navigateTo(() -> homeView))));
 
         HomePageController home = new HomePageController(
@@ -153,7 +154,8 @@ public class AppController {
      * @param onBack callback that is exectuted when the user navigates back
      */
     private void showGroup(Group group, Runnable onBack) {
-        var page = new GroupPageController(boardManager, taskManager, taskDetailController, scheduleController, addMemberDetailController);
+        var page = new GroupPageController(boardManager, taskManager, taskDetailController, scheduleController,
+                addMemberDetailController);
         var groupView = page.createView(group, onBack);
         groupView.getStyleClass().add("board-background");
         navigation.navigateTo(page);
