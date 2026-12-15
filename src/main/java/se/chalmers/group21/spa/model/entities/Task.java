@@ -86,7 +86,24 @@ public class Task {
         return title;
     }
     public void changeStatus(Status status){
+        if (status == null) {
+            throw new IllegalArgumentException("Status cannot be null");
+        }
+        if (type == TaskType.GROUP) {
+            throw new IllegalStateException("The status of a group task follows its list");
+        }
         this.status = status;
+    }
+
+    public void moveToList(UUID targetListId, Status newStatus){
+        if (type != TaskType.GROUP) {
+            throw new IllegalStateException("Only group tasks belongs to a list");
+        }
+        if (newStatus == null || targetListId == null){
+            throw new IllegalStateException("Status or list id can not be null");
+        }
+        this.listId = targetListId;
+        this.status = newStatus;
     }
 
     public void changeDeadline(LocalDate deadline){
