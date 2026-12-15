@@ -54,6 +54,10 @@ public class HomePageController implements Controller {
             input.setTitle("Create group");
             input.setContentText("My group");
 
+            input.initOwner(
+                view.getCreateGroup().getScene().getWindow()
+            );
+
             input.showAndWait().map(String::trim)
                     .filter(name -> !name.isEmpty())
                     .ifPresent(this::createGroup);
