@@ -6,7 +6,7 @@ import javafx.geometry.Insets;
 import javafx.scene.control.Label;
 import javafx.scene.layout.GridPane;
 import javafx.scene.shape.Rectangle;
-import se.chalmers.group21.spa.model.schedule.Event;
+import se.chalmers.group21.spa.model.schedule.entites.Event;
 
 // AI-generated (Claude): shows an event as a colored box that fills the space it gets
 public class EventView extends GridPane {

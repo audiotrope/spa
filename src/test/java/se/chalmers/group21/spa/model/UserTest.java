@@ -1,7 +1,7 @@
 package se.chalmers.group21.spa.model;
 
 import org.junit.jupiter.api.Test;
-import se.chalmers.group21.spa.model.User.User;
+import se.chalmers.group21.spa.model.user.User;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotEquals;

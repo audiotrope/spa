@@ -5,12 +5,12 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
 
-import se.chalmers.group21.spa.model.ScheduleManagers.GroupScheduleManager;
-import se.chalmers.group21.spa.model.ScheduleManagers.ScheduleManager;
-import se.chalmers.group21.spa.model.ScheduleManagers.UserScheduleManager;
-import se.chalmers.group21.spa.model.memory.InMemoryGroupScheduleRepository;
-import se.chalmers.group21.spa.model.memory.InMemoryUserScheduleRepository;
-import se.chalmers.group21.spa.model.schedule.Event;
+import se.chalmers.group21.spa.model.schedule.managers.GroupScheduleManager;
+import se.chalmers.group21.spa.model.schedule.managers.ScheduleManager;
+import se.chalmers.group21.spa.model.schedule.managers.UserScheduleManager;
+import se.chalmers.group21.spa.model.persistence.memory.InMemoryGroupScheduleRepository;
+import se.chalmers.group21.spa.model.persistence.memory.InMemoryUserScheduleRepository;
+import se.chalmers.group21.spa.model.schedule.entites.Event;
 
 // AI-generated (Claude): tests the schedule managers in memory, without database, User or Group
 public class TestScheduleMemory {

@@ -19,7 +19,7 @@ import javafx.scene.layout.HBox;
 import javafx.scene.layout.Priority;
 import javafx.scene.layout.Region;
 import javafx.scene.layout.VBox;
-import se.chalmers.group21.spa.model.schedule.Event;
+import se.chalmers.group21.spa.model.schedule.entites.Event;
 
 // AI-generated (Claude): a box for adding a personal event, styled like the "New task" box
 public class AddEventView extends GridPane {

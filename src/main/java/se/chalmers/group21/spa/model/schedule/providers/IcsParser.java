@@ -13,7 +13,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Map;
 
-import se.chalmers.group21.spa.model.schedule.Event;
+import se.chalmers.group21.spa.model.schedule.entites.Event;
 public class IcsParser {
 
 

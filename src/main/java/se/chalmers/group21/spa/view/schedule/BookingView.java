@@ -18,7 +18,7 @@ import javafx.scene.layout.ColumnConstraints;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Region;
-import se.chalmers.group21.spa.model.schedule.Event;
+import se.chalmers.group21.spa.model.schedule.entites.Event;
 
 // AI-generated (Claude): a box for booking a group meeting in a free time, styled like AddEventView
 public class BookingView extends GridPane {

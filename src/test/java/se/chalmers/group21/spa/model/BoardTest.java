@@ -4,12 +4,10 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import se.chalmers.group21.spa.model.entities.Board;
-import se.chalmers.group21.spa.model.entities.Task;
-import se.chalmers.group21.spa.model.entities.TaskList;
-import se.chalmers.group21.spa.model.enums.Status;
-import se.chalmers.group21.spa.model.managerKanban.BoardManager;
-import se.chalmers.group21.spa.model.managerKanban.TaskManager;
+import se.chalmers.group21.spa.model.kanban.entities.Board;
+import se.chalmers.group21.spa.model.kanban.entities.Task;
+import se.chalmers.group21.spa.model.kanban.entities.TaskList;
+import se.chalmers.group21.spa.model.kanban.enums.Status;
 
 import java.time.LocalDate;
 import java.util.Set;

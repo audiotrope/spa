@@ -9,8 +9,8 @@ import se.chalmers.group21.spa.controller.ProfilePageControllers.ProfileControll
 import se.chalmers.group21.spa.model.Database.SupabaseClient;
 import se.chalmers.group21.spa.model.Group.Group;
 import se.chalmers.group21.spa.model.Group.GroupManager;
-import se.chalmers.group21.spa.model.interfaces.GroupRepository;
-import se.chalmers.group21.spa.model.interfaces.UserRepository;
+import se.chalmers.group21.spa.model.Group.GroupRepository;
+import se.chalmers.group21.spa.model.User.UserRepository;
 import se.chalmers.group21.spa.model.RepositorysForAPI_and_JDBC.GroupRepoAPI;
 import se.chalmers.group21.spa.model.RepositorysForAPI_and_JDBC.UserRepoAPI;
 import se.chalmers.group21.spa.model.User.User;

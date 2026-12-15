@@ -12,6 +12,7 @@ import javafx.scene.layout.Priority;
 import javafx.scene.layout.Region;
 import javafx.scene.layout.VBox;
 import se.chalmers.group21.spa.view.enums.DeadlineState;
+import se.chalmers.group21.spa.view.kanban.records.TaskCardViewModel;
 
 import java.time.format.DateTimeFormatter;
 import java.util.Locale;

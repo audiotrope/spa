@@ -10,6 +10,7 @@ import javafx.scene.layout.Region;
 import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
 import se.chalmers.group21.spa.view.enums.GroupTab;
+import se.chalmers.group21.spa.view.records.GroupPageViewModel;
 
 import java.util.EnumMap;
 import java.util.Map;

@@ -1,11 +1,11 @@
 package se.chalmers.group21.spa.model;
 
 import org.junit.jupiter.api.Test;
-import se.chalmers.group21.spa.model.entities.Board;
-import se.chalmers.group21.spa.model.entities.Task;
-import se.chalmers.group21.spa.model.entities.TaskList;
-import se.chalmers.group21.spa.model.enums.Status;
-import se.chalmers.group21.spa.model.enums.TaskType;
+import se.chalmers.group21.spa.model.kanban.entities.Board;
+import se.chalmers.group21.spa.model.kanban.entities.Task;
+import se.chalmers.group21.spa.model.kanban.entities.TaskList;
+import se.chalmers.group21.spa.model.kanban.enums.Status;
+import se.chalmers.group21.spa.model.kanban.enums.TaskType;
 
 import java.time.LocalDate;
 import java.util.List;

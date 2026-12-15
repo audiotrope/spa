@@ -2,14 +2,13 @@ package se.chalmers.group21.spa.model;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import se.chalmers.group21.spa.model.interfaces.BoardRepository;
-import se.chalmers.group21.spa.model.interfaces.TaskRepository;
-import se.chalmers.group21.spa.model.managerKanban.BoardManager;
-import se.chalmers.group21.spa.model.managerKanban.TaskManager;
-import se.chalmers.group21.spa.model.memory.InMemoryBoard;
-import se.chalmers.group21.spa.model.memory.InMemoryTask;
-import se.chalmers.group21.spa.model.entities.Task;
-import se.chalmers.group21.spa.model.enums.Status;
+import se.chalmers.group21.spa.model.kanban.repositorys.BoardRepository;
+import se.chalmers.group21.spa.model.kanban.repositorys.TaskRepository;
+import se.chalmers.group21.spa.model.kanban.managerKanban.BoardManager;
+import se.chalmers.group21.spa.model.kanban.managerKanban.TaskManager;
+import se.chalmers.group21.spa.model.persistence.memory.InMemoryBoard;
+import se.chalmers.group21.spa.model.persistence.memory.InMemoryTask;
+import se.chalmers.group21.spa.model.kanban.entities.Task;
 
 import java.time.LocalDate;
 import java.util.List;
