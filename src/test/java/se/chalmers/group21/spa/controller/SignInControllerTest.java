@@ -71,4 +71,9 @@ public class SignInControllerTest {
         assertEquals("refresh-token", session.refreshToken());
     }
 
+    @Test
+    void failedSignInReEnablesView() {
+
+    }
+
 }
