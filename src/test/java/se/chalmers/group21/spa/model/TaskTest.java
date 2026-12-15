@@ -162,4 +162,16 @@ public class TaskTest {
                 () -> task.assignUser(user2));
         assertEquals(0, task.getAssignments().size());
     }
+
+    @Test
+    void nullStatusIsRejected() {
+        Task task = Task.createPersonal("task", null, null, UUID.randomUUID());
+        assertThrows(IllegalArgumentException.class, () -> task.changeStatus(null));
+    }
+
+    @Test
+    void personalTaskCannotBeMovedToAList() {
+        Task task = Task.createPersonal("task", null, null, UUID.randomUUID());
+        assertThrows(IllegalStateException.class, () -> task.moveToList(UUID.randomUUID(), Status.DONE));
+    }
 }
