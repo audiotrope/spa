@@ -11,6 +11,7 @@ import java.util.UUID;
 
 import se.chalmers.group21.spa.model.schedule.entites.Event;
 import se.chalmers.group21.spa.model.schedule.entites.GroupSchedule;
+import se.chalmers.group21.spa.model.schedule.entites.UserSchedule;
 
 // AI-generated (Claude): used only when user schedules and group schedules need to work together
 public class ScheduleManager {
@@ -56,10 +57,11 @@ public class ScheduleManager {
     public GroupSchedule getGroupScheduleWithMembers(UUID groupId) {
         GroupSchedule stored = groupScheduleManager.getGroupScheduleByGroupId(groupId);
 
-        // a fresh copy, so member events are always up to date and never added twice
         GroupSchedule withMembers = new GroupSchedule(stored.getId(), groupId, stored.getSchedule());
         for (UUID userId : groupMembers.getOrDefault(groupId, Set.of())) {
-            withMembers.addMemberSchedule(userScheduleManager.getUserScheduleByUserId(userId));
+            UserSchedule calendar = new UserSchedule(UUID.randomUUID(), userId,
+                    new ArrayList<>(getUserCalendar(userId)));
+            withMembers.addMemberSchedule(calendar);
         }
         return withMembers;
     }

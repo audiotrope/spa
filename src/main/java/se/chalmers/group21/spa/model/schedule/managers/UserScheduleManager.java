@@ -21,21 +21,27 @@ public class UserScheduleManager {
         this.userScheduleRepository = userScheduleRepository;
     }
 
+    public void setOnAddEvent(Consumer<Event> onAddEvent) {
+        this.onAddEvent = onAddEvent;
+    }
+
     public void addUserSchedule(UserSchedule userSchedule) {
         userSchedules.put(userSchedule.getUserId(), userSchedule);
+        userScheduleRepository.save(userSchedule);
     }
 
     public UserSchedule getUserScheduleByUserId(UUID userId) {
-        return userSchedules.computeIfAbsent(userId, id -> new UserSchedule(id));
+        return userSchedules.computeIfAbsent(userId, id -> userScheduleRepository.findByUserId(id).orElseGet(() -> {
+            UserSchedule newSchedule = new UserSchedule(id);
+            userScheduleRepository.save(newSchedule);
+            return newSchedule;
+        }));
     }
 
-    // AI-generated (Claude): adds a personal event, e.g. a dentist appointment
     public void addUserEvent(UUID userId, Event event) {
-        getUserScheduleByUserId(userId).addEvent(event);
-    }
-
-    public void setOnAddEvent(Consumer<Event> onAddEvent) {
-        this.onAddEvent = onAddEvent;
+        UserSchedule schedule = getUserScheduleByUserId(userId);
+        schedule.addEvent(event);
+        userScheduleRepository.save(schedule);
     }
 
 }
