@@ -82,15 +82,4 @@ public class UserSchedule implements Schedule {
 
     }
 
-    // public static void main(String[] args) {
-
-    // UUID uuid = new UUID(0, 0);
-
-    // UserSchedule s = new UserSchedule(uuid,
-    // "https://cloud.timeedit.net/chalmers/web/public/ri6y7YQQu1QZnZQ98Z45beZ35685Q.ics");
-
-    // s.show_Schedule();
-
-    // }
-
 }

@@ -131,8 +131,4 @@ public class GroupSchedule implements Schedule {
 
     }
 
-    public static void main(String[] args) {
-
-    }
-
 }
