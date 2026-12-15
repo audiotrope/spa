@@ -1,6 +1,7 @@
 package se.chalmers.group21.spa.model.schedule.managers;
 
 import java.util.ArrayList;
+import java.util.Collection;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
@@ -62,4 +63,9 @@ public class ScheduleManager {
         }
         return withMembers;
     }
+
+    public void setGroupMembers(UUID groupId, Collection<UUID> userIds) {
+        groupMembers.put(groupId, new HashSet<>(userIds));
+    }
+
 }

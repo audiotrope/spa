@@ -126,7 +126,7 @@ public class AppController {
         // Used AI for help in creating this
         HomePageView homeView = new HomePageView(false);
         header.setOnProfile(() -> navigation.navigateTo(
-                new ProfileController(loggedInUser, groupManager, userManager,
+                new ProfileController(loggedInUser, groupManager, userManager, scheduleController,
                         () -> navigation.navigateTo(() -> homeView))));
 
         HomePageController home = new HomePageController(
@@ -153,7 +153,8 @@ public class AppController {
      * @param onBack callback that is exectuted when the user navigates back
      */
     private void showGroup(Group group, Runnable onBack) {
-        var page = new GroupPageController(boardManager, taskManager, taskDetailController, scheduleController, addMemberDetailController);
+        var page = new GroupPageController(boardManager, taskManager, taskDetailController, scheduleController,
+                addMemberDetailController);
         var groupView = page.createView(group, onBack);
         groupView.getStyleClass().add("board-background");
         navigation.navigateTo(page);
