@@ -1,13 +1,13 @@
 package se.chalmers.group21.spa.model.schedule.managers;
 
-import se.chalmers.group21.spa.model.schedule.entites.UserSchedule;
-import se.chalmers.group21.spa.model.schedule.repositorys.UserScheduleRepository;
-import se.chalmers.group21.spa.model.schedule.entites.Event;
-
 import java.util.HashMap;
 import java.util.Map;
 import java.util.UUID;
 import java.util.function.Consumer;
+
+import se.chalmers.group21.spa.model.schedule.entites.Event;
+import se.chalmers.group21.spa.model.schedule.entites.UserSchedule;
+import se.chalmers.group21.spa.model.schedule.repositorys.UserScheduleRepository;
 
 // AI-genererad (Claude): håller koll på användarnas scheman, sparar bara i minnet just nu
 public class UserScheduleManager {

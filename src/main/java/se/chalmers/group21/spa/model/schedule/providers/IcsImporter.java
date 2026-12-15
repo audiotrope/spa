@@ -13,8 +13,6 @@ import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
 
-import se.chalmers.group21.spa.model.schedule.entites.Event;
-import se.chalmers.group21.spa.model.schedule.ScheduleImport;
 import net.fortuna.ical4j.data.CalendarBuilder;
 import net.fortuna.ical4j.data.ParserException;
 import net.fortuna.ical4j.model.Calendar;
@@ -22,6 +20,8 @@ import net.fortuna.ical4j.model.Component;
 import net.fortuna.ical4j.model.component.CalendarComponent;
 import net.fortuna.ical4j.model.component.VEvent;
 import net.fortuna.ical4j.model.component.VLocation;
+import se.chalmers.group21.spa.model.schedule.ScheduleImport;
+import se.chalmers.group21.spa.model.schedule.entites.Event;
 
 public class IcsImporter implements ScheduleImport {
 

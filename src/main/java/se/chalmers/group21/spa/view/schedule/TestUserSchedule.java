@@ -7,14 +7,12 @@ import java.util.ArrayList;
 
 import javafx.application.Application;
 import javafx.scene.Scene;
-import javafx.scene.layout.StackPane;
 import javafx.stage.Stage;
 import se.chalmers.group21.spa.model.schedule.entites.Event;
 
 public class TestUserSchedule {
     // AI-genererad (Claude): det mörka lagret som visas just nu (null om inget
     // visas)
-    private StackPane overlay;
 
     public static void main(String[] args) {
         Application.launch(TestApp.class, args);

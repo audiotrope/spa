@@ -28,7 +28,6 @@ public class HomePageView extends VBox {
     private Button createGroup;
     private VBox groupList;
     private VBox personalTasksBox;
-    private PersonalTasksView personalTasksView;
 
     public HomePageView() {
         this(true);

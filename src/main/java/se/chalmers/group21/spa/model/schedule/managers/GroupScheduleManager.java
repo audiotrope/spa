@@ -1,14 +1,14 @@
 package se.chalmers.group21.spa.model.schedule.managers;
 
-import se.chalmers.group21.spa.model.schedule.entites.GroupSchedule;
-import se.chalmers.group21.spa.model.schedule.repositorys.GroupScheduleRepository;
-import se.chalmers.group21.spa.model.schedule.entites.Event;
-
 import java.time.LocalDateTime;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.UUID;
+
+import se.chalmers.group21.spa.model.schedule.entites.Event;
+import se.chalmers.group21.spa.model.schedule.entites.GroupSchedule;
+import se.chalmers.group21.spa.model.schedule.repositorys.GroupScheduleRepository;
 
 public class GroupScheduleManager {
 

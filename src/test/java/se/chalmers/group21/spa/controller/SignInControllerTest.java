@@ -15,7 +15,6 @@ import org.junit.jupiter.api.Test;
 import javafx.application.Platform;
 import se.chalmers.group21.spa.service.AuthService;
 import se.chalmers.group21.spa.service.Session;
-import se.chalmers.group21.spa.service.SignInException;
 
 public class SignInControllerTest {
     private AuthService fakeAuthService;
