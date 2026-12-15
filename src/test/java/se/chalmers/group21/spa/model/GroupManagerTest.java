@@ -3,12 +3,12 @@ package se.chalmers.group21.spa.model;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import se.chalmers.group21.spa.model.Group.Group;
-import se.chalmers.group21.spa.model.Group.GroupManager;
-import se.chalmers.group21.spa.model.memory.InMemoryGroupRepo;
-import se.chalmers.group21.spa.model.memory.InMemoryUserRepository;
-import se.chalmers.group21.spa.model.User.User;
-import se.chalmers.group21.spa.model.enums.Roles;
+import se.chalmers.group21.spa.model.group.Group;
+import se.chalmers.group21.spa.model.group.GroupManager;
+import se.chalmers.group21.spa.model.persistence.memory.InMemoryGroupRepo;
+import se.chalmers.group21.spa.model.persistence.memory.InMemoryUserRepository;
+import se.chalmers.group21.spa.model.user.User;
+import se.chalmers.group21.spa.model.group.Roles;
 
 import static org.junit.jupiter.api.Assertions.*;
 

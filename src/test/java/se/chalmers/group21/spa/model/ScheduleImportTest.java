@@ -16,7 +16,7 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.ValueSource;
 
-import se.chalmers.group21.spa.model.enums.Roles;
+import se.chalmers.group21.spa.model.Group.Roles;
 
 import se.chalmers.group21.spa.model.schedule.*;
 import se.chalmers.group21.spa.model.schedule.providers.IcsImporter;

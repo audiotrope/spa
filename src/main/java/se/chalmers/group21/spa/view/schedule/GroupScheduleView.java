@@ -25,8 +25,8 @@ import javafx.scene.layout.Priority;
 import javafx.scene.layout.Region;
 import javafx.scene.layout.RowConstraints;
 import javafx.scene.layout.StackPane;
-import se.chalmers.group21.spa.model.schedule.Event;
-import se.chalmers.group21.spa.model.schedule.GroupSchedule;
+import se.chalmers.group21.spa.model.schedule.entites.Event;
+import se.chalmers.group21.spa.model.schedule.entites.GroupSchedule;
 
 // AI-generated (Claude): shows the group's free times and booked meetings.
 // Free times are buttons that open BookingView, and the next best time can be booked directly at the top.

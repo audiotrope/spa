@@ -13,6 +13,7 @@ import javafx.scene.layout.Priority;
 import javafx.scene.layout.Region;
 import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
+import se.chalmers.group21.spa.view.kanban.records.TaskListViewModel;
 
 import java.util.List;
 import java.util.Objects;

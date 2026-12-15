@@ -1,19 +1,16 @@
 package se.chalmers.group21.spa.controller;
 
 import javafx.scene.layout.StackPane;
-import se.chalmers.group21.spa.model.Group.Group;
-import se.chalmers.group21.spa.model.Group.GroupManager;
-import se.chalmers.group21.spa.model.User.User;
-import se.chalmers.group21.spa.model.User.UserManager;
+import se.chalmers.group21.spa.model.group.Group;
+import se.chalmers.group21.spa.model.group.GroupManager;
+import se.chalmers.group21.spa.model.user.User;
+import se.chalmers.group21.spa.model.user.UserManager;
 import se.chalmers.group21.spa.view.AddMemberDetailView;
-import se.chalmers.group21.spa.view.AddMemberDetailViewModel;
+import se.chalmers.group21.spa.view.records.AddMemberDetailViewModel;
 // plus imports for AddMemberDetailView and AddMemberDetailModel from your view package
 
 import java.sql.SQLException;
 import java.util.Optional;
-import java.util.UUID;
-
-import static java.awt.SystemColor.text;
 
 /**
  * Handles the panel used to add a member to a group. It shows an AddMemberDetailView on top of the application,

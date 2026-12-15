@@ -1,8 +1,8 @@
 package se.chalmers.group21.spa.model;
 
 import org.junit.jupiter.api.Test;
-import se.chalmers.group21.spa.model.entities.TaskList;
-import se.chalmers.group21.spa.model.enums.Status;
+import se.chalmers.group21.spa.model.kanban.entities.TaskList;
+import se.chalmers.group21.spa.model.kanban.enums.Status;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;

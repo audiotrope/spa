@@ -2,9 +2,9 @@ package se.chalmers.group21.spa.model;
 
 import java.util.UUID;
 import org.junit.jupiter.api.Test;
-import se.chalmers.group21.spa.model.managerKanban.BoardManager;
-import se.chalmers.group21.spa.model.memory.InMemoryBoard;
-import se.chalmers.group21.spa.model.memory.InMemoryTask;
+import se.chalmers.group21.spa.model.kanban.managerKanban.BoardManager;
+import se.chalmers.group21.spa.model.persistence.memory.InMemoryBoard;
+import se.chalmers.group21.spa.model.persistence.memory.InMemoryTask;
 
 import static org.junit.jupiter.api.Assertions.*;
 

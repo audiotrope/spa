@@ -6,12 +6,10 @@ import javafx.geometry.Pos;
 import javafx.scene.control.*;
 import javafx.scene.input.KeyCode;
 import javafx.scene.layout.*;
-import se.chalmers.group21.spa.view.kanban.AssigneeOption;
-import se.chalmers.group21.spa.view.kanban.TaskDetailViewModel;
+import se.chalmers.group21.spa.view.records.AddMemberDetailViewModel;
 
 import java.util.*;
 import java.util.function.Function;
-import java.util.function.Supplier;
 
 /**
  * Panel for adding a member to a group by typing the member's username. It is shown on top of the rest of the

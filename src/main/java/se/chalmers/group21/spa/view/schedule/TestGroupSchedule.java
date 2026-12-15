@@ -8,8 +8,8 @@ import java.util.UUID;
 import javafx.application.Application;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
-import se.chalmers.group21.spa.model.schedule.Event;
-import se.chalmers.group21.spa.model.schedule.GroupSchedule;
+import se.chalmers.group21.spa.model.schedule.entites.Event;
+import se.chalmers.group21.spa.model.schedule.entites.GroupSchedule;
 
 // AI-genererad (Claude): testar GroupScheduleView med tre påhittade gruppmedlemmar
 public class TestGroupSchedule {
