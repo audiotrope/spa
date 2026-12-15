@@ -56,7 +56,7 @@ public class GroupPageController implements Controller {
         this.addMemberController = addMemberDetailController;
         registerTab(GroupTab.TODOS, this::createTodoSection);
         registerTab(GroupTab.SCHEDULE, this::createScheduleSection);
-        // registerTab(GroupTab.FILES, group -> placeholder("Files"));
+        registerTab(GroupTab.FILES, group -> placeholder("Files"));
     }
 
     public void registerTab(GroupTab tab, Function<Group, Node> content) {

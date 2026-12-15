@@ -1,4 +1,4 @@
-/*package se.chalmers.group21.spa.model;
+package se.chalmers.group21.spa.model;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
@@ -48,7 +48,7 @@ public class ScheduleImportTest {
         /*  Each event has a random:
         length
         */
-/*
+
         Calendar calendar = new Calendar();
         LocalDateTime previousEnd = LocalDateTime.of(2026,Month.NOVEMBER,11,10,30);
         for (int i = 0; i < eventCount; i++) {
@@ -63,7 +63,7 @@ public class ScheduleImportTest {
 
 
     }
-/*
+
     // Is a valid ics calendar parsable
     @ParameterizedTest
     @ValueSource(ints = {1, 10, 20, 100})
@@ -79,4 +79,4 @@ public class ScheduleImportTest {
             i+=1;
         }
     }
-}*/
+}
