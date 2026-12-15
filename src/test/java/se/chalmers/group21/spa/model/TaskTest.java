@@ -1,12 +1,12 @@
 package se.chalmers.group21.spa.model;
 
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import se.chalmers.group21.spa.model.entities.Board;
-import se.chalmers.group21.spa.model.entities.Task;
-import se.chalmers.group21.spa.model.entities.TaskAssignment;
-import se.chalmers.group21.spa.model.entities.TaskList;
-import se.chalmers.group21.spa.model.enums.Status;
-import se.chalmers.group21.spa.model.enums.TaskType;
+import se.chalmers.group21.spa.model.kanban.entities.Board;
+import se.chalmers.group21.spa.model.kanban.entities.Task;
+import se.chalmers.group21.spa.model.kanban.entities.TaskAssignment;
+import se.chalmers.group21.spa.model.kanban.enums.Status;
+import se.chalmers.group21.spa.model.kanban.enums.TaskType;
 
 import java.time.LocalDate;
 import java.util.HashSet;
@@ -22,6 +22,13 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
  */
 
 public class TaskTest {
+    private Board board;
+
+    @BeforeEach
+    void setUp() {
+        board = Board.create(UUID.randomUUID());
+    }
+
     @Test
     void testCreatePersonalTask(){
         UUID userId = UUID.randomUUID();
@@ -32,23 +39,17 @@ public class TaskTest {
 
     @Test
     void testCreateGroupTask(){
-        UUID groupId = UUID.randomUUID();
         UUID user1 = UUID.randomUUID();
         UUID user2 = UUID.randomUUID();
-        Board board = Board.create(groupId);
-        TaskList taskList = new TaskList("Doing", 0, Status.DOING);
         Set<UUID> assignments = Set.of(user1, user2);
-        Task task = Task.createGroup("Test", "testning", LocalDate.parse("2026-11-30"),board.getId(), taskList.getId(), assignments);
+        Task task = board.createTask("Test", "testing", LocalDate.parse("2026-11-30"),board.getTaskLists().get(1).getId(), assignments);
 
         assertEquals(TaskType.GROUP, task.getType());
     }
 
     @Test
     void testCreateGroupTaskWithoutAssignments(){
-        UUID groupId = UUID.randomUUID();
-        Board board = Board.create(groupId);
-        TaskList taskList = new TaskList("Doing", 0, Status.TODO);
-        Task task = Task.createGroup("Test", "testning", LocalDate.parse("2026-11-30"),board.getId(), taskList.getId(), Set.of());
+        Task task = board.createTask("Test", "testing", LocalDate.parse("2026-11-30"),board.getTaskLists().get(1).getId(), Set.of());
 
         assertEquals(0, task.getAssignments().size());
     }
@@ -94,11 +95,9 @@ public class TaskTest {
     void testAssignUser(){
         UUID groupId = UUID.randomUUID();
         UUID user1 = UUID.randomUUID();
-        Board board = Board.create(groupId);
-        TaskList taskList = new TaskList("Doing", 0, Status.DOING);
         Set<TaskAssignment> assignments = new HashSet<>();
         assignments.add(new TaskAssignment(user1));
-        Task task = Task.createGroup("Test", "testning", LocalDate.parse("2026-11-30"),board.getId(), taskList.getId(), Set.of());
+        Task task = board.createTask("Test", "testing", LocalDate.parse("2026-11-30"),board.getTaskLists().get(1).getId(), Set.of());
         task.assignUser(user1);
 
         assertEquals(assignments, task.getAssignments());
@@ -107,17 +106,14 @@ public class TaskTest {
 
     @Test
     void testAssignMultipleUsers(){
-        UUID groupId = UUID.randomUUID();
         UUID user1 = UUID.randomUUID();
         UUID user2 = UUID.randomUUID();
         UUID user3 = UUID.randomUUID();
-        Board board = Board.create(groupId);
-        TaskList taskList = new TaskList("Doing", 0, Status.DOING);
         Set<TaskAssignment> assignments = new HashSet<>();
         assignments.add(new TaskAssignment(user1));
         assignments.add(new TaskAssignment(user2));
         assignments.add(new TaskAssignment(user3));
-        Task task = Task.createGroup("Test", "testning", LocalDate.parse("2026-11-30"),board.getId(), taskList.getId(), Set.of());
+        Task task = board.createTask("Test", "testing", LocalDate.parse("2026-11-30"),board.getTaskLists().get(1).getId(), Set.of());
         task.assignUser(user1);
         task.assignUser(user2);
         task.assignUser(user3);
@@ -128,11 +124,8 @@ public class TaskTest {
 
     @Test
     void testAssignSameUserTwice(){
-        UUID groupId = UUID.randomUUID();
         UUID user1 = UUID.randomUUID();
-        Board board = Board.create(groupId);
-        TaskList taskList = new TaskList("Doing", 0, Status.DOING);
-        Task task = Task.createGroup("Test", "testning", LocalDate.parse("2026-11-30"),board.getId(), taskList.getId(), Set.of());
+        Task task = board.createTask("Test", "testing", LocalDate.parse("2026-11-30"),board.getTaskLists().get(1).getId(), Set.of());
         task.assignUser(user1);
         task.assignUser(user1);
 
@@ -141,11 +134,8 @@ public class TaskTest {
 
     @Test
     void testUnassignUser(){
-        UUID groupId = UUID.randomUUID();
         UUID user1 = UUID.randomUUID();
-        Board board = Board.create(groupId);
-        TaskList taskList = new TaskList("Doing", 0, Status.DOING);
-        Task task = Task.createGroup("Test", "testning", LocalDate.parse("2026-11-30"),board.getId(), taskList.getId(), Set.of());
+        Task task = board.createTask("Test", "testing", LocalDate.parse("2026-11-30"),board.getTaskLists().get(1).getId(), Set.of());
         task.assignUser(user1);
         task.unassignUser(user1);
 

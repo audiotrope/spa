@@ -4,7 +4,7 @@ import com.google.gson.Gson;
 import com.google.gson.JsonParseException;
 import com.google.gson.annotations.SerializedName;
 
-import se.chalmers.group21.spa.model.Database.SupabaseConfig;
+import se.chalmers.group21.spa.model.database.SupabaseConfig;
 
 import java.io.IOException;
 import java.net.URI;

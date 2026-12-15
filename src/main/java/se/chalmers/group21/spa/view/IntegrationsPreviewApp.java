@@ -4,7 +4,7 @@ import javafx.application.Application;
 import javafx.scene.Scene;
 import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
-import se.chalmers.group21.spa.controller.IntegrationsController;
+import se.chalmers.group21.spa.controller.schedule.IntegrationsController;
 
 
 public class IntegrationsPreviewApp extends Application {

@@ -2,20 +2,17 @@ package se.chalmers.group21.spa.controller;
 
 import javafx.scene.Node;
 import javafx.scene.layout.Region;
-import se.chalmers.group21.spa.controller.kanbanController.BoardController;
-import se.chalmers.group21.spa.controller.kanbanController.TaskDetailController;
-import se.chalmers.group21.spa.model.Group.Group;
-import se.chalmers.group21.spa.model.Group.GroupManager;
-import se.chalmers.group21.spa.model.managerKanban.BoardManager;
-import se.chalmers.group21.spa.model.managerKanban.TaskManager;
-import se.chalmers.group21.spa.model.ScheduleManagers.GroupScheduleManager;
-import se.chalmers.group21.spa.model.entities.Board;
-import se.chalmers.group21.spa.model.schedule.GroupSchedule;
+import se.chalmers.group21.spa.controller.kanban.BoardController;
+import se.chalmers.group21.spa.controller.kanban.TaskDetailController;
+import se.chalmers.group21.spa.controller.schedule.ScheduleController;
+import se.chalmers.group21.spa.model.group.Group;
+import se.chalmers.group21.spa.model.kanban.managerKanban.BoardManager;
+import se.chalmers.group21.spa.model.kanban.managerKanban.TaskManager;
+import se.chalmers.group21.spa.model.kanban.entities.Board;
 import se.chalmers.group21.spa.view.GroupPageView;
-import se.chalmers.group21.spa.view.GroupPageViewModel;
+import se.chalmers.group21.spa.view.records.GroupPageViewModel;
 import se.chalmers.group21.spa.view.SectionView;
 import se.chalmers.group21.spa.view.enums.GroupTab;
-import se.chalmers.group21.spa.view.schedule.GroupScheduleView;
 
 import java.util.EnumMap;
 import java.util.Map;

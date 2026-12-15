@@ -10,13 +10,13 @@ import javafx.scene.Scene;
 import javafx.scene.control.Tab;
 import javafx.scene.control.TabPane;
 import javafx.stage.Stage;
-import se.chalmers.group21.spa.controller.ScheduleController;
-import se.chalmers.group21.spa.model.ScheduleManagers.GroupScheduleManager;
-import se.chalmers.group21.spa.model.ScheduleManagers.ScheduleManager;
-import se.chalmers.group21.spa.model.ScheduleManagers.UserScheduleManager;
-import se.chalmers.group21.spa.model.memory.InMemoryGroupScheduleRepository;
-import se.chalmers.group21.spa.model.memory.InMemoryUserScheduleRepository;
-import se.chalmers.group21.spa.model.schedule.Event;
+import se.chalmers.group21.spa.controller.schedule.ScheduleController;
+import se.chalmers.group21.spa.model.schedule.managers.GroupScheduleManager;
+import se.chalmers.group21.spa.model.schedule.managers.ScheduleManager;
+import se.chalmers.group21.spa.model.schedule.managers.UserScheduleManager;
+import se.chalmers.group21.spa.model.persistence.memory.InMemoryGroupScheduleRepository;
+import se.chalmers.group21.spa.model.persistence.memory.InMemoryUserScheduleRepository;
+import se.chalmers.group21.spa.model.schedule.entites.Event;
 
 // AI-generated (Claude): tests ScheduleController and the schedule views together, in memory.
 // Two users in one group: a meeting booked in the group tab should show up in both users' tabs.

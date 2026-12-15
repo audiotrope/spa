@@ -6,6 +6,9 @@ import javafx.scene.Node;
 import javafx.scene.control.*;
 import javafx.scene.input.KeyCode;
 import javafx.scene.layout.*;
+import se.chalmers.group21.spa.view.kanban.records.AssigneeOption;
+import se.chalmers.group21.spa.view.kanban.records.TaskDetailResult;
+import se.chalmers.group21.spa.view.kanban.records.TaskDetailViewModel;
 
 import java.util.*;
 import java.util.function.Function;

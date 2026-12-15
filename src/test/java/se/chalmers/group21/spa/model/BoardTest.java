@@ -2,11 +2,12 @@ package se.chalmers.group21.spa.model;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import se.chalmers.group21.spa.model.entities.Board;
-import se.chalmers.group21.spa.model.entities.Task;
-import se.chalmers.group21.spa.model.entities.TaskList;
-import se.chalmers.group21.spa.model.enums.Status;
+import se.chalmers.group21.spa.model.kanban.entities.Board;
+import se.chalmers.group21.spa.model.kanban.entities.Task;
+import se.chalmers.group21.spa.model.kanban.entities.TaskList;
+import se.chalmers.group21.spa.model.kanban.enums.Status;
 
 import java.time.LocalDate;
 import java.util.Set;
@@ -18,24 +19,30 @@ import java.util.UUID;
  */
 
 public class BoardTest {
+    private Board board;
+
+
+    @BeforeEach
+    void setUp() {
+        board = Board.create(UUID.randomUUID());
+    }
 
     @Test
     void testCreateBoard(){
         UUID groupId = UUID.randomUUID();
-        Board board = Board.create(groupId);
+        Board boardtest = Board.create(groupId);
 
-        assertEquals(groupId, board.getGroupId());
+        assertEquals(groupId, boardtest.getGroupId());
     }
 
     @Test
     void testMoveTask(){
-        UUID groupId = UUID.randomUUID();
-        Board board = Board.create(groupId);
+
         TaskList taskListOne = new TaskList("Test tasklist", 0, Status.TODO);
         TaskList taskListSecond = new TaskList("Test another tasklist", 1, Status.TODO);
         board.addList(taskListOne);
         board.addList(taskListSecond);
-        Task task = Task.createGroup("Test", "testing", LocalDate.parse("2026-11-30"), board.getId(), taskListOne.getId(), Set.of());
+        Task task = board.createTask("Test", "testing", LocalDate.parse("2026-11-30"),taskListOne.getId(), Set.of());
         board.moveTask(task, taskListSecond.getId());
 
         assertEquals(task.getListId(), taskListSecond.getId());
@@ -48,7 +55,7 @@ public class BoardTest {
         Board board = Board.create(groupId);
         TaskList taskListOne = new TaskList("Test tasklist", 0, Status.TODO);
         board.addList(taskListOne);
-        Task task = Task.createGroup("Test", "testing", LocalDate.parse("2026-11-30"), board.getId(), taskListOne.getId(), Set.of());
+        Task task = board.createTask("Test", "testing", LocalDate.parse("2026-11-30"),taskListOne.getId(), Set.of());
 
         assertThrows(IllegalArgumentException.class,
                 () -> board.moveTask(task, invalidListId));
@@ -65,7 +72,7 @@ public class BoardTest {
         TaskList taskListTwo = new TaskList("Test tasklist for group 2", 0, Status.TODO);
         boardGroupOne.addList(taskListOne);
         boardGroupTwo.addList(taskListTwo);
-        Task taskOne = Task.createGroup("Test", "testing", LocalDate.parse("2026-11-30"), boardGroupOne.getId(), taskListOne.getId(), Set.of());
+        Task taskOne = boardGroupOne.createTask("Test", "testing", LocalDate.parse("2026-11-30"),taskListOne.getId(), Set.of());
 
         assertThrows(IllegalArgumentException.class,
                 () -> boardGroupOne.moveTask(taskOne, taskListTwo.getId()));
