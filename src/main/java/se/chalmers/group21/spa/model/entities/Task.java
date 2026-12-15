@@ -186,13 +186,9 @@ public class Task {
     }
 
     //AI
-    public static Task createGroup(String title, String description, LocalDate deadline, UUID boardId, UUID listId, Set<UUID> assignedUserIds) {
-        Task task = new Task(title, description, deadline, TaskType.GROUP, null, boardId, listId);
-        if (assignedUserIds != null) {
-            for (UUID userId : assignedUserIds) {
-                task.assignUser(userId);
-            }
-        }
-        return task;
+    static Task createGroup(String title, String description, LocalDate deadline, UUID boardId, UUID listId,
+                            Status status, Set<UUID> assignedUserIds) {
+        return new Task(UUID.randomUUID(), title, description, status, deadline, TaskType.GROUP,
+                null, boardId, listId, assignedUserIds == null ? Set.of() : assignedUserIds);
     }
 }

@@ -33,17 +33,17 @@ public class TaskManager {
         this.boardRepository = boardRepository;
     }
 
+    // For future usage
     public Task createPersonalTask(String title, String description, LocalDate deadline, UUID ownerId) {
         Task task = Task.createPersonal(title, description, deadline, ownerId);
         taskRepository.save(task);
         return task;
     }
 
-    public void updateTask(UUID taskId, String title, String description, Status status, LocalDate deadline) {
+    public void updateTask(UUID taskId, String title, String description, LocalDate deadline) {
         Task task = getTaskById(taskId);
         task.changeTitle(title);
         task.changeDescription(description);
-        task.changeStatus(status);
         task.changeDeadline(deadline);
         taskRepository.save(task);
     }
@@ -68,8 +68,7 @@ public class TaskManager {
         TaskList list = board.findList(listId)
                 .orElseThrow(() ->
                         new IllegalArgumentException("TaskList does not belong to this board"));
-        Task task = Task.createGroup(title, description, deadline, boardId, listId, assignedUserIds);
-        task.changeStatus(list.getStatus());
+        Task task = board.createTask(title, description, deadline, listId, assignedUserIds);
         taskRepository.save(task);
         return task;
     }
