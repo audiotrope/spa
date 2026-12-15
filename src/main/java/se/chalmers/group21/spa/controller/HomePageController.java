@@ -59,6 +59,10 @@ public class HomePageController implements Controller {
                     .filter(name -> !name.isEmpty())
                     .ifPresent(this::createGroup);
         });
+        view.getUpdateButton().setOnAction(e -> {
+            System.out.println("hej");
+            updateView();
+        });
         updateView();
     }
 
@@ -85,11 +89,12 @@ public class HomePageController implements Controller {
             new Alert(Alert.AlertType.ERROR, "Could not create the group.").show();
         });
         Thread.startVirtualThread(request);
+        updateView();
     }
 
     public void updateView(){
         view.clearGroups();
-        for(Group group : groups){
+        for(Group group : groupManager.getGroupsForUser(user).keySet()){
             view.addGroupRow(group.getGroupName(), () -> onGoTo.accept(group));
             personalTaskController.refresh();
             view.setPersonalTasksView(personalTaskController.getView());
