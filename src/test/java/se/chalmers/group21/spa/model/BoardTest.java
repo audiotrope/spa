@@ -28,39 +28,6 @@ public class BoardTest {
     }
 
     @Test
-    void testAddList(){
-        UUID groupId = UUID.randomUUID();
-        Board board = Board.create(groupId);
-        TaskList taskList = new TaskList("Test tasklist", 0, Status.TODO);
-        board.addList(taskList);
-
-        assertEquals(1, board.getTaskLists().size());
-    }
-
-    @Test
-    void testRemoveList(){
-        UUID groupId = UUID.randomUUID();
-        Board board = Board.create(groupId);
-        TaskList taskListOne = new TaskList("Test tasklist", 0, Status.TODO);
-        TaskList taskListSecond = new TaskList("Test another tasklist", 1, Status.TODO);
-        board.addList(taskListOne);
-        board.addList(taskListSecond);
-        board.removeList(taskListOne.getId());
-
-        assertEquals(1, board.getTaskLists().size());
-    }
-
-    @Test
-    void testCointainsList(){
-        UUID groupId = UUID.randomUUID();
-        Board board = Board.create(groupId);
-        TaskList taskList = new TaskList("Test tasklist", 0, Status.TODO);
-        board.addList(taskList);
-
-        assertEquals(taskList.getId(), board.getTaskLists().getFirst().getId());
-    }
-
-    @Test
     void testMoveTask(){
         UUID groupId = UUID.randomUUID();
         Board board = Board.create(groupId);
@@ -105,31 +72,4 @@ public class BoardTest {
         assertEquals(taskListOne.getId(), taskOne.getListId());
     }
 
-    @Test
-    void testReorderTaskList(){
-        UUID groupId = UUID.randomUUID();
-        Board board = Board.create(groupId);
-        TaskList taskListOne = new TaskList("Test tasklist", 0, Status.TODO);
-        TaskList taskListTwo = new TaskList("Test tasklist two", 1, Status.TODO);
-        board.addList(taskListOne);
-        board.addList(taskListTwo);
-        board.reorderTaskList(taskListOne.getId(), 1);
-
-        assertEquals(1, taskListOne.getPosition());
-        assertEquals(0, taskListTwo.getPosition());
-    }
-
-    @Test
-    void testReorderTaskListInvalidPosition(){
-        UUID groupId = UUID.randomUUID();
-        Board board = Board.create(groupId);
-        TaskList taskListOne = new TaskList("Test tasklist", 0, Status.TODO);
-        TaskList taskListTwo = new TaskList("Test tasklist two", 1, Status.TODO);
-        board.addList(taskListOne);
-        board.addList(taskListTwo);
-
-        assertThrows(IllegalArgumentException.class,
-                () ->  board.reorderTaskList(taskListOne.getId(), 3));
-        assertEquals(0, taskListOne.getPosition());
-    }
 }

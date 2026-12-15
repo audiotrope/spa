@@ -47,6 +47,7 @@ public class Board {
         taskLists.add(list);
     }
 
+    // For future use with dynamic tasklists
     public void removeList(UUID taskListId){
         taskLists.removeIf(
                 list -> list.getId().equals(taskListId)
