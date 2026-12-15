@@ -86,8 +86,7 @@ public class Board {
         TaskList target = findList(targetListId).orElseThrow(() ->
                 new IllegalArgumentException("Target list does not belong to this board"));
 
-        task.changeListId(targetListId);
-        task.changeStatus(target.getStatus());
+        task.moveToList(target.getId(), target.getStatus());
     }
 
     public boolean containsList(UUID listId) {
