@@ -6,6 +6,11 @@ import se.chalmers.group21.spa.model.enums.TaskType;
 
 import java.util.*;
 
+/**
+ * Implementation of TaskRepository that stores tasks in a map to run the application local.
+ * Methods created by AI: findPersonal(UUID userId), findAssignedGroup(UUID userId)
+ * @author Thyra Öfverström
+ */
 public class InMemoryTask implements TaskRepository {
     private Map<UUID, Task> tasks  = new HashMap<>();
 
@@ -31,16 +36,18 @@ public class InMemoryTask implements TaskRepository {
                 .toList();
     }
 
+    // AI
     @Override
-    public List<Task> findPersonal(UUID userId) { //AI
+    public List<Task> findPersonal(UUID userId) {
         return tasks.values().stream()
                 .filter(task -> task.getType() == TaskType.PERSONAL)
                 .filter(task -> userId.equals(task.getOwnerId()))
                 .toList();
     }
 
+    // AI
     @Override
-    public List<Task> findAssignedGroup(UUID userId) { //AI
+    public List<Task> findAssignedGroup(UUID userId) {
         return tasks.values().stream()
                 .filter(task -> task.getType() == TaskType.GROUP)
                 .filter(task -> task.getAssignments().stream()
