@@ -63,7 +63,6 @@ public class HomePageController implements Controller {
                     .ifPresent(this::createGroup);
         });
         view.getUpdateButton().setOnAction(e -> {
-            System.out.println("hej");
             updateView();
         });
         updateView();
