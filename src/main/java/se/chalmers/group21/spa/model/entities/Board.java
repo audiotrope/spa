@@ -2,6 +2,7 @@ package se.chalmers.group21.spa.model.entities;
 
 import se.chalmers.group21.spa.model.enums.Status;
 
+import java.time.LocalDate;
 import java.util.*;
 
 /**
@@ -11,7 +12,8 @@ import java.util.*;
  * move of a task to another list on the same board, so that the task gets the status of the new list.
  *
  * Methods genereated by AI: reorderTaskList(UUID listId, int newPosition), moveTask(Task task, UUID targetListId),
- * findList(UUID listId), restore(UUID id, UUID groupId, List<TaskList> taskLists)
+ * findList(UUID listId), restore(UUID id, UUID groupId, List<TaskList> taskLists),
+ * createTask(String title, String description, LocalDate deadline, UUID listId, Set<UUID> assignedUserIds)
  * @author Thyra Öfvertsröm
  */
 
@@ -72,6 +74,14 @@ public class Board {
                 .findFirst();
     }
 
+    // AI
+    public Task createTask(String title, String description, LocalDate deadline, UUID listId,
+                           Set<UUID> assignedUserIds) {
+        TaskList list = findList(listId).orElseThrow(() ->
+                new IllegalArgumentException("TaskList does not belong to this board"));
+        return Task.createGroup(title, description, deadline, id, listId, list.getStatus(), assignedUserIds);
+    }
+
     //AI
     public void moveTask(Task task, UUID targetListId) {
         if (task == null) {
@@ -86,7 +96,7 @@ public class Board {
         TaskList target = findList(targetListId).orElseThrow(() ->
                 new IllegalArgumentException("Target list does not belong to this board"));
 
-        task.moveToList(target.getId(), target.getStatus());
+        task.moveToList(targetListId, target.getStatus());
     }
 
     public boolean containsList(UUID listId) {
