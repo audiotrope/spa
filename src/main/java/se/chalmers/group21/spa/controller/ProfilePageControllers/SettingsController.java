@@ -2,7 +2,7 @@ package se.chalmers.group21.spa.controller.ProfilePageControllers;
 
 import se.chalmers.group21.spa.model.User.User;
 import se.chalmers.group21.spa.model.User.UserManager;
-import se.chalmers.group21.spa.view.SettingsView;
+import se.chalmers.group21.spa.view.profile.SettingsView;
 
 /**
  * Controller for the settings view.

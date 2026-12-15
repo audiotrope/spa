@@ -44,8 +44,8 @@ public class SupabaseClient {
         this.apiKey = key;
         this.tokenProvider = tokenProvider;
     }
-
-    private HttpRequest.Builder request(String path) throws IOException, InterruptedException, RefreshTokenException {                      //returns a builder which is used to create and HTTP-request
+    //returns a builder which is used to create and HTTP-request
+    private HttpRequest.Builder request(String path) throws IOException, InterruptedException, RefreshTokenException {
         return HttpRequest.newBuilder()                                     // creates the builder
                 .uri(URI.create(baseUrl + path))                            // Decides where to send the request. URI.create makes the text to URI-object tha java can read
                 .timeout(Duration.ofSeconds(10))                            // sets the maximum time that the program waits for the request to be made

@@ -1,4 +1,4 @@
-package se.chalmers.group21.spa.model.RepositorysForAPI_and_JDBC;
+package se.chalmers.group21.spa.model.Repositorys;
 
 import java.util.Optional;
 import java.util.UUID;
@@ -17,7 +17,6 @@ import se.chalmers.group21.spa.model.schedule.GroupSchedule;
 
 import java.io.IOException;
 import java.util.ArrayList;
-import java.util.List;
 import java.util.Map;
 
 public class GroupScheduleRepoAPI implements GroupScheduleRepository {

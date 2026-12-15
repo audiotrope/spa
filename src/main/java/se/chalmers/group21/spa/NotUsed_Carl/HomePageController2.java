@@ -1,7 +1,9 @@
-package se.chalmers.group21.spa.controller;
+/*
+package se.chalmers.group21.spa.NotUsed_Carl;
 
 
 import javafx.scene.Node;
+import se.chalmers.group21.spa.controller.Controller;
 import se.chalmers.group21.spa.view.HomePageView;
 
 public class HomePageController2 implements Controller {
@@ -16,3 +18,5 @@ public class HomePageController2 implements Controller {
         return homePageView;
     }
 }
+
+ */

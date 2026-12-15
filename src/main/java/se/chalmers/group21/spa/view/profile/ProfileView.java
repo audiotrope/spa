@@ -1,4 +1,4 @@
-package se.chalmers.group21.spa.view;
+package se.chalmers.group21.spa.view.profile;
 
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
@@ -7,7 +7,6 @@ import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.TitledPane;
 import javafx.scene.layout.*;
-import javafx.scene.text.Text;
 import javafx.scene.Node;
 
 /**
