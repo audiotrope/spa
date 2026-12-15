@@ -30,7 +30,6 @@ import javafx.scene.Node;
 public class ProfileView {
 
     private VBox root;
-    private Button profileButton;
     private UserDetailsView userDetails;
     private GroupsView groupsView;
     private AboutView aboutView;
