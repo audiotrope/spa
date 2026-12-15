@@ -1,4 +1,4 @@
-/*
+
 package se.chalmers.group21.spa.model;
 
 import javafx.application.Platform;
@@ -57,7 +57,7 @@ public class ProfileViewTest {
 
 
             // Skapa testanvändare i Memory
-/*
+
             User testUser = new User("Anna");
 
             User testUser2 = new User("Bosse");
@@ -106,4 +106,3 @@ public class ProfileViewTest {
         latch.await();
     }
 }
-*/

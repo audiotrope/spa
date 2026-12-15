@@ -51,6 +51,7 @@ public class BoardManager {
         return board;
     }
 
+    // For future use with dynamic tasklists
     //AI
     public TaskList createTaskList(UUID boardId, String title, Status status) {
         Board board = boardRepository.findById(boardId)
@@ -62,6 +63,7 @@ public class BoardManager {
         return taskList;
     }
 
+    // For future use with dynamic tasklists
     //AI
     public void deleteTaskList(UUID boardId, TaskList taskList) {
         Board board = getBoardById(boardId);
@@ -76,6 +78,7 @@ public class BoardManager {
         boardRepository.save(board);
     }
 
+    // For future use with dynamic tasklists
     //AI
     public void renameTaskList(UUID boardId, TaskList wantedTaskList, String title) {
         Board board = boardRepository.findById(boardId)
@@ -104,6 +107,7 @@ public class BoardManager {
         taskRepository.save(task);
     }
 
+    // For future use with dynamic tasklists
     public void reorderTaskList(UUID boardId, UUID listId, int newPosition) {
         Board board = getBoardById(boardId);
         board.reorderTaskList(listId, newPosition);

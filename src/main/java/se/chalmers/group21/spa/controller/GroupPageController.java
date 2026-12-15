@@ -30,8 +30,9 @@ import java.util.function.Function;
  * the board of the group, the Schedule tab shows the group's schedule, and the
  * other tabs show a placeholder.
  * Other code can add content to a tab with registerTab, so a new tab does not
- * require any change here. The back
+ * require any change here except that it needs to have a section. The back
  * link is handled by whoever creates the page, through a callback.
+ * The controller also has a button for adding a member into a group.
  *
  * @author Thyra Öfverström
  */
@@ -55,7 +56,7 @@ public class GroupPageController implements Controller {
         this.addMemberController = addMemberDetailController;
         registerTab(GroupTab.TODOS, this::createTodoSection);
         registerTab(GroupTab.SCHEDULE, this::createScheduleSection);
-        // registerTab(GroupTab.FILES, group -> placeholder("Files"));
+        registerTab(GroupTab.FILES, group -> placeholder("Files"));
     }
 
     public void registerTab(GroupTab tab, Function<Group, Node> content) {
