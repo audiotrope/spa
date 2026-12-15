@@ -8,6 +8,11 @@ import java.util.Map;
 import java.util.Optional;
 import java.util.UUID;
 
+/**
+ * Implementation of BoardRepository that stores boards in a map to run the application local.
+ * @author Thyra Öfverström
+ */
+
 public class InMemoryBoard implements BoardRepository {
     private Map<UUID, Board> boards  = new HashMap<>();
 
@@ -18,7 +23,7 @@ public class InMemoryBoard implements BoardRepository {
 
     @Override
     public Optional<Board> findById(UUID id) {
-        return Optional.ofNullable(boards.get(id)); //AI ish, samma som InMemoryTask
+        return Optional.ofNullable(boards.get(id));
     }
 
     @Override
