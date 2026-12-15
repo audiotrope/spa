@@ -4,7 +4,7 @@ import com.google.gson.Gson;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
-import se.chalmers.group21.spa.model.Database.SupabaseClient;
+import se.chalmers.group21.spa.model.database.SupabaseClient;
 import se.chalmers.group21.spa.model.Group.Group;
 import se.chalmers.group21.spa.model.enums.Roles;
 import se.chalmers.group21.spa.model.interfaces.GroupRepository;

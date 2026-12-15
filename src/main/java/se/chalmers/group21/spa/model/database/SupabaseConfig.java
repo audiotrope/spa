@@ -1,4 +1,4 @@
-package se.chalmers.group21.spa.model.Database;
+package se.chalmers.group21.spa.model.database;
 
 
 import java.io.FileInputStream;

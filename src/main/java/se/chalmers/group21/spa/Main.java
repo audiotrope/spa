@@ -6,7 +6,7 @@ import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.StackPane;
 import javafx.stage.Stage;
 import se.chalmers.group21.spa.controller.AppController;
-import se.chalmers.group21.spa.model.Database.SupabaseClient;
+import se.chalmers.group21.spa.model.database.SupabaseClient;
 import se.chalmers.group21.spa.model.Repositorys.BoardRepoAPI;
 import se.chalmers.group21.spa.model.Repositorys.GroupRepoAPI;
 import se.chalmers.group21.spa.model.Repositorys.TaskRepoAPI;
