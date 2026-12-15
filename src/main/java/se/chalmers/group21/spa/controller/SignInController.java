@@ -29,6 +29,7 @@ public class SignInController implements Controller {
         Task<Session> request = new Task<>() {
             @Override
             protected Session call() throws Exception {
+                view.toggleSpinner();
                 return authService.signIn(email, password);
             }
         };
@@ -40,6 +41,7 @@ public class SignInController implements Controller {
 
         request.setOnFailed(event -> {
             view.setDisable(false);
+            view.toggleSpinner();
             view.showError("Could not log in");
         });
 

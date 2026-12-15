@@ -5,6 +5,7 @@ import javafx.geometry.Pos;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.PasswordField;
+import javafx.scene.control.ProgressIndicator;
 import javafx.scene.control.TextField;
 import javafx.scene.layout.VBox;
 
@@ -12,6 +13,8 @@ import java.util.function.BiConsumer;
 
 public class SignInView extends VBox {
     private Label errorLabel = new Label();
+    private ProgressIndicator signInProgress = new ProgressIndicator();
+
 
     public SignInView(BiConsumer<String, String> onSignIn) {
         // Load css
@@ -29,6 +32,8 @@ public class SignInView extends VBox {
         PasswordField passwordField = new PasswordField();
         passwordField.setPromptText("Password");
 
+        signInProgress.setVisible(false);
+
         Button signIn = new Button("Sign in");
         signIn.getStyleClass().add("login-button");
         signIn.setDefaultButton(true);
@@ -45,7 +50,7 @@ public class SignInView extends VBox {
         errorLabel.getStyleClass().add("error-label");
         errorLabel.managedProperty().bind(errorLabel.visibleProperty());
 
-        VBox form = new VBox(email, passwordField, signIn, errorLabel);
+        VBox form = new VBox(email, passwordField, signIn, signInProgress, errorLabel);
         VBox.setMargin(signIn, new Insets(8, 0, 0, 0));
         form.getStyleClass().add("login-form");
 
@@ -55,5 +60,9 @@ public class SignInView extends VBox {
 
     public void showError(String message) {
         errorLabel.setText(message);
+    }
+
+    public void toggleSpinner() {
+        signInProgress.setVisible(!signInProgress.isVisible());
     }
 }
