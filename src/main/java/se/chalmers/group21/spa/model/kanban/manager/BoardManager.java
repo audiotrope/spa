@@ -1,4 +1,4 @@
-package se.chalmers.group21.spa.model.kanban.managerKanban;
+package se.chalmers.group21.spa.model.kanban.manager;
 
 import se.chalmers.group21.spa.model.kanban.repositorys.BoardRepository;
 import se.chalmers.group21.spa.model.kanban.repositorys.TaskRepository;

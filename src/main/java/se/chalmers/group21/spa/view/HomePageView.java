@@ -26,6 +26,7 @@ public class HomePageView extends VBox {
     private HeaderView header;
     private Label title;
     private Button createGroup;
+    private Button update;
     private VBox groupList;
     private VBox personalTasksBox;
     private PersonalTasksView personalTasksView;
@@ -74,10 +75,14 @@ public class HomePageView extends VBox {
         createGroup = new Button("+ Create Group");
         createGroup.getStyleClass().add("button");
 
+        update = new Button("Update groups");
+        update.getStyleClass().add("button");
+
         Region spacer = new Region();
         HBox.setHgrow(spacer, Priority.ALWAYS);
+        Label space = new Label(" || ");
 
-        HBox titleRow = new HBox(title, spacer, createGroup);
+        HBox titleRow = new HBox(title, spacer, createGroup, space, update);
         titleRow.setAlignment(Pos.CENTER_LEFT);
 
         groupList = new VBox(10);
@@ -128,7 +133,9 @@ public class HomePageView extends VBox {
 
     public Button getCreateGroup() {
         return createGroup;
-
+    }
+    public Button getUpdateButton() {
+        return update;
     }
 
     public void setPersonalTasksView(PersonalTasksView view) {

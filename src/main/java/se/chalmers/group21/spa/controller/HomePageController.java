@@ -7,9 +7,9 @@ import se.chalmers.group21.spa.controller.kanban.PersonalTasksController;
 import se.chalmers.group21.spa.controller.kanban.TaskDetailController;
 import se.chalmers.group21.spa.model.group.Group;
 import se.chalmers.group21.spa.model.group.GroupManager;
-import se.chalmers.group21.spa.model.kanban.managerKanban.BoardManager;
+import se.chalmers.group21.spa.model.kanban.manager.BoardManager;
 import se.chalmers.group21.spa.model.user.User;
-import se.chalmers.group21.spa.model.kanban.managerKanban.TaskManager;
+import se.chalmers.group21.spa.model.kanban.manager.TaskManager;
 import se.chalmers.group21.spa.view.HomePageView;
 
 import java.util.ArrayList;
@@ -54,9 +54,16 @@ public class HomePageController implements Controller {
             input.setTitle("Create group");
             input.setContentText("My group");
 
+            input.initOwner(
+                view.getCreateGroup().getScene().getWindow()
+            );
+
             input.showAndWait().map(String::trim)
                     .filter(name -> !name.isEmpty())
                     .ifPresent(this::createGroup);
+        });
+        view.getUpdateButton().setOnAction(e -> {
+            updateView();
         });
         updateView();
     }
@@ -84,11 +91,12 @@ public class HomePageController implements Controller {
             new Alert(Alert.AlertType.ERROR, "Could not create the group.").show();
         });
         Thread.startVirtualThread(request);
+        updateView();
     }
 
     public void updateView(){
         view.clearGroups();
-        for(Group group : groups){
+        for(Group group : groupManager.getGroupsForUser(user).keySet()){
             view.addGroupRow(group.getGroupName(), () -> onGoTo.accept(group));
             personalTaskController.refresh();
             view.setPersonalTasksView(personalTaskController.getView());
