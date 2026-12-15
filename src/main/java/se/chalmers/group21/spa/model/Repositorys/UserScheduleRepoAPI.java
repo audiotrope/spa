@@ -5,7 +5,7 @@ import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
-import se.chalmers.group21.spa.model.Database.SupabaseClient;
+import se.chalmers.group21.spa.model.database.SupabaseClient;
 import se.chalmers.group21.spa.model.interfaces.UserScheduleRepository;
 import se.chalmers.group21.spa.model.schedule.UserSchedule;
 import se.chalmers.group21.spa.service.SupabaseAuthService.RefreshTokenException;

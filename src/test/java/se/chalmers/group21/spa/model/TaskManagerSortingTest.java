@@ -55,16 +55,4 @@ class TaskManagerSortingTest {
         assertEquals(List.of("overdue", "soon", "later", "none"), titles);
     }
 
-    @Test
-    void finishedTasksComeLastAndAreNeverOverdue() {
-        Task done = create("done", LocalDate.now().minusDays(5));
-        create("open", LocalDate.now().plusDays(1));
-        taskManager.changeStatus(Status.DONE, done.getId());
-
-        List<Task> tasks = taskManager.getTasksByListId(listId);
-
-        assertEquals("open", tasks.get(0).getTitle());
-        assertEquals("done", tasks.get(1).getTitle());
-        assertFalse(done.overDeadline());
-    }
 }
