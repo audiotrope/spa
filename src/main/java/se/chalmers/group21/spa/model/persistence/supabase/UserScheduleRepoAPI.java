@@ -40,6 +40,7 @@ public class UserScheduleRepoAPI implements UserScheduleRepository {
         }
 
         try {
+            supabase.delete("user_schedules?id=eq." + schedule.getId()); // AI-generated (Claude)
             supabase.post("user_schedules", json);
 
             if (!eventRows.isEmpty()) {

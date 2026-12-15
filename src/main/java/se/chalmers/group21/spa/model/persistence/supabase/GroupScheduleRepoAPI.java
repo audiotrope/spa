@@ -14,8 +14,10 @@ import se.chalmers.group21.spa.model.schedule.repositorys.UserScheduleRepository
 import se.chalmers.group21.spa.model.schedule.entites.UserSchedule;
 import se.chalmers.group21.spa.service.SupabaseAuthService.RefreshTokenException;
 import se.chalmers.group21.spa.model.schedule.entites.GroupSchedule;
+import se.chalmers.group21.spa.model.schedule.entites.Event;
 
 import java.io.IOException;
+import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.Map;
 
@@ -35,8 +37,18 @@ public class GroupScheduleRepoAPI implements GroupScheduleRepository {
                 "id", schedule.getId().toString(),
                 "group_id", schedule.getGroupId().toString()));
 
+        JsonArray meetingRows = new JsonArray(); // AI generated line
+        for (Event meeting : schedule.getSchedule()) { // AI generated line
+            meetingRows.add(meetingToJson(meeting, schedule.getId())); // AI generated line
+        }
+
         try {
+            supabase.delete("group_schedules?id=eq." + schedule.getId()); // AI generated line
             supabase.post("group_schedules", json);
+
+            if (!meetingRows.isEmpty()) { // AI generated line
+                supabase.post("events", meetingRows.toString()); // AI generated line
+            }
 
         } catch (IOException | RefreshTokenException e) {
             throw new RuntimeException(e);
@@ -82,29 +94,15 @@ public class GroupScheduleRepoAPI implements GroupScheduleRepository {
             UUID scheduleId = UUID.fromString(row.get("id").getAsString());
             UUID groupId = UUID.fromString(row.get("group_id").getAsString());
 
-            String membersBody = supabase.get("group_members?group_id=eq." + groupId + "&select=user_id"); // AI
-                                                                                                           // genorated
+            String meetingsBody = supabase.get("events?group_schedule_id=eq." + scheduleId + "&select=*"); // AI
+                                                                                                           // generated
                                                                                                            // line
-            JsonArray memberRows = JsonParser.parseString(membersBody).getAsJsonArray(); // AI genorated line
-
-            ArrayList<UUID> usersID = new ArrayList<>();
-            for (JsonElement r : memberRows) {
-                usersID.add(UUID.fromString(r.getAsJsonObject().get("user_id").getAsString())); // AI genorated line
+            ArrayList<Event> bookedEvents = new ArrayList<>(); // AI generated line
+            for (JsonElement meetingRow : JsonParser.parseString(meetingsBody).getAsJsonArray()) { // AI generated line
+                bookedEvents.add(jsonToEvent(meetingRow.getAsJsonObject())); // AI generated line
             }
 
-            // AI-genererad (Claude): bokade tider hämtas när databasen har stöd för det
-            GroupSchedule groupSchedule = new GroupSchedule(scheduleId, groupId, new ArrayList<>());
-
-            for (UUID userID : usersID) {
-                Optional<UserSchedule> userSchedule = userScheduleRepo.findByUserId(userID);
-
-                if (userSchedule.isPresent()) {
-                    groupSchedule.addMemberSchedule(userSchedule.get());
-                }
-
-            }
-
-            return Optional.of(groupSchedule);
+            return Optional.of(new GroupSchedule(scheduleId, groupId, bookedEvents));
 
         } catch (IOException | RefreshTokenException e) {
             throw new RuntimeException(e);
@@ -112,6 +110,77 @@ public class GroupScheduleRepoAPI implements GroupScheduleRepository {
             Thread.currentThread().interrupt();
             throw new RuntimeException(e);
         }
+    }
+
+    private JsonObject meetingToJson(Event event, UUID gsid) {
+
+        JsonObject row = new JsonObject();
+        row.addProperty("id", event.getId().toString());
+        row.addProperty("group_schedule_id", gsid.toString());
+        row.addProperty("start_time", event.getStart().toString());
+        row.addProperty("end_time", event.getEnd().toString());
+        row.addProperty("event_name", event.getEventName());
+        row.addProperty("activity", event.getActivity());
+
+        JsonArray locations = new JsonArray();
+
+        for (String location : event.getLocations()) {
+
+            locations.add(location);
+        }
+
+        row.add("locations", locations);
+
+        return row;
+    }
+
+    private Event jsonToEvent(JsonObject row) {
+
+        ArrayList<String> locations = new ArrayList<>();
+        if (row.has("locations") && !row.get("locations").isJsonNull()) { // AI genorated line
+            for (JsonElement location : row.getAsJsonArray("locations")) {
+                locations.add(location.getAsString());
+            }
+        }
+
+        return new Event(
+                UUID.fromString(row.get("id").getAsString()),
+                LocalDateTime.parse(row.get("start_time").getAsString()),
+                LocalDateTime.parse(row.get("end_time").getAsString()),
+                getStringOrNull(row, "event_name"),
+                getStringOrNull(row, "activity"),
+                locations);
+    }
+
+    private JsonObject eventToJson(Event event, UUID scheduleId) {
+
+        JsonObject row = new JsonObject();
+        row.addProperty("id", event.getId().toString());
+        row.addProperty("user_schedule_id", scheduleId.toString());
+        row.addProperty("start_time", event.getStart().toString());
+        row.addProperty("end_time", event.getEnd().toString());
+        row.addProperty("event_name", event.getEventName());
+        row.addProperty("activity", event.getActivity());
+
+        JsonArray locations = new JsonArray();
+
+        for (String location : event.getLocations()) {
+
+            locations.add(location);
+
+        }
+
+        row.add("locations", locations);
+
+        return row;
+
+    }
+
+    private String getStringOrNull(JsonObject row, String key) {
+        if (!row.has(key) || row.get(key).isJsonNull()) { // AI genorated line
+            return null;
+        }
+        return row.get(key).getAsString(); // AI generated line
     }
 
 }
