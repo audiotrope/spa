@@ -7,9 +7,9 @@ import se.chalmers.group21.spa.controller.kanban.PersonalTasksController;
 import se.chalmers.group21.spa.controller.kanban.TaskDetailController;
 import se.chalmers.group21.spa.model.group.Group;
 import se.chalmers.group21.spa.model.group.GroupManager;
-import se.chalmers.group21.spa.model.kanban.managerKanban.BoardManager;
+import se.chalmers.group21.spa.model.kanban.manager.BoardManager;
 import se.chalmers.group21.spa.model.user.User;
-import se.chalmers.group21.spa.model.kanban.managerKanban.TaskManager;
+import se.chalmers.group21.spa.model.kanban.manager.TaskManager;
 import se.chalmers.group21.spa.view.HomePageView;
 
 import java.util.ArrayList;

@@ -1,7 +1,7 @@
 package se.chalmers.group21.spa.controller.kanban;
 
 import se.chalmers.group21.spa.controller.Controller;
-import se.chalmers.group21.spa.model.kanban.managerKanban.TaskManager;
+import se.chalmers.group21.spa.model.kanban.manager.TaskManager;
 import se.chalmers.group21.spa.model.kanban.enums.Status;
 import se.chalmers.group21.spa.view.kanban.PersonalTasksView;
 import se.chalmers.group21.spa.view.kanban.records.TaskListViewModel;
