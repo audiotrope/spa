@@ -1,4 +1,4 @@
-package se.chalmers.group21.spa.model.RepositorysForAPI_and_JDBC;
+package se.chalmers.group21.spa.model.Repositorys;
 
 import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;

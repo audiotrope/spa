@@ -31,7 +31,6 @@ public class HomePageController implements Controller {
     private final HomePageView view;
     private final Consumer<Group> onGoTo;
     private PersonalTasksController personalTaskController;
-    private TaskManager taskManager;
     private final List<Group> groups;
 
     public HomePageController(User user, GroupManager groupManager, HomePageView view, Consumer<Group> onGoTo, BoardManager boardManager, TaskManager taskManager, TaskDetailController taskDetailController, List<Group> groups){

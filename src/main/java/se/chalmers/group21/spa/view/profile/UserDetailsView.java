@@ -1,4 +1,4 @@
-package se.chalmers.group21.spa.view;
+package se.chalmers.group21.spa.view.profile;
 
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;

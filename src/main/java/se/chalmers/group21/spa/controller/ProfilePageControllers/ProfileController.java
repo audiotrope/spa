@@ -5,8 +5,8 @@ import se.chalmers.group21.spa.controller.Controller;
 import se.chalmers.group21.spa.model.Group.GroupManager;
 import se.chalmers.group21.spa.model.User.User;
 import se.chalmers.group21.spa.model.User.UserManager;
-import se.chalmers.group21.spa.view.ProfileView;
-import se.chalmers.group21.spa.view.UserDetailsView;
+import se.chalmers.group21.spa.view.profile.ProfileView;
+import se.chalmers.group21.spa.view.profile.UserDetailsView;
 
 
 /**

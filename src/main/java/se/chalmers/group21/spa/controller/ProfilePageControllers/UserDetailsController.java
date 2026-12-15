@@ -1,7 +1,7 @@
 package se.chalmers.group21.spa.controller.ProfilePageControllers;
 
 import se.chalmers.group21.spa.model.User.User;
-import se.chalmers.group21.spa.view.UserDetailsView;
+import se.chalmers.group21.spa.view.profile.UserDetailsView;
 
 /**
  *
