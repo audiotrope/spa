@@ -67,4 +67,15 @@ public class GroupTest {
         assertEquals(0, count);
     }
 
+    @Test
+    void adminCannotPromoteNonMember() {
+        User outsider = new User("Non member");
+
+        boolean result = group.changeRole(testUser, outsider, Roles.ADMIN);
+
+        assertFalse(result);
+
+        assertFalse(group.getMembers().containsKey(outsider));
+    }
+
 }
