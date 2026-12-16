@@ -4,7 +4,6 @@ import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.control.Accordion;
 import javafx.scene.control.Button;
-import javafx.scene.control.Label;
 import javafx.scene.control.TitledPane;
 import javafx.scene.layout.*;
 import javafx.scene.Node;
@@ -34,7 +33,6 @@ public class ProfileView {
     private GroupsView groupsView;
     private AboutView aboutView;
     private SettingsView settingsView;
-    private Label headding;
     private Button backButton;
     private StackPane scheduleHolder;
 
@@ -48,11 +46,10 @@ public class ProfileView {
         groupsView = new GroupsView();
         aboutView = new AboutView();
         settingsView = new SettingsView();
-        headding = new Label();
         backButton = new Button("Home");
         backButton.getStyleClass().add("groups-scroll");
 
-        VBox left = new VBox(30, headding, userDetails);
+        VBox left = new VBox(30, userDetails);
         left.getStyleClass().add("profile-page-right");
         left.setPadding(new Insets(40));
         left.setAlignment(Pos.TOP_LEFT);
@@ -116,11 +113,7 @@ public class ProfileView {
         return root;
     }
 
-    public void setUserDetailsView(VBox view) {
-        userDetails.getChildren().add(view);
-
-    }
-
+    //TODO ska denna va kvar? @Fredrik Nillson
     public void setScheduleView(Node view) {
         scheduleHolder.getChildren().setAll(view);
     }

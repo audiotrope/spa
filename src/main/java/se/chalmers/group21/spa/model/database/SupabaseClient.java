@@ -22,7 +22,7 @@ import se.chalmers.group21.spa.service.SupabaseAuthService.RefreshTokenException
  *
  * The client gets the Supabase API and URL from SupabaseConfig and communicates with the database
  *
- * Big parts of this was created with the help of AI since we/I had never worked with this before.
+ * Big parts of this was created with the help of AI since we had never worked with this before.
  * @author Carl Juréus
  *
  */
@@ -49,9 +49,9 @@ public class SupabaseClient {
         return HttpRequest.newBuilder()                                     // creates the builder
                 .uri(URI.create(baseUrl + path))                            // Decides where to send the request. URI.create makes the text to URI-object tha java can read
                 .timeout(Duration.ofSeconds(10))                            // sets the maximum time that the program waits for the request to be made
-                .header("apikey", apiKey)                             // attaches the API-key so that supabase know which project to connect to
+                .header("apikey", apiKey)                             // attaches the API-key so that Supabase know which project to connect to
                 .header("Authorization", "Bearer " + tokenProvider.getAccessToken())    // authentication method
-                .header("Content-Type", "application/json");    // tells supabase the we send the information i JSON-format
+                .header("Content-Type", "application/json");    // tells Supabase that we send the information i JSON-format
     }
     // Sends the request created above,
     private String send(HttpRequest req) throws IOException, InterruptedException {

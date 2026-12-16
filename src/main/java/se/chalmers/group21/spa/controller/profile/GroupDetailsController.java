@@ -9,7 +9,7 @@ import java.util.Map;
 
 /**
  * This controller handels the group details in the profile page. updateView() updates the view with whatever
- * groups the logged in user is a part of and also what role the user has in these groups
+ * groups the logged-in user is a part of and also what role the user has in these groups
  * @author Carl Juréus
  */
 

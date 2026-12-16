@@ -61,8 +61,4 @@ public class ProfileController implements Controller {
     public Node getView() {
         return profileView.getView();
     }
-
-    public ProfileView getProfileView() {
-        return profileView;
-    }
 }
