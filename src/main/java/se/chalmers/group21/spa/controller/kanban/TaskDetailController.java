@@ -99,7 +99,6 @@ public class TaskDetailController{
 
     private Optional<String> saveEdit(UUID taskId, TaskDetailResult result, Consumer<Task> onSaved) {
         try {
-            Task task = taskManager.getTaskById(taskId);
             taskManager.updateTask(taskId, result.title(), result.description(), result.deadline());
             updateAssignments(taskId, result.assigneeIds());
             onSaved.accept(taskManager.getTaskById(taskId));

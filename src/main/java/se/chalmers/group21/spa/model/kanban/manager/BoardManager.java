@@ -51,6 +51,37 @@ public class BoardManager {
         return board;
     }
 
+    //AI
+    public void moveTask(UUID boardId, UUID taskId, UUID taskListId) {
+        Board board = boardRepository.findById(boardId)
+                .orElseThrow(() ->
+                        new IllegalArgumentException("Board not found"));
+        Task task = taskRepository.findById(taskId)
+                .orElseThrow(() ->
+                        new IllegalArgumentException("Task not found"));
+        board.moveTask(task, taskListId);
+        taskRepository.save(task);
+    }
+
+    public List<TaskList> getTaskLists(UUID boardId) {
+        Board board = getBoardById(boardId);
+        return List.copyOf(board.getTaskLists());
+    }
+
+    //AI
+    public Board getBoardById(UUID boardId) {
+        return boardRepository.findById(boardId)
+                .orElseThrow(() ->
+                        new IllegalArgumentException("Board not found"));
+    }
+
+    //AI
+    public Board getBoardByGroupId(UUID groupId) {
+        return boardRepository.findByGroupId(groupId)
+                .orElseThrow(() ->
+                        new IllegalArgumentException("Board not found"));
+    }
+
     // For future use with dynamic tasklists
     //AI
     public TaskList createTaskList(UUID boardId, String title, Status status) {
@@ -95,18 +126,6 @@ public class BoardManager {
         throw new IllegalArgumentException("TaskList not found");
     }
 
-    //AI
-    public void moveTask(UUID boardId, UUID taskId, UUID taskListId) {
-        Board board = boardRepository.findById(boardId)
-                .orElseThrow(() ->
-                        new IllegalArgumentException("Board not found"));
-        Task task = taskRepository.findById(taskId)
-                .orElseThrow(() ->
-                        new IllegalArgumentException("Task not found"));
-        board.moveTask(task, taskListId);
-        taskRepository.save(task);
-    }
-
     // For future use with dynamic tasklists
     public void reorderTaskList(UUID boardId, UUID listId, int newPosition) {
         Board board = getBoardById(boardId);
@@ -114,23 +133,5 @@ public class BoardManager {
         boardRepository.save(board);
     }
 
-    public List<TaskList> getTaskLists(UUID boardId) {
-        Board board = getBoardById(boardId);
-        return List.copyOf(board.getTaskLists());
-    }
-
-    //AI
-    public Board getBoardById(UUID boardId) {
-        return boardRepository.findById(boardId)
-                .orElseThrow(() ->
-                        new IllegalArgumentException("Board not found"));
-    }
-
-    //AI
-    public Board getBoardByGroupId(UUID groupId) {
-        return boardRepository.findByGroupId(groupId)
-                .orElseThrow(() ->
-                        new IllegalArgumentException("Board not found"));
-    }
 
 }
