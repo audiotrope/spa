@@ -21,9 +21,8 @@ import java.util.UUID;
  * The UserRepoAPI acts as an interface between the application and supabase.
  * It specifies methods for creating, retrieving, updating and deleting users.
  *
- * AI was used for the better part of this class since I haven't worked at all with connection to a database using API-keys.
- * I wrote much of the GroupRepoJDBC and UserRepoJDBC before we decided to use and API based connection.
- * Therefore, I used AI to help me translate the code I hade already written.
+ * AI helped to write this class. The main thing AI wrote is the different paths needed to find the users based on
+ * what type of find method was used.
  *
  * @author Carl Juréus
  */
@@ -75,7 +74,9 @@ public class UserRepoAPI implements UserRepository {
         }
     }
 
-
+    // AI created. Fetches a user from Supabase.
+    // @Path is the end of the base path from Supabase client used to connect to Supabase.
+    // returns a user if found, else null.
     private User findUser(String path) {
         try {
             String body = supabase.get(path);

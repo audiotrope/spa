@@ -9,12 +9,10 @@ import javafx.scene.layout.*;
 import se.chalmers.group21.spa.view.kanban.PersonalTasksView;
 
 /**
- * This is the home page view. Here we display the differents groups that a members is a part of. This is also where you
+ * This is the home page view. Here we display the different groups that a members is a part of. This is also where you
  * navigate to your different groups. This is also where you are provided with the option to create a new group.
- *
  * This class only handles the view. It contains no logic. The controller adds the groups to the list through the
  * addGroupRow() and also ads the button navigation.
- *
  * AI helped create the lambda-function in addGroupRow().
  *
  *
@@ -24,16 +22,11 @@ import se.chalmers.group21.spa.view.kanban.PersonalTasksView;
 
 public class HomePageView extends VBox {
     private HeaderView header;
-    private Label title;
     private Button createGroup;
     private Button update;
     private VBox groupList;
     private VBox personalTasksBox;
-    private PersonalTasksView personalTasksView;
 
-    public HomePageView() {
-        this(true);
-    }
 
     public HomePageView(boolean showHeader) {
         createView();
@@ -69,13 +62,13 @@ public class HomePageView extends VBox {
         col2.setPercentWidth(50);
         grid.getColumnConstraints().addAll(col1, col2);
 
-        title = new Label("Your groups");
+        Label title = new Label("Your groups");
         title.getStyleClass().add("title");
 
         createGroup = new Button("+ Create Group");
         createGroup.getStyleClass().add("button");
 
-        update = new Button("Update groups");
+        update = new Button("Update page");
         update.getStyleClass().add("button");
 
         Region spacer = new Region();

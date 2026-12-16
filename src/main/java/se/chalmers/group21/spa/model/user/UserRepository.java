@@ -11,8 +11,8 @@ import java.util.UUID;
  */
 
 public interface UserRepository {
-    public void saveUser(User User);
-    public User findUserById(UUID userId);
-    public User findByUsername(String username);
-    public void updateUsername(UUID user, String newUsername);
+     void saveUser(User User);
+     User findUserById(UUID userId);
+     User findByUsername(String username);
+     void updateUsername(UUID user, String newUsername);
 }

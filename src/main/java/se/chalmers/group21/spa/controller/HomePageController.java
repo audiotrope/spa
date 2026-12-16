@@ -94,7 +94,7 @@ public class HomePageController implements Controller {
         updateView();
     }
 
-    public void updateView(){
+            void updateView(){
         view.clearGroups();
         for(Group group : groupManager.getGroupsForUser(user).keySet()){
             view.addGroupRow(group.getGroupName(), () -> onGoTo.accept(group));

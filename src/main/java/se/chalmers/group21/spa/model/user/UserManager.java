@@ -21,6 +21,7 @@ public class UserManager {
     public UserManager(UserRepository repo){
         this.repo = repo;
     }
+    //Not used right now, but would be used in future work.
     public User createUser(String username){
         String trimmed = username.trim();
         if (repo.findByUsername(trimmed) != null) {
@@ -58,6 +59,7 @@ public class UserManager {
     public User findByUsername(String username){
         return repo.findByUsername(username);
     }
+    //Not used right now, but would be used in future work.
     public User getUser(UUID UserId){
         User user = repo.findUserById(UserId);
         if (user == null)throw new IllegalArgumentException("Denna användaren finns inte");

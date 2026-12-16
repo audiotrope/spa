@@ -10,7 +10,7 @@ import javafx.scene.layout.VBox;
  *
  * A part of the profile page, where we display each group that the users is a part of, and what role the user has in
  * that group. The style is set using the CSS file for easier modification.
- * The individual group boxes is put in a scrollpane so that you can scroll between the groups and don't have to display
+ * The individual group boxes is put in a ScrollPane so that you can scroll between the groups and don't have to display
  * everything at once.
  * @author Carl Juréus
  */

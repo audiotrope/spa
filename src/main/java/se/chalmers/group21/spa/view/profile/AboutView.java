@@ -26,9 +26,11 @@ public class AboutView extends VBox {
         title = new Label("About us");
         title.getStyleClass().add("title-dark");
 
+
         //Here we can change what it says under the "about us" title
         information = new Label(
-                "This is the best group project app with the best views");
+                "The Student Planing App was created by students for everyone working in group projects. Our goal " +
+                        "is to make group projects as hassle free as possible");
         information.setWrapText(true);
         getChildren().addAll(title,information);
 
