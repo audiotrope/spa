@@ -8,7 +8,7 @@ import se.chalmers.group21.spa.model.schedule.ScheduleImport;
 import se.chalmers.group21.spa.model.schedule.providers.IcsImporter;
 
 public class IntegrationsController {
-    private IcsLoaderView loaderView
+    private IcsLoaderView loaderView;
     private IntegrationsView integrationsView;
     private ScheduleImport importer = new IcsImporter();
 
