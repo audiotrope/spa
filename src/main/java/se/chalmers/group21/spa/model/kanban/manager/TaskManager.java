@@ -4,7 +4,6 @@ import se.chalmers.group21.spa.model.kanban.repositorys.BoardRepository;
 import se.chalmers.group21.spa.model.kanban.repositorys.TaskRepository;
 import se.chalmers.group21.spa.model.kanban.entities.Board;
 import se.chalmers.group21.spa.model.kanban.entities.Task;
-import se.chalmers.group21.spa.model.kanban.entities.TaskList;
 import se.chalmers.group21.spa.model.kanban.enums.Status;
 
 import java.time.LocalDate;
@@ -65,9 +64,6 @@ public class TaskManager {
         Board board = boardRepository.findById(boardId)
                 .orElseThrow(() ->
                         new IllegalArgumentException("Board not found"));
-        TaskList list = board.findList(listId)
-                .orElseThrow(() ->
-                        new IllegalArgumentException("TaskList does not belong to this board"));
         Task task = board.createTask(title, description, deadline, listId, assignedUserIds);
         taskRepository.save(task);
         return task;
@@ -76,30 +72,6 @@ public class TaskManager {
     public void deleteTask(UUID taskId) {
         getTaskById(taskId);
         taskRepository.delete(taskId);
-    }
-
-    public void changeDescription(String description, UUID taskId) {
-        Task task = getTaskById(taskId);
-        task.changeDescription(description);
-        taskRepository.save(task);
-    }
-
-    public void changeTitle(String title, UUID taskId) {
-        Task task = getTaskById(taskId);
-        task.changeTitle(title);
-        taskRepository.save(task);
-    }
-
-    public void changeDeadline(LocalDate deadline, UUID taskId) {
-        Task task = getTaskById(taskId);
-        task.changeDeadline(deadline);
-        taskRepository.save(task);
-    }
-
-    public void changeStatus(Status status, UUID taskId) {
-        Task task = getTaskById(taskId);
-        task.changeStatus(status);
-        taskRepository.save(task);
     }
 
     //AI
@@ -123,10 +95,6 @@ public class TaskManager {
         return taskRepository.findById(taskId)
                 .orElseThrow(() ->
                         new IllegalArgumentException("Task not found"));
-    }
-
-    public List<Task> getAssignedTasks(UUID userId) {
-        return taskRepository.findAssignedGroup(userId);
     }
 
     public void assignUser(UUID taskId, UUID userId) {
