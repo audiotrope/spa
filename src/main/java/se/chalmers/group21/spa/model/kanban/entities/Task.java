@@ -95,7 +95,7 @@ public class Task {
         this.status = status;
     }
 
-    public void moveToList(UUID targetListId, Status newStatus){
+    void moveToList(UUID targetListId, Status newStatus){
         if (type != TaskType.GROUP) {
             throw new IllegalStateException("Only group tasks belongs to a list");
         }
@@ -144,9 +144,6 @@ public class Task {
 
     public Set<TaskAssignment> getAssignments() {
         return Set.copyOf(assignments);
-    }
-    public void changeListId(UUID listId){
-        this.listId = listId;
     }
 
     //AI
