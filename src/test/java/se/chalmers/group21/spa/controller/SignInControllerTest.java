@@ -1,6 +1,7 @@
 package se.chalmers.group21.spa.controller;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 
 import java.time.Instant;
@@ -72,8 +73,27 @@ public class SignInControllerTest {
     }
 
     @Test
-    void failedSignInReEnablesView() {
+    void failedSignInReEnablesView() throws Exception {
+        CompletableFuture<Boolean> result = new CompletableFuture<>();
 
+        AuthService failAuthService = (email, password) -> {
+            throw new SignInException(401);
+        };
+
+        Platform.runLater(() -> {
+            SignInController controller = new SignInController(failAuthService, session -> {});
+
+            // Used AI to figure out this event listner
+            controller.getView().disableProperty().addListener((observable, oldValue, newValue) -> {
+                if (!newValue) {
+                    result.complete(newValue);
+                }
+            });
+
+            controller.signIn("test@example.com", "null");
+        });
+
+        assertFalse(result.get(5, TimeUnit.SECONDS));
     }
 
 }
