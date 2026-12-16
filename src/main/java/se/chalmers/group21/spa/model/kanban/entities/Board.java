@@ -104,6 +104,7 @@ public class Board {
     }
 
     //AI
+    // For future use
     public void reorderTaskList(UUID listId, int newPosition) {
         if (newPosition < 0 || newPosition >= taskLists.size()) {
             throw new IllegalArgumentException("Invalid position");
