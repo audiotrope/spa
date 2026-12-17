@@ -19,12 +19,15 @@ public class GroupDetailsController {
     private GroupManager manager;
 
     public GroupDetailsController(User user,  GroupsView view, GroupManager manager){
-
         this.view = view;
         this.user = user;
         this.manager = manager;
         updateView();
     }
+
+    /**
+     *  Updates the view with all the groups, first clears the existing groups in case there has been a change.
+     */
 
     public void updateView(){
         view.clearGroups();

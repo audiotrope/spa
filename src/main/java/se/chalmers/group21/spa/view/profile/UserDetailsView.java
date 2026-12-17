@@ -51,6 +51,10 @@ public class UserDetailsView extends VBox{
 
 
     }
+
+    /**
+     * Sets the user information in the view
+     */
     public void setUserDetails(String username, String userId){
         Label text = new Label("User-ID: ");
 

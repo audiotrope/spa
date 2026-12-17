@@ -113,7 +113,7 @@ public class ProfileView {
         return root;
     }
 
-    //TODO ska denna va kvar? @Fredrik Nillson
+
     public void setScheduleView(Node view) {
         scheduleHolder.getChildren().setAll(view);
     }

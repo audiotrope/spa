@@ -102,6 +102,10 @@ public class HomePageView extends VBox {
         groupList.getChildren().clear();
     }
 
+    /**
+     * creates a row with names of groups and a button with a runnable
+     * @param onGoTo the action that is performed when button is pressed
+     */
     public void addGroupRow(String groupName, Runnable onGoTo){
         Label nameLabel = new Label(groupName);
         nameLabel.getStyleClass().add("group-row-name");

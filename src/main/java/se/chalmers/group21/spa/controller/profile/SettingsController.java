@@ -34,6 +34,10 @@ public class SettingsController {
         view.getSaveButton().setOnAction(event -> updateUsername());
     }
 
+    /**
+     * Updates the username and updates the view
+     */
+
     private void updateUsername() {
         try {
             User updated = manager.changeUsername(user.getUserId(), view.getUsernameInput());

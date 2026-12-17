@@ -24,9 +24,7 @@ import com.google.gson.JsonElement;
  * It specifies methods for creating, retrieving,
  * updating and deleting groups, as well as managing group membership.
  *
- * AI was used for the better part of this class since I haven't worked at all with connection to a database using API-keys.
- * I wrote much of the GroupRepoJDBC and UserRepoJDBC before we decided to use and API based connection.
- * Therefore, I used AI to help me translate the code I hade already written.
+ * AI was used for parts of this class since I haven't worked much with connection to a database using API-keys.
  *
  * @author Carl Juréus
  */
@@ -40,7 +38,10 @@ public class GroupRepoAPI implements GroupRepository {
         this.supabase = supabase;
     }
 
-    //Sparar gruppen till supabase
+    /**
+     * saves the group to the DB
+     * @param group we want to save
+     */
     @Override
     public void save(Group group) {
         String json = gson.toJson(Map.of(
@@ -77,6 +78,11 @@ public class GroupRepoAPI implements GroupRepository {
         }
     }
 
+    /**
+     *
+     * @param groupId for the group we want to remove from
+     * @param user we want to remove
+     */
     @Override
     public void removeMember(UUID groupId, User user) throws SQLException {
         try {
@@ -87,11 +93,14 @@ public class GroupRepoAPI implements GroupRepository {
         }
     }
 
+    /**
+     * Created with help from AI
+     * recreates the group in memory based on the information from Supabase
+     */
     @Override
-    //Skapar ny grupp i minnet med information från databasen
     public Group findGroupById(UUID id) {
         try {
-            //Hämtar gruppen från Supabase
+            //gets the group
             String body = supabase.get("groups?id=eq." + id + "&select=id,name");
             JsonArray rows = JsonParser.parseString(body).getAsJsonArray();
             if (rows.isEmpty()) {
@@ -100,15 +109,17 @@ public class GroupRepoAPI implements GroupRepository {
             JsonObject row = rows.get(0).getAsJsonObject();
             Group group =new Group(UUID.fromString(row.get("id").getAsString()),row.get("name").getAsString());
 
-            //Hämtar medlemmarna i supabase
+
+            //gets members in JSON format. The for loop recreates the user with the information from the DB
+
             String memberBody = supabase.get(
                     "group_members?group_id=eq." + id + "&select=user_id,username,role");
-            for (JsonElement el : JsonParser.parseString(memberBody).getAsJsonArray()) {
-                JsonObject m = el.getAsJsonObject();
+            for (JsonElement element : JsonParser.parseString(memberBody).getAsJsonArray()) {
+                JsonObject object = element.getAsJsonObject();
                 User user = new User(
-                        UUID.fromString(m.get("user_id").getAsString()),
-                        m.get("username").getAsString());
-                Roles role = Roles.valueOf(m.get("role").getAsString().toUpperCase());
+                        UUID.fromString(object.get("user_id").getAsString()),
+                        object.get("username").getAsString());
+                Roles role = Roles.valueOf(object.get("role").getAsString().toUpperCase());
                 group.loadMember(user, role);
             }
             return group;
@@ -119,6 +130,13 @@ public class GroupRepoAPI implements GroupRepository {
         }
     }
 
+    /**
+     *
+     * @param groupId the group we want to make a change in
+     * @param userThatChanges the user that is performing the change
+     * @param userToChange the user that we want to change the role of
+     * @param role the new role
+     */
     @Override
     public void changeRole(UUID groupId, User userThatChanges, User userToChange, Roles role)
             throws SQLException {
@@ -131,6 +149,11 @@ public class GroupRepoAPI implements GroupRepository {
         }
     }
 
+    /**
+     * Created with help from AI
+     * @param user, the user who we want to find all their groups for
+     * @return A hashmap with group ID and what Role the member has in each group
+     */
     public HashMap<UUID, String> findGroupsIdByUser(User user) {
         try {
             String body = supabase.get(
@@ -159,7 +182,12 @@ public class GroupRepoAPI implements GroupRepository {
         }
     }
 
-
+    /**
+     *
+     * findGroupsIdByUser to find all the group ids' for the groups the user is a part of. The recreates the group
+     * using said ID.
+     * @return a HashMap of groups and roles
+     */
     @Override
     public HashMap<Group, String> findGroupsByUser(User user) {
         HashMap<UUID, String> groupIds = findGroupsIdByUser(user);

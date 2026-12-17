@@ -39,13 +39,25 @@ public class Group {
         this.groupName = name;
     }
 
+    /**
+     *
+     * @return the UUID correlated to the group
+     */
     public UUID getGroupCode() {
         return groupId;
     }
-
+    /**
+     *
+     * @return the group name correlated to the group
+     */
     public String getGroupName() {
         return groupName;
     }
+
+    /**
+     * adds a member to the group
+     * @param newMember Is the member that is added
+     */
 
     public void addMember(User newMember) {
         if (!members.containsKey(newMember)) {
@@ -53,6 +65,13 @@ public class Group {
         }
 
     }
+
+    /**
+     * removes users form the group
+     * @param memberToRemove is the member that is removed.
+     * if memberToRemove is ADMIN we update the role of another member so that the number of admins stays the same
+     *
+     */
 
     public void removeMember(User memberToRemove) {
         if (members.get(memberToRemove) == Roles.ADMIN) {
@@ -68,19 +87,35 @@ public class Group {
         members.remove(memberToRemove);
     }
 
+    /**
+     *
+     * @return a copy of the members HashMap
+     */
     public Map<User, Roles> getMembers() {
         return Map.copyOf(members);
 
     }
-// LoadMember ska endast användas för att lägga in användare från databasen
+    // LoadMember ska endast användas för att lägga in användare från databasen
     public void loadMember(User user, Roles role) {
         members.put(user, role);
     }
 
+    /**
+     *
+     * @param user thath is checked
+     * @return a bool if the user is admin or not in the group.
+     */
     boolean isAdmin(User user) {
         return members.get(user) == Roles.ADMIN;
     }
 
+    /**
+     *
+     * @param currentUser the user that performs the change
+     * @param userToChange the user that we want to change the role of.
+     * @param role the new role that we want to assign.
+     * @return if successful or not
+     */
     public boolean changeRole(User currentUser, User userToChange, Roles role) {
         if (!members.containsKey(currentUser) || !members.containsKey(userToChange)) {
             return false;

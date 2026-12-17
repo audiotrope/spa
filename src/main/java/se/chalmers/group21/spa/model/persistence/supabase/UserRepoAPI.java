@@ -35,6 +35,10 @@ public class UserRepoAPI implements UserRepository {
         this.supabase = supabase;
     }
 
+    /**
+     * Saves the user in the DB
+     * @param user we want to save
+     */
     @Override
     public void saveUser(User user) {
         String json = gson.toJson(Map.of(
@@ -50,17 +54,32 @@ public class UserRepoAPI implements UserRepository {
         }
     }
 
+    /**
+     *
+     * @param userId of the user we want to recreate
+     * @return a recreated user with the information from the DB
+     */
     @Override
     public User findUserById(UUID userId) {
         return findUser("users?id=eq." + userId + "&select=id,username");
     }
 
+    /**
+     *
+     * @param username of the user we want to find. This works since usernames are unique.
+     * @return a user with that username
+     */
     @Override
     public User findByUsername(String username) {
         String encoded = URLEncoder.encode(username, StandardCharsets.UTF_8);
         return findUser("users?username=eq." + encoded + "&select=id,username");
     }
 
+    /**
+     * changes the username of a user in the DB
+     * @param userId of the user we want to change the name of
+     * @param newUsername is the new username
+     */
     @Override
     public void updateUsername(UUID userId, String newUsername) {
         String json = gson.toJson(Map.of("username", newUsername));
@@ -74,9 +93,11 @@ public class UserRepoAPI implements UserRepository {
         }
     }
 
-    // AI created. Fetches a user from Supabase.
-    // @Path is the end of the base path from Supabase client used to connect to Supabase.
-    // returns a user if found, else null.
+    /**
+     *
+     * @param path is the end of the base path from Supabase client used to connect to Supabase.
+     * @return a recreated user.
+     */
     private User findUser(String path) {
         try {
             String body = supabase.get(path);

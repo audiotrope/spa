@@ -62,6 +62,16 @@ public class SupabaseClient {
         return res.body();
     }
 
+    /**
+     *
+     * @param path is the relative path used in the repos to access the correct tables in the DB
+     * @return the response from Supabase
+     * get() fetches data from the DB
+     * post() adds data to the DB
+     * patch() updates the tables in the DB
+     * delete() deletes rows from the DB
+     */
+
     public String get(String path) throws IOException, InterruptedException, RefreshTokenException {
         return send(request(path).GET().build());
     }
