@@ -32,6 +32,11 @@ public class BoardManager {
         this.boardRepository = boardRepository;
     }
 
+    /**
+     * Creates a board with the right group id
+     * @param groupId
+     * @return Board
+     */
     //AI
     public Board createBoard(UUID groupId) {
         if (boardRepository.findByGroupId(groupId).isPresent()) {
@@ -41,16 +46,32 @@ public class BoardManager {
         return saveNewBoard(groupId);
     }
 
+    /**
+     * Gets the board for a group or creates one if there are no board
+     * @param groupId
+     * @return Board
+     */
     public Board getOrCreateBoard(UUID groupId) {
         return boardRepository.findByGroupId(groupId).orElseGet(() -> saveNewBoard(groupId));
     }
 
+    /**
+     * Saves a new creates board for the right group
+     * @param groupId
+     * @return Board
+     */
     private Board saveNewBoard(UUID groupId) {
         Board board = Board.create(groupId);
         boardRepository.save(board);
         return board;
     }
 
+    /**
+     * Move a task to another list in the board
+     * @param boardId
+     * @param taskId
+     * @param taskListId
+     */
     //AI
     public void moveTask(UUID boardId, UUID taskId, UUID taskListId) {
         Board board = boardRepository.findById(boardId)
@@ -63,11 +84,21 @@ public class BoardManager {
         taskRepository.save(task);
     }
 
+    /**
+     * Get the task lists that belongs to a board
+     * @param boardId
+     * @return List<TaskList>
+     */
     public List<TaskList> getTaskLists(UUID boardId) {
         Board board = getBoardById(boardId);
         return List.copyOf(board.getTaskLists());
     }
 
+    /**
+     * Find and return the right board with the board id
+     * @param boardId
+     * @return Board
+     */
     //AI
     public Board getBoardById(UUID boardId) {
         return boardRepository.findById(boardId)
@@ -75,6 +106,11 @@ public class BoardManager {
                         new IllegalArgumentException("Board not found"));
     }
 
+    /**
+     * Find and return the right board for a group id
+     * @param groupId
+     * @return Board
+     */
     //AI
     public Board getBoardByGroupId(UUID groupId) {
         return boardRepository.findByGroupId(groupId)

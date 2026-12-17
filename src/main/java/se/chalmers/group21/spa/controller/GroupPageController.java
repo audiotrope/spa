@@ -56,10 +56,21 @@ public class GroupPageController implements Controller {
         registerTab(GroupTab.FILES, group -> placeholder("Files"));
     }
 
+    /**
+     * Sets the content of each tab
+     * @param tab
+     * @param content
+     */
     public void registerTab(GroupTab tab, Function<Group, Node> content) {
         tabContent.put(tab, content);
     }
 
+    /**
+     * Creates the GroupPageView
+     * @param group
+     * @param onBackClicked
+     * @return GroupPageView
+     */
     public GroupPageView createView(Group group, Runnable onBackClicked) {
         view = new GroupPageView(new GroupPageViewModel(group.getGroupName()));
         view.setOnTabSelected(tab -> show(view, tab, group));
@@ -69,10 +80,21 @@ public class GroupPageController implements Controller {
         return view;
     }
 
+    /**
+     * Shows the right tab, when the user go into a group the Kanban section will be shown
+     * @param view
+     * @param tab
+     * @param group
+     */
     private void show(GroupPageView view, GroupTab tab, Group group) {
         view.showTab(tab, tabContent.get(tab).apply(group));
     }
 
+    /**
+     * Creates the Kanban board
+     * @param group
+     * @return Node
+     */
     private Node createTodoSection(Group group) {
         Board board = boardManager.getBoardByGroupId(group.getGroupCode());
         BoardController boardController = new BoardController(boardManager, taskManager, taskDetailController,
@@ -80,14 +102,28 @@ public class GroupPageController implements Controller {
         return new SectionView("To do's", "Here can you see all the To do's for the group", boardController.getView());
     }
 
+    /**
+     * Creates the schedule section
+     * @param group
+     * @return Node
+     */
     private Node createScheduleSection(Group group) {
         return scheduleController.createGroupScheduleSection(group);
     }
 
+    /**
+     * Used for the Files that are not implemented yet
+     * @param title
+     * @return Node
+     */
     private Node placeholder(String title) {
         return new SectionView(title, "Coming soon", new Region());
     }
 
+    /**
+     * Returns the view as a node
+     * @return Node
+     */
     @Override
     public Node getView() {
         return view;

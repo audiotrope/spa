@@ -51,20 +51,37 @@ public class GroupPageView extends VBox {
         getChildren().addAll(backButton, addMemberButton, title, createTabBar(), contentArea);
     }
 
+    /**
+     * Sets what happens when a user presses tab buttons
+     * @param onTabSelected
+     */
     public void setOnTabSelected(Consumer<GroupTab> onTabSelected) {
         this.onTabSelected = Objects.requireNonNull(onTabSelected);
     }
 
+    /**
+     * Sets what happens when a user presses back button
+     * @param onBackClicked
+     */
     public void setOnBackClicked(Runnable onBackClicked) {
         Objects.requireNonNull(onBackClicked);
         backButton.setOnAction(event -> onBackClicked.run());
     }
 
+    /**
+     * Sets what happens when a user presses the button to add a member
+     * @param onAddMemberClicked
+     */
     public void setOnAddMemberClicked(Runnable onAddMemberClicked) {
         Objects.requireNonNull(onAddMemberClicked);
         addMemberButton.setOnAction(event -> onAddMemberClicked.run());
     }
 
+    /**
+     * Markes a tab as selected and shows its content
+     * @param selected
+     * @param content
+     */
     public void showTab(GroupTab selected, Node content) {
         tabButtons.forEach((tab, button) -> {
             button.getStyleClass().remove("tab-selected");
@@ -75,6 +92,10 @@ public class GroupPageView extends VBox {
         contentArea.getChildren().setAll(content);
     }
 
+    /**
+     * Creates the bar of tabs, one button for each tab
+     * @return HBox
+     */
     private HBox createTabBar() {
         HBox bar = new HBox(12);
         for (GroupTab tab : GroupTab.values()) {

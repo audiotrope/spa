@@ -37,6 +37,12 @@ public class TaskDetailController{
         this.groupLookup = groupLookup;
     }
 
+    /**
+     * Opens the edit panel
+     * @param taskId
+     * @param onSaved
+     * @param onDeleted
+     */
     public void openEdit(UUID taskId, Consumer<Task> onSaved, Runnable onDeleted) {
         Task task = taskManager.getTaskById(taskId);
         if (task.getType() == TaskType.GROUP) {
@@ -47,6 +53,13 @@ public class TaskDetailController{
         }
     }
 
+    /**
+     * States what should be shown in the edit panel
+     * @param task
+     * @param options
+     * @param onSaved
+     * @param onDeleted
+     */
     private void showEdit(Task task, List<AssigneeOption> options, Consumer<Task> onSaved, Runnable onDeleted) {
         UUID taskId = task.getId();
         TaskDetailViewModel viewModel =
@@ -58,6 +71,12 @@ public class TaskDetailController{
         detail.showIn(overlayHost);
     }
 
+    /**
+     * Deletes a task
+     * @param taskId
+     * @param onDeleted
+     * @return Optional<String>
+     */
     private Optional<String> delete(UUID taskId, Runnable onDeleted) {
         try {
             taskManager.deleteTask(taskId);
@@ -68,6 +87,12 @@ public class TaskDetailController{
         }
     }
 
+    /**
+     * Opens the create panel to create a task
+     * @param boardId
+     * @param listId
+     * @param onCreated
+     */
     public void openCreate(UUID boardId, UUID listId, Consumer<Task> onCreated) {
         loadAssignees(boardId, Set.of(), options -> {
             TaskDetailViewModel viewModel = new TaskDetailViewModel("", "", null);
@@ -77,6 +102,9 @@ public class TaskDetailController{
         });
     }
 
+    /**
+     * @author Travis Mohlin
+     */
     private void loadAssignees(UUID boardId, Set<UUID> assigned, Consumer<List<AssigneeOption>> onLoaded) {
         var request = new javafx.concurrent.Task<List<AssigneeOption>>() {
             @Override
@@ -97,6 +125,13 @@ public class TaskDetailController{
         Thread.startVirtualThread(request);
     }
 
+    /**
+     * Saves the edit on the task
+     * @param taskId
+     * @param result
+     * @param onSaved
+     * @return Optional<String>
+     */
     private Optional<String> saveEdit(UUID taskId, TaskDetailResult result, Consumer<Task> onSaved) {
         try {
             taskManager.updateTask(taskId, result.title(), result.description(), result.deadline());
@@ -108,6 +143,14 @@ public class TaskDetailController{
         }
     }
 
+    /**
+     * Saves the new created task
+     * @param boardId
+     * @param listId
+     * @param result
+     * @param onCreated
+     * @return
+     */
     private Optional<String> saveCreate(UUID boardId, UUID listId, TaskDetailResult result, Consumer<Task> onCreated) {
         try {
             Task task = taskManager.createGroupTask(result.title(), result.description(), result.deadline(),
@@ -119,6 +162,11 @@ public class TaskDetailController{
         }
     }
 
+    /**
+     * Updates the assignments to a task
+     * @param taskId
+     * @param selected
+     */
     private void updateAssignments(UUID taskId, Set<UUID> selected) {
         Set<UUID> current = assignedIds(taskManager.getTaskById(taskId));
         for (UUID userId : selected) {
@@ -133,12 +181,23 @@ public class TaskDetailController{
         }
     }
 
+    /**
+     * The ids that are assigned to a task
+     * @param task
+     * @return Set<UUID>
+     */
     private Set<UUID> assignedIds(Task task) {
         return task.getAssignments().stream()
                 .map(TaskAssignment::getUserId)
                 .collect(Collectors.toSet());
     }
 
+    /**
+     * A list of the options of assignments that can be done to a task
+     * @param group
+     * @param assigned
+     * @return List<AssigneeOption>
+     */
     private List<AssigneeOption> assigneeOptions(Group group, Set<UUID> assigned) {
         return group.getMembers().keySet().stream()
                 .map(user -> new AssigneeOption(user.getUserId(), user.getUsername(), assigned.contains(user.getUserId())))

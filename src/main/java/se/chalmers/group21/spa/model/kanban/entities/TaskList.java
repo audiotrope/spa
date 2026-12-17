@@ -32,31 +32,59 @@ public class TaskList {
         this.status = status;
     }
 
+    /**
+     * Restores the tasklist from memory
+     * @param id
+     * @param title
+     * @param position
+     * @param status
+     * @return TaskList
+     */
     //AI
     public static TaskList restore(UUID id, String title, int position, Status status) {
         return new TaskList(Objects.requireNonNull(id, "id"), title, position, status);
     }
+
+    /**
+     * Sets the status of a list
+     * @return Status
+     */
     public Status getStatus(){
         return status;
     }
 
-    public void rename(String title){
-        this.title = title;
-    }
-
-    public void reorder(Integer position){
-        this.position = position;
-    }
-
+    /**
+     * Returns the id of the list
+     * @return UUID
+     */
     public UUID getId(){
         return id;
     }
 
+    /**
+     * Returns the position of the list in a board
+     * @return int
+     */
     public int getPosition(){
         return position;
     }
 
+    /**
+     * Returns the title of a list
+     * @return String
+     */
     public String getTitle(){
         return title;
     }
+
+    // For future use
+    public void rename(String title){
+        this.title = title;
+    }
+
+    //For future use
+    public void reorder(Integer position){
+        this.position = position;
+    }
+
 }

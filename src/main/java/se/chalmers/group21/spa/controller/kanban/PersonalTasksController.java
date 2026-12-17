@@ -29,17 +29,34 @@ public class PersonalTasksController implements Controller {
         view.setColumns(columns.stream().map(TaskListController::getView).toList());
     }
 
+    /**
+     * Adds columns that the personal tasks are in, these are created in the PersonalTasksControllers constructor.
+     * It creates a column for "To do", "Doing" and "Done".
+     * @param taskManager
+     * @param taskDetailController
+     * @param userId
+     * @param title
+     * @param colour
+     * @param status
+     */
     private void addColumn(TaskManager taskManager, TaskDetailController taskDetailController, UUID userId,
                            String title, int colour, Status status) {
         columns.add(new TaskListController(taskDetailController, new TaskListViewModel(title, colour),
                 () -> taskManager.getPersonalTasks(userId, status)));
     }
 
+    /**
+     * Returns the personaltasks view
+     * @return PersonalTasksView
+     */
     @Override
     public PersonalTasksView getView() {
         return view;
     }
 
+    /**
+     * Refresh the view when it has updated
+     */
     public void refresh() {
         columns.forEach(TaskListController::refresh);
     }

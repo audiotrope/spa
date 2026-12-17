@@ -46,22 +46,38 @@ public class AddMemberDetailView extends StackPane {
         getChildren().add(createPanel(viewModel));
     }
 
+    /**
+     * Sets what happens when a user press add button
+     * @param onAdd
+     */
     public void setOnAdd(Function<String, Optional<String>> onAdd) {
         this.onAdd = Objects.requireNonNull(onAdd);
     }
 
+    /**
+     * Shows the panel on top of the content window
+     * @param host
+     */
     public void showIn(StackPane host) {
         this.host = host;
         host.getChildren().add(this);
         Platform.runLater(usernameField::requestFocus);
     }
 
+    /**
+     * Close the pop-up window
+     */
     public void close() {
         if (host != null) {
             host.getChildren().remove(this);
         }
     }
 
+    /**
+     * Creates the panel with heading, fields and buttons
+     * @param viewModel
+     * @return VBox
+     */
     private VBox createPanel(AddMemberDetailViewModel viewModel) {
         Label heading = new Label("Add member to " + viewModel.groupName());
         heading.getStyleClass().add("detail-heading");
@@ -82,6 +98,10 @@ public class AddMemberDetailView extends StackPane {
         return panel;
     }
 
+    /**
+     * Creates all the buttons
+     * @return HBox
+     */
     private HBox createButtons() {
         Button cancel = new Button("Cancel");
         cancel.getStyleClass().add("button-secondary");
@@ -96,6 +116,9 @@ public class AddMemberDetailView extends StackPane {
         return buttons;
     }
 
+    /**
+     * Hands the input to add the user and close panel or show an error message
+     */
     private void add() {
         Optional<String> error = onAdd.apply(usernameField.getText());
         if (error.isPresent()) {

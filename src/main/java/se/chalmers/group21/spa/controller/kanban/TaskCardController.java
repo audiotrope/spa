@@ -28,6 +28,11 @@ public class TaskCardController implements Controller {
         this.view = cardView;
     }
 
+    /**
+     * Returns a TaskCardViewModel with read-only data that is used in the views
+     * @param task
+     * @return TaskCardViewModel
+     */
     private TaskCardViewModel toViewModel(Task task) {
         return new TaskCardViewModel(
                 task.getId(),
@@ -39,6 +44,11 @@ public class TaskCardController implements Controller {
         );
     }
 
+    /**
+     * Returns the deadline state a task has depending on its deadline
+     * @param task
+     * @return DeadlineState
+     */
     private DeadlineState deadlineStateOf(Task task) {
         if (task.getDeadline() == null) {
             return DeadlineState.NONE;
@@ -52,6 +62,10 @@ public class TaskCardController implements Controller {
         return DeadlineState.NORMAL;
     }
 
+    /**
+     * Returns the TaskCardView view
+     * @return TaskCardView
+     */
     @Override
     public TaskCardView getView() {
         return view;

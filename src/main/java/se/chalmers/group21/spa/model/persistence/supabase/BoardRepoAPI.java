@@ -32,6 +32,10 @@ public class BoardRepoAPI implements BoardRepository {
         this.supabase = supabase;
     }
 
+    /**
+     * Saves the board in the database
+     * @param board
+     */
     @Override
     public void save(Board board) {
         if (findById(board.getId()).isPresent()) {
@@ -43,16 +47,31 @@ public class BoardRepoAPI implements BoardRepository {
         }
     }
 
+    /**
+     * Find and return the board through its id
+     * @param id
+     * @return Optional<Board>
+     */
     @Override
     public Optional<Board> findById(UUID id) {
         return query("id=eq." + id);
     }
 
+    /**
+     * Find and return the board thought the group id
+     * @param groupId
+     * @return Optional<Board>
+     */
     @Override
     public Optional<Board> findByGroupId(UUID groupId) {
         return query("group_id=eq." + groupId);
     }
 
+    /**
+     * Loads a board together with its list in one request
+     * @param filter
+     * @return Optional<Board>
+     */
     private Optional<Board> query(String filter) {
         String body = get(BOARDS + "?" + filter + "&" + SELECT_WITH_LISTS);
         JsonArray rows = JsonParser.parseString(body).getAsJsonArray();
@@ -62,6 +81,11 @@ public class BoardRepoAPI implements BoardRepository {
         return Optional.of(toBoard(rows.get(0).getAsJsonObject()));
     }
 
+    /**
+     * Converts a board to a row in the table boards in the database
+     * @param board
+     * @return JsonObject
+     */
     private JsonObject boardRow(Board board) {
         JsonObject row = new JsonObject();
         row.addProperty("id", board.getId().toString());
@@ -69,6 +93,11 @@ public class BoardRepoAPI implements BoardRepository {
         return row;
     }
 
+    /**
+     * Converts the task lists of the board to rows in the table task_lists in the database
+     * @param board
+     * @return JsonArray
+     */
     private JsonArray listRows(Board board) {
         JsonArray rows = new JsonArray();
         for (TaskList list : board.getTaskLists()) {
@@ -83,6 +112,11 @@ public class BoardRepoAPI implements BoardRepository {
         return rows;
     }
 
+    /**
+     * Converts a row to a board thought board.restore()
+     * @param row
+     * @return Board
+     */
     private Board toBoard(JsonObject row) {
         List<TaskList> lists = new ArrayList<>();
         for (JsonElement list : row.getAsJsonArray(LISTS)) {
@@ -94,6 +128,11 @@ public class BoardRepoAPI implements BoardRepository {
                 lists);
     }
 
+    /**
+     * Converts rows to task lists through tasklist.retore()
+     * @param row
+     * @return TaskList
+     */
     private TaskList toTaskList(JsonObject row) {
         return TaskList.restore(
                 UUID.fromString(row.get("id").getAsString()),
@@ -102,6 +141,11 @@ public class BoardRepoAPI implements BoardRepository {
                 Status.valueOf(row.get("status").getAsString().toUpperCase()));
     }
 
+    /**
+     * Sends GET request to supabase
+     * @param path
+     * @return String
+     */
     private String get(String path) {
         try {
             return supabase.get(path);
@@ -113,6 +157,11 @@ public class BoardRepoAPI implements BoardRepository {
         }
     }
 
+    /**
+     * Sends POST request to supabase
+     * @param table
+     * @param json
+     */
     private void post(String table, String json) {
         try {
             supabase.post(table, json);

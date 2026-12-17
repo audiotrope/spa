@@ -18,10 +18,19 @@ public class TaskAssignment {
         this.userId = userId;
     }
 
+    /**
+     * Returns the user id of the assignment
+     * @return UUID
+     */
     public UUID getUserId(){
         return userId;
     }
 
+    /**
+     * Checks if the assignment is the same in values and not only in memory
+     * @param obj   the reference object with which to compare.
+     * @return boolean
+     */
     //AI
     @Override
     public boolean equals(Object obj) {
@@ -37,6 +46,10 @@ public class TaskAssignment {
         return Objects.equals(userId, other.userId);
     }
 
+    /**
+     * Returns the hashCode that are based on the user id
+     * @return int
+     */
     @Override
     public int hashCode() { //AI
         return Objects.hash(userId);

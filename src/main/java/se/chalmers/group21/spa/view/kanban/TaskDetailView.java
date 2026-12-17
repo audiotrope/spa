@@ -61,22 +61,39 @@ public class TaskDetailView extends StackPane {
         getChildren().add(createPanel(headingText, assigneeOptions));
     }
 
+    /**
+     * Sets what happens when user press of the save button
+     * @param onSave
+     */
     public void setOnSave(Function<TaskDetailResult, Optional<String>> onSave) {
         this.onSave = Objects.requireNonNull(onSave);
     }
 
+    /**
+     * Shows the panel of top of the content window
+     * @param host
+     */
     public void showIn(StackPane host) {
         this.host = host;
         host.getChildren().add(this);
         Platform.runLater(titleField::requestFocus);
     }
 
+    /**
+     * Close the pop-up window
+     */
     public void close() {
         if (host != null) {
             host.getChildren().remove(this);
         }
     }
 
+    /**
+     * Creates the panel with heading, fields and buttons
+     * @param headingText
+     * @param assigneeOptions
+     * @return VBox
+     */
     private VBox createPanel(String headingText, List<AssigneeOption> assigneeOptions) {
         Label heading = new Label(headingText);
         heading.getStyleClass().add("detail-heading");
@@ -103,12 +120,23 @@ public class TaskDetailView extends StackPane {
         return panel;
     }
 
+    /**
+     * Puts a small label above a field
+     * @param text
+     * @param field
+     * @return VBox
+     */
     private VBox labeled(String text, Node field) {
         Label label = new Label(text);
         label.getStyleClass().add("field-label");
         return new VBox(4, label, field);
     }
 
+    /**
+     * Creates a checkbox for each user, selected for the users that are assigned
+     * @param options
+     * @return VBox
+     */
     private VBox createAssigneeList(List<AssigneeOption> options) {
         VBox box = new VBox(6);
         for (AssigneeOption option : options) {
@@ -120,6 +148,10 @@ public class TaskDetailView extends StackPane {
         return box;
     }
 
+    /**
+     * Creates all the buttons for the panel
+     * @return
+     */
     private HBox createButtons() {
         deleteButton.getStyleClass().add("button-danger");
         deleteButton.setVisible(false);
@@ -142,21 +174,31 @@ public class TaskDetailView extends StackPane {
         return buttons;
     }
 
+    /**
+     * Hands the input to the save handler and closes the panel or shows the error message
+     */
     private void save() {
         Optional<String> error = onSave.apply(readInput());
         if (error.isPresent()) {
-            errorLabel.setText(error.get());   // stay open and show the reason
+            errorLabel.setText(error.get());
         } else {
             close();
         }
     }
 
+    /**
+     * Sets what happens when a user presses delete button
+     * @param onDelete
+     */
     public void setOnDelete(Supplier<Optional<String>> onDelete) {
         this.onDelete = Objects.requireNonNull(onDelete);
         deleteButton.setVisible(true);
         deleteButton.setManaged(true);
     }
 
+    /**
+     * Asks for a second click to confirm. After the second click the delete handler is called, and the panel is closed or shows the error
+     */
     private void delete() {
         if (!confirmingDelete) {
             confirmingDelete = true;
@@ -166,12 +208,16 @@ public class TaskDetailView extends StackPane {
         }
         Optional<String> error = onDelete.get();
         if (error.isPresent()) {
-            errorLabel.setText(error.get());     // stay open and show the reason
+            errorLabel.setText(error.get());
         } else {
             close();
         }
     }
 
+    /**
+     * Collects what the user has input into a TaskDetailResult
+     * @return TaskDetailResult
+     */
     private TaskDetailResult readInput() {
         Set<UUID> selected = new HashSet<>();
         assigneeBoxes.forEach((id, box) -> {

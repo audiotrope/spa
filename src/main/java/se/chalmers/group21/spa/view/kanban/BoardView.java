@@ -37,6 +37,10 @@ public class BoardView extends GridPane {
         }
     }
 
+    /**
+     * Sets the lists of the board in the view
+     * @param lists
+     */
     public void setLists(List<TaskListView> lists) {
         if (lists.size() > MAX_LISTS) {
             throw new IllegalArgumentException("The board layout supports at most " + MAX_LISTS + " lists");
@@ -47,6 +51,11 @@ public class BoardView extends GridPane {
         }
     }
 
+    /**
+     * Places the lists in the right places
+     * @param list
+     * @param index
+     */
     private void place(TaskListView list, int index) {
         if (index < 2) {
             add(list, index, 0, 1, 2);
