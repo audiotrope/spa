@@ -27,9 +27,21 @@ import javafx.scene.layout.RowConstraints;
 import javafx.scene.layout.StackPane;
 import se.chalmers.group21.spa.model.schedule.entites.Event;
 import se.chalmers.group21.spa.model.schedule.entites.GroupSchedule;
+/**
+ * GroupScheduleView shows a group's schedule for one week (Monday to Friday,
+ * 07:00 to 19:00). Free time slots are shown as buttons that open a
+ * BookingView, and booked meetings are shown as EventViews. At the top, the
+ * user can browse between weeks and see a suggestion for the next best
+ * meeting time, which can be booked directly with "Yes".
+ *
+ * This JavaFX class has almost entirely been generated with AI (Claude),
+ * based on input from our Figma designs. It has been reviewed by
+ * Fredrik Nilsson, as the course requires.
+ *
+ * @author Fredrik Nilsson
+ */
 
-// AI-generated (Claude): shows the group's free times and booked meetings.
-// Free times are buttons that open BookingView, and the next best time can be booked directly at the top.
+// AI-generated
 public class GroupScheduleView {
 
     private String[] days = { "Monday", "Tuesday", "Wednesday", "Thursday", "Friday" };

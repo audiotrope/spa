@@ -7,8 +7,20 @@ import javafx.scene.control.Label;
 import javafx.scene.layout.GridPane;
 import javafx.scene.shape.Rectangle;
 import se.chalmers.group21.spa.model.schedule.entites.Event;
+/**
+ * EventView shows one event in the schedule as a small box with the name
+ * and the time of the event. Group meetings are shown in peach, and the
+ * user's own events are shown in blue, both with a darker stripe on the
+ * left side. The box can grow and shrink to fit the schedule, and any text
+ * that does not fit is cut off.
+ *
+ * This JavaFX class has been fully generated with AI (Claude) and has been
+ * reviewed by Fredrik Nilsson, as the course requires.
+ *
+ * @author Fredrik Nilsson
+ */
 
-// AI-generated (Claude): shows an event as a colored box that fills the space it gets
+// AI-generated
 public class EventView extends GridPane {
 
     private static final DateTimeFormatter TIME_FORMAT = DateTimeFormatter.ofPattern("HH:mm");

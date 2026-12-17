@@ -5,6 +5,15 @@ import java.time.LocalTime;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
+/**
+ * Event is the basic object that all schedules are made of. It takes in two
+ * LocalDateTime objects, a start time and an end time, which must be set,
+ * along with the name of the event, the activity and the locations.
+ * Every event is unique and has its own UUID, so that it can be saved to
+ * and found in the database.
+ *
+ * @author Fredrik Nilsson
+ */
 
 public class Event {
     private final UUID id;

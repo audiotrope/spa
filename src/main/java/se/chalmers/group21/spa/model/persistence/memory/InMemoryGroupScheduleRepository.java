@@ -7,6 +7,13 @@ import java.util.UUID;
 
 import se.chalmers.group21.spa.model.schedule.repositorys.GroupScheduleRepository;
 import se.chalmers.group21.spa.model.schedule.entites.GroupSchedule;
+/**
+ * InMemoryGroupScheduleRepository is a temporary repository used in testing.
+ * Instead of storing the data in a database, it keeps the group schedules
+ * in a HashMap. The data is lost when the program is closed.
+ *
+ * @author Fredrik Nilsson
+ */
 
 public class InMemoryGroupScheduleRepository implements GroupScheduleRepository {
 

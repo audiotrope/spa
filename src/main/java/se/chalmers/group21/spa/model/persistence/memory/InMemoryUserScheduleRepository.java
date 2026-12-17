@@ -8,8 +8,14 @@ import java.util.UUID;
 
 import se.chalmers.group21.spa.model.schedule.repositorys.UserScheduleRepository;
 import se.chalmers.group21.spa.model.schedule.entites.UserSchedule;
+/**
+ * InMemoryUserScheduleRepository is a temporary repository used in testing.
+ * Instead of storing the data in a database, it keeps the user schedules
+ * in a HashMap. The data is lost when the program is closed.
+ *
+ * @author Fredrik Nilsson
+ */
 
-// AI-generated (Claude): stores user schedules in memory, for testing and demo
 public class InMemoryUserScheduleRepository implements UserScheduleRepository {
 
     private final Map<UUID, UserSchedule> schedules = new HashMap<>();

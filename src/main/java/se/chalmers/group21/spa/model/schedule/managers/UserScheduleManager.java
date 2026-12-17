@@ -8,8 +8,18 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.UUID;
 import java.util.function.Consumer;
+/**
+ * UserScheduleManager handles the user schedules. It loads a user's
+ * schedule from the repository (or creates a new one if it does not exist),
+ * keeps it in memory, and saves the schedule again when an event is added.
+ *
+ * Some of these methods have been made with help from AI (Claude), and I have
+ * marked in the code where it has been used.
+ *
+ * @author Fredrik Nilsson
+ */
 
-// AI-genererad (Claude): håller koll på användarnas scheman, sparar bara i minnet just nu
+// AI-genererad
 public class UserScheduleManager {
 
     private final Map<UUID, UserSchedule> userSchedules = new HashMap<>();

@@ -10,6 +10,16 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.UUID;
+/**
+ * GroupScheduleManager handles the group schedules. It loads a group's
+ * schedule from the repository (or creates a new one if it does not exist),
+ * keeps it in memory, and saves the schedule again when a meeting is booked.
+ *
+ * Some of these methods have been made with help from AI (Claude), and I have
+ * marked in the code where it has been used.
+ *
+ * @author Fredrik Nilsson
+ */
 
 public class GroupScheduleManager {
 
