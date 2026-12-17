@@ -1,30 +1,21 @@
-/*package se.chalmers.group21.spa.model;
+package se.chalmers.group21.spa.model;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
-import java.io.ByteArrayOutputStream;
+
 import java.io.StringReader;
 import java.io.StringWriter;
 import java.time.*;
-import java.time.temporal.Temporal;
-import java.time.temporal.TemporalAmount;
 import java.util.ArrayList;
 import java.util.Random;
-
-import org.jspecify.annotations.Nullable;
-import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.ValueSource;
 
-import se.chalmers.group21.spa.model.Group.Roles;
-
-import se.chalmers.group21.spa.model.schedule.*;
+import se.chalmers.group21.spa.model.schedule.entites.Event;
 import se.chalmers.group21.spa.model.schedule.providers.IcsImporter;
-import net.fortuna.ical4j.*;
 import net.fortuna.ical4j.data.CalendarOutputter;
 import net.fortuna.ical4j.model.Calendar;
 import net.fortuna.ical4j.model.component.VEvent;
-import net.fortuna.ical4j.model.property.DtEnd;
 
 // Here we use ical4j to generate test data
 
@@ -45,8 +36,6 @@ public class ScheduleImportTest {
     }
     
     private String randomCalendar(int eventCount) throws Exception {
-        /*  Each event has a random:
-        length
 
 
         Calendar calendar = new Calendar();
@@ -79,4 +68,4 @@ public class ScheduleImportTest {
             i+=1;
         }
     }
-}*/
+}
