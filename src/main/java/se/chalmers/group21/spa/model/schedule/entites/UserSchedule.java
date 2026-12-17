@@ -6,6 +6,7 @@ import java.util.UUID;
 
 import se.chalmers.group21.spa.model.schedule.Schedule;
 import se.chalmers.group21.spa.model.schedule.providers.IcsImporter;
+
 /**
  * UserSchedule is the schedule of one user and is connected to the User
  * class via a UUID. It holds the user's own events and always keeps them
@@ -15,16 +16,13 @@ import se.chalmers.group21.spa.model.schedule.providers.IcsImporter;
  */
 public class UserSchedule implements Schedule {
 
-
-
-
     private final UUID id;
     private final UUID userId;
     private final ArrayList<Event> schedule;
     private final IcsImporter icsImporter;
 
     public UserSchedule(UUID userId) {
-        this(UUID.randomUUID(), userId, new ArrayList<>()); // Ai generated line
+        this(UUID.randomUUID(), userId, new ArrayList<>());
     }
 
     public UserSchedule(UUID id, UUID userId, List<Event> events) {
@@ -68,7 +66,7 @@ public class UserSchedule implements Schedule {
 
     public void sortSchedule() {
 
-        this.schedule.sort((a, b) -> a.getStart().compareTo(b.getStart())); // Ai generated line
+        this.schedule.sort((a, b) -> a.getStart().compareTo(b.getStart()));
 
     }
 

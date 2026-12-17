@@ -9,6 +9,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
+
 /**
  * GroupSchedule is the schedule of a group and is connected to the Group
  * class via a UUID. Its main function is getMetingTimes(), which takes all
@@ -83,26 +84,26 @@ public class GroupSchedule implements Schedule {
                 continue;
             }
 
-            LocalDateTime beforeEnd = day.atTime(8, 0); // ledig från och med
+            LocalDateTime beforeEnd = day.atTime(8, 0);
             LocalDateTime dayEnd = day.atTime(17, 0);
 
             for (Event e : allEvents) {
 
                 if (!e.getStart().toLocalDate().equals(day)) {
-                    continue; // eventet är en annan dag
+                    continue;
                 }
 
                 LocalDateTime start = e.getStart().isAfter(dayEnd) ? dayEnd : e.getStart();
-                if (start.isAfter(beforeEnd)) { // lucka före eventet
+                if (start.isAfter(beforeEnd)) {
                     meetingschedule.add(new Event(beforeEnd, start, null, null, null));
                 }
 
-                if (e.getEnd().isAfter(beforeEnd)) { // flyttar fram dagtiden
+                if (e.getEnd().isAfter(beforeEnd)) {
                     beforeEnd = e.getEnd();
                 }
             }
 
-            if (beforeEnd.isBefore(dayEnd)) { // resten av dagen fram till 17:00
+            if (beforeEnd.isBefore(dayEnd)) {
                 meetingschedule.add(new Event(beforeEnd, dayEnd, null, null, null));
             }
         }
@@ -127,9 +128,9 @@ public class GroupSchedule implements Schedule {
         sortSchedule(this.bookedEvents);
     }
 
-    // AI-genererad (Claude): private och tar listan som parameter
+    // Partly AI-generated
     private void sortSchedule(ArrayList<Event> events) {
-        events.sort((a, b) -> a.getStart().compareTo(b.getStart())); // Ai generated line
+        events.sort((a, b) -> a.getStart().compareTo(b.getStart()));
     }
 
     public void show_MetingTimes() {

@@ -13,7 +13,6 @@ import se.chalmers.group21.spa.model.schedule.entites.Event;
 import se.chalmers.group21.spa.model.schedule.entites.GroupSchedule;
 import se.chalmers.group21.spa.model.schedule.entites.UserSchedule;
 
-
 /**
  * ScheduleManager connects the user schedules and the group schedules.
  * It keeps track of which users are members of which groups, and uses
@@ -38,9 +37,6 @@ public class ScheduleManager {
 
     private final UserScheduleManager userScheduleManager;
     private final GroupScheduleManager groupScheduleManager;
-
-    // groupId -> the userIds that are members. Temporary, until the Group class is
-    // connected.
     private final Map<UUID, Set<UUID>> groupMembers = new HashMap<>();
 
     public ScheduleManager(UserScheduleManager userScheduleManager, GroupScheduleManager groupScheduleManager) {
@@ -48,7 +44,7 @@ public class ScheduleManager {
         this.groupScheduleManager = groupScheduleManager;
     }
 
-    // AI-generated (Claude): makes the user a member of the group's schedule
+    // AI-generated
     public void joinGroup(UUID groupId, UUID userId) {
         groupMembers.computeIfAbsent(groupId, id -> new HashSet<>()).add(userId);
     }
@@ -57,8 +53,7 @@ public class ScheduleManager {
         return getGroupScheduleWithMembers(groupId).getMetingTimes();
     }
 
-    // AI-generated (Claude): the user's own events plus booked meetings from all
-    // the user's groups
+    // AI-generated
     public List<Event> getUserCalendar(UUID userId) {
         List<Event> calendar = new ArrayList<>(userScheduleManager.getUserScheduleByUserId(userId).getSchedule());
 
@@ -72,8 +67,7 @@ public class ScheduleManager {
         return calendar;
     }
 
-    // AI-generated (Claude): the group's schedule with all members' events added,
-    // ready to show
+    // AI-generated
     public GroupSchedule getGroupScheduleWithMembers(UUID groupId) {
         GroupSchedule stored = groupScheduleManager.getGroupScheduleByGroupId(groupId);
 

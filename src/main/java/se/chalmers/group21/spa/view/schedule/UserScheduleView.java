@@ -25,6 +25,7 @@ import javafx.scene.layout.Region;
 import javafx.scene.layout.RowConstraints;
 import javafx.scene.layout.StackPane;
 import se.chalmers.group21.spa.model.schedule.entites.Event;
+
 /**
  * UserScheduleView shows a user's own schedule for one week (Monday to
  * Friday, 07:00 to 19:00). Each event is shown as an EventView. At the top,
@@ -46,15 +47,13 @@ public class UserScheduleView {
     private static final int START_HOUR = 7;
     private static final int END_HOUR = 19;
     private static final int HEADER_HEIGHT = 40;
-    // AI-generated (Claude): one row in the grid = half an hour, 07–19 gives 24
-    // rows
+    // AI-generated
     private static final int SLOT_MINUTES = 30;
     private static final int SLOTS = (END_HOUR - START_HOUR) * 60 / SLOT_MINUTES;
-    // AI-generated (Claude): row 0 = top bar, row 1 = day names, row 2 and down =
-    // times
+    // AI-generated
     private static final int FIRST_SLOT_ROW = 2;
 
-    // AI-generated (Claude): colors from the group's theme, all in one place
+    // AI-generated
     private static final String BACKGROUND = "white";
     private static final String LINE_COLOR = "#DCE2F2";
     private static final String DAY_COLOR = "#E7ECF8"; // .primary-box
@@ -64,12 +63,10 @@ public class UserScheduleView {
 
     private ArrayList<Event> events;
     private LocalDateTime today = LocalDateTime.now();
-    // AI-generated (Claude): the grid, and the Monday of the week that is shown
+    // AI-generated
     private GridPane grid;
     private LocalDate shownMonday = today.toLocalDate().with(DayOfWeek.MONDAY);
-    // AI-generated (Claude): root puts the dialogs on top of the grid.
-    // onIcsImport and onAddEvent are what should happen when a dialog is done (set
-    // by the controller)
+    // AI-generated
     private StackPane root;
     private Consumer<String> onIcsImport = link -> System.out.println("Importing: " + link);
     private Consumer<Event> onAddEvent = event -> System.out.println("New event: " + event.getEventName());
@@ -78,36 +75,31 @@ public class UserScheduleView {
         this.events = events;
     }
 
-    // AI-generated (Claude): creates the grid once, then showWeek() draws the
-    // content
+    // AI-generated
     public Parent createView() {
         grid = new GridPane();
         grid.setPadding(new Insets(10));
-        grid.setHgap(0); // no gaps, so the grid lines are continuous
+        grid.setHgap(0);
         grid.setStyle("-fx-background-color: " + BACKGROUND + ";");
         setupColumnsAndRows();
         showWeek();
 
-        // the grid in a StackPane so that the dialogs can be placed on top
         root = new StackPane(grid);
         root.setStyle("-fx-background-color: " + BACKGROUND + ";");
         return root;
     }
 
-    // AI-generated (Claude): lets e.g. ScheduleController decide what happens with
-    // the link
+    // AI-generated
     public void setOnIcsImport(Consumer<String> onIcsImport) {
         this.onIcsImport = onIcsImport;
     }
 
-    // AI-generated (Claude): lets e.g. ScheduleController decide what happens with
-    // a new event
+    // AI-generated
     public void setOnAddEvent(Consumer<Event> onAddEvent) {
         this.onAddEvent = onAddEvent;
     }
 
-    // AI-generated (Claude): shows a new list of events, e.g. after an event was
-    // added
+    // AI-generated
     public void refresh(List<Event> newEvents) {
         this.events = new ArrayList<>(newEvents);
         if (grid != null) {
@@ -115,10 +107,7 @@ public class UserScheduleView {
         }
     }
 
-    // AI-generated (Claude): clears the grid and draws the week that shownMonday
-    // points to.
-    // The order matters: things added later are drawn on top, so events are added
-    // last.
+    // AI-generated
     private void showWeek() {
         grid.getChildren().clear();
         addTopBar();
@@ -142,8 +131,7 @@ public class UserScheduleView {
         }
     }
 
-    // AI-generated (Claude): "< Monday 22, w42 >" to the left, "Add Event" and
-    // "Import .ics" to the right
+    // AI-generated
     private void addTopBar() {
         Button previous = new Button("<");
         Button next = new Button(">");
@@ -188,7 +176,7 @@ public class UserScheduleView {
         grid.add(topBar, 0, 0, days.length + 1, 1); // spans all columns
     }
 
-    // AI-generated (Claude): white button with a thin border and rounded corners
+    // AI-generated
     private Button topButton(String text) {
         Button button = new Button(text);
         button.setStyle("-fx-background-color: white; -fx-border-color: " + LINE_COLOR + ";"
@@ -198,7 +186,7 @@ public class UserScheduleView {
         return button;
     }
 
-    // AI-generated (Claude): times in column 0 (07:00–19:00), small and gray
+    // AI-generated
     private void addTimeLabels() {
         for (int hour = START_HOUR; hour <= END_HOUR; hour++) {
             Label time = new Label(String.format("%02d:00", hour));
@@ -206,17 +194,16 @@ public class UserScheduleView {
             if (hour < END_HOUR) {
                 grid.add(time, 0, rowFor(hour, 0));
                 GridPane.setValignment(time, VPos.TOP);
-                time.setTranslateY(-8); // move the text up so it is centered on the line
+                time.setTranslateY(-8);
             } else {
-                grid.add(time, 0, FIRST_SLOT_ROW + SLOTS - 1); // 19:00 at the bottom of the last row
+                grid.add(time, 0, FIRST_SLOT_ROW + SLOTS - 1);
                 GridPane.setValignment(time, VPos.BOTTOM);
                 time.setTranslateY(8);
             }
         }
     }
 
-    // AI-generated (Claude): the day name in a light blue box, today in a stronger
-    // blue box
+    // AI-generated
     private void addDayHeader(String day, LocalDate date, int column) {
         Label dayLabel = new Label(day);
         boolean isToday = date.equals(today.toLocalDate());
@@ -235,8 +222,7 @@ public class UserScheduleView {
         grid.add(dayLabel, column, 1);
     }
 
-    // AI-generated (Claude): white background for one day, with a line on the left
-    // (and also on the right for the last day)
+    // AI-generated
     private void addDayColumn(int column) {
         Region dayColumn = new Region();
         String right = (column == days.length) ? "1" : "0";
@@ -245,8 +231,7 @@ public class UserScheduleView {
         grid.add(dayColumn, column, FIRST_SLOT_ROW, 1, SLOTS);
     }
 
-    // AI-generated (Claude): one line across all days at every full hour, from
-    // 07:00 to 19:00
+    // AI-generated
     private void addHourLines() {
         Region topLine = new Region();
         topLine.setStyle("-fx-border-color: " + LINE_COLOR + "; -fx-border-width: 1 0 0 0;");
@@ -259,8 +244,7 @@ public class UserScheduleView {
         }
     }
 
-    // AI-generated (Claude): puts a dark layer with IcsLoaderView on top of the
-    // schedule
+    // AI-generated
     private void openIcsLoader() {
         StackPane overlay = darkOverlay();
         IcsLoaderView loader = new IcsLoaderView(
@@ -273,8 +257,7 @@ public class UserScheduleView {
         root.getChildren().add(overlay);
     }
 
-    // AI-generated (Claude): puts a dark layer with AddEventView on top of the
-    // schedule
+    // AI-generated
     private void openAddEvent() {
         StackPane overlay = darkOverlay();
         AddEventView form = new AddEventView(
@@ -287,8 +270,7 @@ public class UserScheduleView {
         root.getChildren().add(overlay);
     }
 
-    // AI-generated (Claude): a dark layer that closes when you click outside the
-    // box
+    // AI-generated
     private StackPane darkOverlay() {
         StackPane overlay = new StackPane();
         overlay.setStyle("-fx-background-color: rgba(0, 0, 0, 0.5);");
@@ -300,8 +282,7 @@ public class UserScheduleView {
         return overlay;
     }
 
-    // AI-generated (Claude): "Monday 22, w42" if today is in the shown week,
-    // otherwise just "w44"
+    // AI-generated
     private String dateText() {
         LocalDate date = today.toLocalDate();
         int week = shownMonday.get(WeekFields.ISO.weekOfWeekBasedYear());
@@ -314,10 +295,7 @@ public class UserScheduleView {
         return dayName + " " + date.getDayOfMonth() + ", w" + week;
     }
 
-    // AI-generated (Claude): column 0 has a fixed width and the days share the rest
-    // equally.
-    // Row 0 = top bar, row 1 = day names, then one row per half hour sharing the
-    // height.
+    // AI-generated
     private void setupColumnsAndRows() {
         grid.getColumnConstraints().add(new ColumnConstraints(50));
         for (int i = 0; i < days.length; i++) {
@@ -339,19 +317,19 @@ public class UserScheduleView {
         }
     }
 
-    // AI-generated (Claude): calculates which row a time of day ends up on
+    // AI-generated
     private int rowFor(int hour, int minute) {
         int minutesFromStart = (hour - START_HOUR) * 60 + minute;
         return FIRST_SLOT_ROW + minutesFromStart / SLOT_MINUTES;
     }
 
-    // AI-generated (Claude): puts an event on the right rows in the right column
+    // AI-generated
     private void addEvent(Event event, int column) {
         int startRow = rowFor(event.getStart().getHour(), event.getStart().getMinute());
         int endRow = rowFor(event.getEnd().getHour(), event.getEnd().getMinute());
 
         if (startRow < FIRST_SLOT_ROW || startRow >= FIRST_SLOT_ROW + SLOTS) {
-            return; // the event starts outside 07–19
+            return;
         }
         int span = Math.max(1, endRow - startRow);
         span = Math.min(span, FIRST_SLOT_ROW + SLOTS - startRow); // cut at 19:00

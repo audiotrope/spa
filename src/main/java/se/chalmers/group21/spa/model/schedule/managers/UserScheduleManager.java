@@ -8,6 +8,7 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.UUID;
 import java.util.function.Consumer;
+
 /**
  * UserScheduleManager handles the user schedules. It loads a user's
  * schedule from the repository (or creates a new one if it does not exist),
@@ -19,7 +20,6 @@ import java.util.function.Consumer;
  * @author Fredrik Nilsson
  */
 
-// AI-genererad
 public class UserScheduleManager {
 
     private final Map<UUID, UserSchedule> userSchedules = new HashMap<>();
@@ -40,6 +40,7 @@ public class UserScheduleManager {
         userScheduleRepository.save(userSchedule);
     }
 
+    // Partly AI-generated
     public UserSchedule getUserScheduleByUserId(UUID userId) {
         return userSchedules.computeIfAbsent(userId, id -> userScheduleRepository.findByUserId(id).orElseGet(() -> {
             UserSchedule newSchedule = new UserSchedule(id);

@@ -55,16 +55,14 @@ public class IcsLoaderView extends GridPane {
 
         linkField.setPromptText("https://cloud.timeedit.net/.../schedule.ics");
         setFieldBorder(FIELD_BORDER);
-        linkField.setOnAction(e -> tryImport()); // Enter in the field = import
-        // remove the error message as soon as you start typing again
+        linkField.setOnAction(e -> tryImport());
         linkField.textProperty().addListener((obs, oldText, newText) -> errorLabel.setText(""));
-        // AI-generated (Claude): dark border while the field is selected, like in "New
-        // task"
+        // AI-generated
         linkField.focusedProperty()
                 .addListener((obs, wasFocused, isFocused) -> setFieldBorder(isFocused ? TITLE_COLOR : FIELD_BORDER));
 
         Label help = new Label("Paste the subscription link from TimeEdit.");
-        help.setWrapText(true); // wrap the text if the box gets narrow
+        help.setWrapText(true);
         help.setStyle("-fx-font-size: 12px; -fx-text-fill: " + HELP_COLOR + ";");
 
         errorLabel.setStyle("-fx-font-size: 12px; -fx-text-fill: " + ERROR_COLOR + ";");
@@ -81,7 +79,6 @@ public class IcsLoaderView extends GridPane {
         buttons.setAlignment(Pos.CENTER_RIGHT);
         buttons.setPadding(new Insets(10, 0, 0, 0));
 
-        // one column that takes all the width
         ColumnConstraints mainColumn = new ColumnConstraints();
         mainColumn.setHgrow(Priority.ALWAYS);
         getColumnConstraints().add(mainColumn);
@@ -98,15 +95,12 @@ public class IcsLoaderView extends GridPane {
         setPadding(new Insets(22, 24, 22, 24));
         setStyle("-fx-background-color: white; -fx-background-radius: 12;");
 
-        // max 420 wide and only as tall as the content, but it may shrink in small
-        // windows
         setPrefWidth(420);
         setMaxWidth(420);
         setMaxHeight(Region.USE_PREF_SIZE);
     }
 
-    // AI-generated (Claude): light purple field with rounded corners and the given
-    // border color
+    // AI-generated
     private void setFieldBorder(String borderColor) {
         linkField.setStyle("-fx-background-color: " + FIELD_COLOR + ";"
                 + "-fx-border-color: " + borderColor + ";"
@@ -115,14 +109,13 @@ public class IcsLoaderView extends GridPane {
                 + "-fx-text-fill: #332846; -fx-prompt-text-fill: #8A80A0;");
     }
 
-    // AI-generated (Claude): rounded button with the given colors
+    // AI-generated
     private String buttonStyle(String background, String text) {
         return "-fx-background-color: " + background + "; -fx-text-fill: " + text + ";"
                 + "-fx-background-radius: 8; -fx-font-size: 14px;"
                 + "-fx-padding: 9 22 9 22; -fx-cursor: hand;";
     }
 
-    // checks the link and passes it on if it looks right
     private void tryImport() {
         String link = linkField.getText().trim();
         if (link.isEmpty()) {

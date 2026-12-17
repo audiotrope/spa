@@ -20,6 +20,7 @@ import javafx.scene.layout.Priority;
 import javafx.scene.layout.Region;
 import javafx.scene.layout.VBox;
 import se.chalmers.group21.spa.model.schedule.entites.Event;
+
 /**
  * AddEventView is a pop-up window where the user can add a new event to
  * their own schedule. The user chooses a date, a start time and an end time
@@ -37,7 +38,6 @@ import se.chalmers.group21.spa.model.schedule.entites.Event;
 // AI-generated
 public class AddEventView extends GridPane {
 
-    // AI-generated (Claude): same colors as IcsLoaderView
     private static final String TITLE_COLOR = "#1E3A5F";
     private static final String LABEL_COLOR = "#4A5A72";
     private static final String FIELD_COLOR = "#F4F1FB";
@@ -45,13 +45,11 @@ public class AddEventView extends GridPane {
     private static final String CANCEL_COLOR = "#ECE8F7";
     private static final String ERROR_COLOR = "#C0392B";
 
-    // AI-generated (Claude): the times in the dropdowns, same hours as the
-    // schedule, every 15 minutes
     private static final LocalTime FIRST_TIME = LocalTime.of(7, 0);
     private static final LocalTime LAST_TIME = LocalTime.of(19, 0);
     private static final int STEP_MINUTES = 15;
 
-    private final DatePicker datePicker = new DatePicker(LocalDate.now()); // always starts on today
+    private final DatePicker datePicker = new DatePicker(LocalDate.now());
     private final ComboBox<LocalTime> startBox = new ComboBox<>();
     private final ComboBox<LocalTime> endBox = new ComboBox<>();
     private final TextField titleField = textField();
@@ -126,8 +124,7 @@ public class AddEventView extends GridPane {
         setMaxHeight(Region.USE_PREF_SIZE);
     }
 
-    // AI-generated (Claude): fills both dropdowns with 07:00, 07:15 ... 19:00.
-    // When you pick a start time, the end time is set to one hour later.
+    // AI-generated
     private void setupTimeBoxes() {
         for (LocalTime time = FIRST_TIME; !time.isAfter(LAST_TIME); time = time.plusMinutes(STEP_MINUTES)) {
             startBox.getItems().add(time);
@@ -154,8 +151,7 @@ public class AddEventView extends GridPane {
         }
     }
 
-    // AI-generated (Claude): checks the fields and creates the event if everything
-    // is ok
+    // AI-generated
     private void trySave() {
         String title = titleField.getText().trim();
         LocalDate date = datePicker.getValue();
@@ -191,8 +187,7 @@ public class AddEventView extends GridPane {
         onSave.accept(event);
     }
 
-    // AI-generated (Claude): empty text field with the light purple style and a
-    // dark border when selected
+    // AI-generated
     private TextField textField() {
         TextField field = new TextField();
         field.setStyle(fieldStyle(FIELD_BORDER));
@@ -203,7 +198,7 @@ public class AddEventView extends GridPane {
         return field;
     }
 
-    // AI-generated (Claude): a label above a field, taking half of the row
+    // AI-generated
     private VBox labeled(String text, TextField field) {
         VBox box = new VBox(6, label(text), field);
         HBox.setHgrow(box, Priority.ALWAYS);

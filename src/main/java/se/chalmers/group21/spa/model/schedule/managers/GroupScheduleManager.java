@@ -10,6 +10,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.UUID;
+
 /**
  * GroupScheduleManager handles the group schedules. It loads a group's
  * schedule from the repository (or creates a new one if it does not exist),
@@ -37,7 +38,7 @@ public class GroupScheduleManager {
         groupScheduleRepository.save(groupSchedule);
     }
 
-    // ai
+    // AI-generated
     public GroupSchedule getGroupScheduleByGroupId(UUID groupId) {
         return groupSchedules.computeIfAbsent(groupId, id -> groupScheduleRepository.findByGroupId(id).orElseGet(() -> {
             GroupSchedule newSchedule = new GroupSchedule(id);
@@ -50,6 +51,7 @@ public class GroupScheduleManager {
         return getGroupScheduleByGroupId(groupId).getSchedule();
     }
 
+    // Partly AI-generated
     public Event bookMeeting(UUID groupId, LocalDateTime start, LocalDateTime end, String name) {
         if (!end.isAfter(start)) {
             throw new IllegalArgumentException("The meeting must end after it starts");
@@ -61,7 +63,7 @@ public class GroupScheduleManager {
         return meeting;
     }
 
-    // AI-generated (Claude): adds an already created meeting and saves the schedule
+    // AI-generated
     public void addBookedMeeting(UUID groupId, Event meeting) {
         if (!meeting.getEnd().isAfter(meeting.getStart())) {
             throw new IllegalArgumentException("The meeting must end after it starts");

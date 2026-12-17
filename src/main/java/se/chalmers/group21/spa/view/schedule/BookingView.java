@@ -19,6 +19,7 @@ import javafx.scene.layout.GridPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Region;
 import se.chalmers.group21.spa.model.schedule.entites.Event;
+
 /**
  * BookingView is a pop-up window where the user can book a group meeting in
  * a free time slot. It shows the day and the free time, and the user can
@@ -35,11 +36,7 @@ import se.chalmers.group21.spa.model.schedule.entites.Event;
 // AI-generated
 public class BookingView extends GridPane {
 
-
-
-
-    // AI-generated (Claude): same colors as AddEventView, plus the peach used for
-    // group meetings
+    // AI-generated
     private static final String TITLE_COLOR = "#1E3A5F";
     private static final String LABEL_COLOR = "#4A5A72";
     private static final String FIELD_COLOR = "#F4F1FB";
@@ -50,8 +47,7 @@ public class BookingView extends GridPane {
     private static final String FREE_BORDER = "#E3C4A8";
     private static final String FREE_TEXT = "#8A6A50";
 
-    // AI-generated (Claude): must match the activity that EventView uses to show a
-    // group meeting
+    // AI-generated
     private static final String GROUP_MEETING = "Group meeting";
     private static final int STEP_MINUTES = 15;
     private static final int DEFAULT_MINUTES = 60;
@@ -76,8 +72,7 @@ public class BookingView extends GridPane {
         Label heading = new Label("Book meeting");
         heading.setStyle("-fx-font-size: 22px; -fx-font-weight: bold; -fx-text-fill: " + TITLE_COLOR + ";");
 
-        // AI-generated (Claude): e.g. "Monday 14 Dec · free 10:30 – 13:00" in a light
-        // peach chip
+        // AI-generated
         String day = freeTime.getStart().format(DateTimeFormatter.ofPattern("EEEE d MMM", Locale.ENGLISH));
         Label freeChip = new Label(day + " · free "
                 + slotStart.format(TIME_FORMAT) + " – " + slotEnd.format(TIME_FORMAT));
@@ -89,7 +84,6 @@ public class BookingView extends GridPane {
 
         errorLabel.setStyle("-fx-font-size: 12px; -fx-text-fill: " + ERROR_COLOR + ";");
 
-        // a thin line between the times and the rest
         Region divider = new Region();
         divider.setStyle("-fx-border-color: " + FIELD_BORDER + "; -fx-border-width: 1 0 0 0;");
         divider.setMinHeight(1);
@@ -137,10 +131,7 @@ public class BookingView extends GridPane {
         setMaxHeight(Region.USE_PREF_SIZE);
     }
 
-    // AI-generated (Claude): times every 15 minutes inside the free time.
-    // The meeting starts at the beginning of the free time and is one hour long (or
-    // shorter if the free time is short).
-    // When you pick a new start time, the end time moves to one hour later.
+    // AI-generated
     private void setupTimeBoxes() {
         for (LocalTime time = slotStart; time.isBefore(slotEnd); time = time.plusMinutes(STEP_MINUTES)) {
             startBox.getItems().add(time);
@@ -169,15 +160,13 @@ public class BookingView extends GridPane {
         }
     }
 
-    // AI-generated (Claude): one hour after the start, but never after the end of
-    // the free time
+    // AI-generated
     private LocalTime defaultEnd(LocalTime start) {
         LocalTime end = start.plusMinutes(DEFAULT_MINUTES);
         return end.isAfter(slotEnd) ? slotEnd : end;
     }
 
-    // AI-generated (Claude): checks the times and creates the meeting if everything
-    // is ok
+    // AI-generated
     private void tryBook() {
         LocalTime start = startBox.getValue();
         LocalTime end = endBox.getValue();
@@ -192,10 +181,9 @@ public class BookingView extends GridPane {
 
         String title = titleField.getText().trim();
         if (title.isEmpty()) {
-            title = GROUP_MEETING; // default name if nothing is written
+            title = GROUP_MEETING;
         }
 
-        // several places can be written with a comma between them
         ArrayList<String> locations = new ArrayList<>();
         for (String place : locationField.getText().split(",")) {
             if (!place.trim().isEmpty()) {
@@ -207,8 +195,7 @@ public class BookingView extends GridPane {
         onBook.accept(new Event(date.atTime(start), date.atTime(end), title, GROUP_MEETING, locations));
     }
 
-    // AI-generated (Claude): empty text field with the light purple style and a
-    // dark border when selected
+    // AI-generated
     private TextField textField() {
         TextField field = new TextField();
         field.setStyle(fieldStyle(FIELD_BORDER));
