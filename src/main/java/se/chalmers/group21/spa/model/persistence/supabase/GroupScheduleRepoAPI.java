@@ -20,6 +20,20 @@ import java.io.IOException;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.Map;
+/**
+ * GroupScheduleRepoAPI saves and loads group schedules in the Supabase
+ * database. It implements GroupScheduleRepository. A group schedule is saved
+ * as a row in the events table group_schedules, and its booked meetings are
+ * saved
+ * as rows in the events table, connected through group_schedule_id.
+ * Events are converted to and from JSON when they are sent to and read
+ * from the database.
+ *
+ * Some of these methods have been made with help from AI (Claude), and I have
+ * marked in the code where it has been used.
+ *
+ * @author Fredrik Nilsson
+ */
 
 public class GroupScheduleRepoAPI implements GroupScheduleRepository {
     private final SupabaseClient supabase;

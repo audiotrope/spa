@@ -12,8 +12,20 @@ import javafx.scene.layout.GridPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Priority;
 import javafx.scene.layout.Region;
+/**
+ * IcsLoaderView is a pop-up window where the user can paste a link to their
+ * schedule from TimeEdit. It checks that the link is not empty and that it
+ * is an .ics link, and shows an error message otherwise. When the user clicks
+ * "Import", the link is sent back through a callback, so the view does not
+ * change the model itself. The import itself is not connected yet.
+ *
+ * This JavaFX class has been fully generated with AI (Claude) and has been
+ * reviewed by Fredrik Nilsson, as the course requires.
+ *
+ * @author Fredrik Nilsson
+ */
 
-// AI-generated (Claude): a box where you paste an .ics link, styled like the "New task" box
+// AI-generated
 public class IcsLoaderView extends GridPane {
 
     // AI-generated (Claude): colors that match the "New task" box

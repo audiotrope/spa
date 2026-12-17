@@ -6,17 +6,17 @@ import java.util.UUID;
 
 import se.chalmers.group21.spa.model.schedule.Schedule;
 import se.chalmers.group21.spa.model.schedule.providers.IcsImporter;
-
+/**
+ * UserSchedule is the schedule of one user and is connected to the User
+ * class via a UUID. It holds the user's own events and always keeps them
+ * sorted by start time. It is essentially a wrapper for an ArrayList of events.
+ *
+ * @author Fredrik Nilsson
+ */
 public class UserSchedule implements Schedule {
 
-    // skapa en egen tebel där user har en huser tebel.
-    // events ska ha it egen tabel i data basen
-    // event ska koplas till scheduel som har sina eget id
-    // sceduel id ska kolas till ett user/grupp id.
-    // bord, tasklist och task.
 
-    // får upp till databasen
-    // userReposetory find user
+
 
     private final UUID id;
     private final UUID userId;

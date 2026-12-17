@@ -25,6 +25,20 @@ import javafx.scene.layout.Region;
 import javafx.scene.layout.RowConstraints;
 import javafx.scene.layout.StackPane;
 import se.chalmers.group21.spa.model.schedule.entites.Event;
+/**
+ * UserScheduleView shows a user's own schedule for one week (Monday to
+ * Friday, 07:00 to 19:00). Each event is shown as an EventView. At the top,
+ * the user can browse between weeks, add a new event with AddEventView, or
+ * import a schedule with IcsLoaderView. Both open as pop-up windows on top of
+ * a darkened background.
+ *
+ * The first version of this view was written by Fredrik Nilsson in JavaFX,
+ * and it was used as a template for GroupScheduleView. It has since been
+ * largely rewritten with AI (Claude), and the changes have been reviewed
+ * by Fredrik Nilsson, as the course requires.
+ *
+ * @author Fredrik Nilsson
+ */
 
 public class UserScheduleView {
 

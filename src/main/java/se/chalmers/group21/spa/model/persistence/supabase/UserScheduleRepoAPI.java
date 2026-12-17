@@ -18,6 +18,19 @@ import java.util.Map;
 import java.util.Optional;
 import java.util.UUID;
 
+
+/**
+ * UserScheduleRepoAPI saves and loads user schedules in the Supabase database.
+ * The schedule is saved in the user_schedules table, and its events are saved
+ * in the events table. When a schedule is saved, the old version is deleted
+ * and replaced with the new one.
+ *
+ * Some of these methods were made with help from AI (Claude), and I have
+ * marked in the code where it has been used.
+ *
+ * @author Fredrik Nilsson
+ */
+
 public class UserScheduleRepoAPI implements UserScheduleRepository {
     private final SupabaseClient supabase;
     private final Gson gson = new Gson();

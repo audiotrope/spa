@@ -13,7 +13,27 @@ import se.chalmers.group21.spa.model.schedule.entites.Event;
 import se.chalmers.group21.spa.model.schedule.entites.GroupSchedule;
 import se.chalmers.group21.spa.model.schedule.entites.UserSchedule;
 
-// AI-generated (Claude): used only when user schedules and group schedules need to work together
+
+/**
+ * ScheduleManager connects the user schedules and the group schedules.
+ * It keeps track of which users are members of which groups, and uses
+ * UserScheduleManager and GroupScheduleManager to combine their schedules.
+ *
+ * A user's calendar contains the user's own events and the meetings booked
+ * in all of the user's groups. When a group schedule is shown, the calendars
+ * of all its members are added to it, so that getMeetingTimes() only returns
+ * times when every member is free, even if they have meetings in other groups.
+ *
+ * The method joinGroup() is only used in testing. In the app, the members
+ * are set with setGroupMembers().
+ *
+ * Some of these methods have been made with help from AI (Claude), and I have
+ * marked in the code where it has been used.
+ *
+ * @author Fredrik Nilsson
+ */
+
+// AI-generated
 public class ScheduleManager {
 
     private final UserScheduleManager userScheduleManager;

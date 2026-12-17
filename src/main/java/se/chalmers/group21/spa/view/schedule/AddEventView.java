@@ -20,8 +20,21 @@ import javafx.scene.layout.Priority;
 import javafx.scene.layout.Region;
 import javafx.scene.layout.VBox;
 import se.chalmers.group21.spa.model.schedule.entites.Event;
+/**
+ * AddEventView is a pop-up window where the user can add a new event to
+ * their own schedule. The user chooses a date, a start time and an end time
+ * (07:00 to 19:00, in 15-minute steps) and enters a title. Location and
+ * activity are optional. If something is missing or wrong, an error message
+ * is shown. When the user clicks "Save", the event is sent back through a
+ * callback, so the view does not change the model itself.
+ *
+ * This JavaFX class has been fully generated with AI (Claude) and has been
+ * reviewed by Fredrik Nilsson, as the course requires.
+ *
+ * @author Fredrik Nilsson
+ */
 
-// AI-generated (Claude): a box for adding a personal event, styled like the "New task" box
+// AI-generated
 public class AddEventView extends GridPane {
 
     // AI-generated (Claude): same colors as IcsLoaderView

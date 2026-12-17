@@ -19,9 +19,24 @@ import javafx.scene.layout.GridPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Region;
 import se.chalmers.group21.spa.model.schedule.entites.Event;
-
-// AI-generated (Claude): a box for booking a group meeting in a free time, styled like AddEventView
+/**
+ * BookingView is a pop-up window where the user can book a group meeting in
+ * a free time slot. It shows the day and the free time, and the user can
+ * choose a start and an end time inside it, in 15-minute steps. The meeting
+ * is one hour long by default. If no title is written, the meeting is called
+ * "Group meeting". When the user clicks "Book", the meeting is sent back
+ * through a callback, so the view does not change the model itself.
+ *
+ * This JavaFX class has been fully generated with AI (Claude) and has been
+ * reviewed by Fredrik Nilsson, as the course requires.
+ *
+ * @author Fredrik Nilsson
+ */
+// AI-generated
 public class BookingView extends GridPane {
+
+
+
 
     // AI-generated (Claude): same colors as AddEventView, plus the peach used for
     // group meetings
