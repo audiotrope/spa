@@ -27,7 +27,7 @@ public class ScheduleController implements Controller {
     private final ScheduleManager scheduleManager;
     private final UserScheduleManager userScheduleManager;
     private final GroupScheduleManager groupScheduleManager;
-    private UserScheduleView view;
+    private Node view;
     public Node getView() {
         return view;
     }
@@ -41,7 +41,7 @@ public class ScheduleController implements Controller {
 
     // AI-generated (Claude): schedule tab for a group, with free times and booked
     // meetings
-    public GroupScheduleView createGroupScheduleSection(UUID groupId) {
+    public SectionView createGroupScheduleSection(UUID groupId) {
         GroupScheduleView groupView = new GroupScheduleView(scheduleManager.getGroupScheduleWithMembers(groupId));
 
         // a booked meeting is saved in the group, then the view gets a fresh copy with
