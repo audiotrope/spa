@@ -6,13 +6,18 @@ import java.util.List;
 import java.util.UUID;
 
 import javafx.scene.Node;
+import se.chalmers.group21.spa.model.schedule.ScheduleImport;
+import se.chalmers.group21.spa.model.schedule.entites.Event;
+import se.chalmers.group21.spa.model.schedule.entites.UserSchedule;
 import se.chalmers.group21.spa.model.schedule.managers.GroupScheduleManager;
 import se.chalmers.group21.spa.model.schedule.managers.ScheduleManager;
 import se.chalmers.group21.spa.model.schedule.managers.UserScheduleManager;
+import se.chalmers.group21.spa.model.schedule.providers.IcsImporter;
 import se.chalmers.group21.spa.model.user.User;
 import se.chalmers.group21.spa.view.SectionView;
 import se.chalmers.group21.spa.view.schedule.GroupScheduleView;
 import se.chalmers.group21.spa.view.schedule.UserScheduleView;
+import se.chalmers.group21.spa.controller.Controller;
 import se.chalmers.group21.spa.model.group.Group;
 
 /**
@@ -33,6 +38,10 @@ public class ScheduleController {
     private final ScheduleManager scheduleManager;
     private final UserScheduleManager userScheduleManager;
     private final GroupScheduleManager groupScheduleManager;
+    private Node view;
+    public Node getView() {
+        return view;
+    }
 
     public ScheduleController(ScheduleManager scheduleManager, UserScheduleManager userScheduleManager,
             GroupScheduleManager groupScheduleManager) {
@@ -43,17 +52,17 @@ public class ScheduleController {
 
     // AI-generated (Claude): schedule tab for a group, with free times and booked
     // meetings
-    public Node createGroupScheduleSection(UUID groupId) {
-        GroupScheduleView view = new GroupScheduleView(scheduleManager.getGroupScheduleWithMembers(groupId));
+    public SectionView createGroupScheduleSection(UUID groupId) {
+        GroupScheduleView groupView = new GroupScheduleView(scheduleManager.getGroupScheduleWithMembers(groupId));
 
         // a booked meeting is saved in the group, then the view gets a fresh copy with
         // the new meeting
-        view.setOnBook(meeting -> {
+        groupView.setOnBook(meeting -> {
             groupScheduleManager.addBookedMeeting(groupId, meeting);
-            view.refresh(scheduleManager.getGroupScheduleWithMembers(groupId));
+            groupView.refresh(scheduleManager.getGroupScheduleWithMembers(groupId));
         });
 
-        return new SectionView("Schedule", "Here you can see when the whole group is free", view.createView());
+        return new SectionView("Schedule", "Here you can see when the whole group is free", groupView.createView());
     }
 
     // AI-generated (Claude): schedule tab for a user, with the user's own events.
@@ -66,8 +75,14 @@ public class ScheduleController {
             view.refresh(scheduleManager.getUserCalendar(userId));
         });
 
-        // TODO: import with IcsImporter when it is ready (lab partner)
-        view.setOnIcsImport(link -> System.out.println("Import not ready yet: " + link));
+       
+        view.setOnIcsImport(link -> {
+            ArrayList<Event> newEvents = icsImporter.fromUrl(link);
+            for (Event evt : newEvents) {
+                userScheduleManager.addUserEvent(userId, evt);
+            }
+            view.refresh(scheduleManager.getUserCalendar(userId));
+        });
 
         return new SectionView("My schedule", "Your own events", view.createView());
     }

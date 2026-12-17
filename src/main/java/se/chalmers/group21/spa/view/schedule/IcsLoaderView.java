@@ -27,6 +27,7 @@ import javafx.scene.layout.Region;
 
 // AI-generated
 public class IcsLoaderView extends GridPane {
+    private IcsImporter icsImporter;
 
     // AI-generated (Claude): colors that match the "New task" box
     private static final String TITLE_COLOR = "#1E3A5F";

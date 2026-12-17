@@ -8,11 +8,15 @@ import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
 import java.net.http.HttpResponse.BodyHandlers;
-import java.time.LocalDateTime;
+import java.time.*;
+import java.time.format.DateTimeFormatter;
+import java.time.format.DateTimeParseException;
 import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
 
+import javafx.util.converter.LocalDateStringConverter;
+import javafx.util.converter.LocalDateTimeStringConverter;
 import se.chalmers.group21.spa.model.schedule.entites.Event;
 import se.chalmers.group21.spa.model.schedule.ScheduleImport;
 import net.fortuna.ical4j.data.CalendarBuilder;
@@ -24,6 +28,18 @@ import net.fortuna.ical4j.model.component.VEvent;
 import net.fortuna.ical4j.model.component.VLocation;
 
 public class IcsImporter implements ScheduleImport {
+    private LocalDateTime stringTimeToLocal(String str) {
+        LocalDateTime result;
+        DateTimeFormatter fmt = DateTimeFormatter.ofPattern("yyyyMMdd'T'HHmmss'Z'");
+        try {
+            result = LocalDateTime.parse(str, fmt); 
+        }
+        catch (DateTimeParseException d){
+            return null;
+        };
+        return result;
+    }
+    
 
     @Override
     public ArrayList<Event> fromUrl(String url) {
@@ -43,10 +59,6 @@ public class IcsImporter implements ScheduleImport {
 
 
             ArrayList<Event> result = new ArrayList<Event>();
-            var componentList = calendar.getComponentList().getAll();
-
-        
-            
             LocalDateTime start;
             LocalDateTime end;
             String eventName;
@@ -54,19 +66,26 @@ public class IcsImporter implements ScheduleImport {
             ArrayList<String> locations;
             
             Iterator<CalendarComponent> i = calendar.getComponents(Component.VEVENT).iterator();
-
             while (i.hasNext()){
                 //VEvent is ics's representation of an event
                 VEvent vevent = (VEvent) i.next();
-                start = (LocalDateTime) vevent.getDateTimeStart().getDate();
-                end = (LocalDateTime) vevent.getDateTimeEnd().getDate();
-                eventName = vevent.getName();
+                start = stringTimeToLocal(vevent.getDateTimeStart().getValue());
+                end = stringTimeToLocal(vevent.getDateTimeEnd().getValue());
+
+
+                // Skip adding events that have weird date properties, eg. only date and no time
+                if((start == null) || (end == null)){
+                    System.err.print("Bad date format");
+                    continue;
+                }
                 locations = new ArrayList<>();
+                
                 List<VLocation> vlocations = vevent.getLocations();
                 for (VLocation location : vlocations){
                     locations.add(location.getName());
                 }
                 activity = vevent.getSummary().getValue();
+                eventName = vevent.getName();
                 Event newEvent = new Event(start, end, eventName,activity, locations);
                 result.add(newEvent);
             }
@@ -103,9 +122,6 @@ public class IcsImporter implements ScheduleImport {
 
 
             ArrayList<Event> result = new ArrayList<Event>();
-            var componentList = calendar.getComponentList().getAll();
-
-        
             
             LocalDateTime start;
             LocalDateTime end;
