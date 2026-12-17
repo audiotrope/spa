@@ -12,6 +12,8 @@ import javafx.scene.layout.GridPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Priority;
 import javafx.scene.layout.Region;
+import se.chalmers.group21.spa.model.schedule.providers.IcsImporter;
+
 /**
  * IcsLoaderView is a pop-up window where the user can paste a link to their
  * schedule from TimeEdit. It checks that the link is not empty and that it

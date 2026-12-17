@@ -20,21 +20,10 @@ import se.chalmers.group21.spa.view.schedule.UserScheduleView;
 import se.chalmers.group21.spa.controller.Controller;
 import se.chalmers.group21.spa.model.group.Group;
 
-/**
- * ScheduleController connects the schedule views with the model.
- * It creates the schedule sections for the group page and the profile page,
- * and when the user books a meeting or adds an event, it saves the change
- * through the managers and updates the view. Before a schedule is shown,
- * it updates the list of group members so that the free times are correct.
- *
- * Some of these methods were made with help from AI (Claude), and I have
- * marked in the code where it has been used.
- *
- * @author Fredrik Nilsson
- */
-
-public class ScheduleController {
-
+// AI-generated (Claude): builds the schedule tab for the group page and the user page,
+// and decides what happens when the user adds an event or books a meeting
+public class ScheduleController implements Controller {
+    private final IcsImporter icsImporter = new IcsImporter();
     private final ScheduleManager scheduleManager;
     private final UserScheduleManager userScheduleManager;
     private final GroupScheduleManager groupScheduleManager;
