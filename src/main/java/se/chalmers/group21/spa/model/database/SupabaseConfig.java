@@ -1,8 +1,7 @@
 package se.chalmers.group21.spa.model.database;
 
-
-import java.io.FileInputStream;
 import java.io.IOException;
+import java.io.InputStream;
 import java.util.Properties;
 
 /**
@@ -16,14 +15,20 @@ public class SupabaseConfig {
     private static final Properties properties = new Properties();
 
     static {
-        try (FileInputStream input =
-                     new FileInputStream("supabase.properties")) {
+        try (InputStream input = SupabaseConfig.class
+                .getResourceAsStream("/supabase.properties")) {
+
+            if (input == null) {
+                throw new IllegalStateException(
+                    "Missing supabase.properties"
+                );
+            }
 
             properties.load(input);
 
         } catch (IOException e) {
             throw new RuntimeException(
-                    "Could not load Supabase configuration", e
+                "Could not load Supabase configuration", e
             );
         }
     }
