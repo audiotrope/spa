@@ -51,10 +51,19 @@ public class GroupsView extends VBox {
         getChildren().addAll(groupsLabel, scrollPane);
 
     }
+
+    /**
+     * removes all the groups from the view
+     */
     public void clearGroups() {
         groupBox.getChildren().clear();
     }
 
+    /**
+     * Sets the details for the group we want to display
+     * @param groupName name of the group
+     * @param role what role the user has in the group
+     */
     public void setGroupDetails(String groupName, String role){
         Label group = new Label(groupName);
         Label roleLabel = new Label("Role: " + role);

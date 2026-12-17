@@ -26,6 +26,9 @@ public class UserDetailsController {
 
     }
 
+    /**
+     * updates the view with the user details
+     */
     void updateView(){
         view.setUserDetails(
                 user.getUsername(),

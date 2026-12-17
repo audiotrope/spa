@@ -25,6 +25,12 @@ public class GroupManager {
         this.repo = repo;
     }
 
+    /**
+     *
+     * @param name name of group
+     * @param creator who created the group
+     * @return a new group
+     */
     public Group createGroup(String name, User creator ){
         Group group = new Group(name, creator);
         repo.save(group);
@@ -32,6 +38,11 @@ public class GroupManager {
         return group;
     }
 
+    /**
+     *
+     * @param groupId id of the group we want to find
+     * @return the group with the groupId
+     */
     public Group getGroup(UUID groupId){
         Group group = repo.findGroupById(groupId);
         if (group == null){
@@ -40,10 +51,22 @@ public class GroupManager {
         return group;
     }
 
+
+    /**
+     * adds a user to a group
+     * @param groupId group we want to join
+     * @param user user that want to join
+     */
     public void joinGroup(UUID groupId, User user) throws SQLException {
         repo.addMember(groupId, user);
     }
 
+
+    /**
+     * Removes member from a group
+     * @param groupId the UUID of the group we want to leave
+     * @param user user that wants to leave
+     */
     public void leaveGroup(UUID groupId, User user) throws SQLException {
         Group group = getGroup(groupId);
         Map<User, Roles> rolesBefore = group.getMembers();
@@ -64,6 +87,13 @@ public class GroupManager {
         }
     }
 
+    /**
+     *
+     * @param groupId the UUID of the group that we want to change in
+     * @param userThatChanges the user that is performing the change
+     * @param userToChange  the user that we want to change the role of
+     * @param role the role we want to change
+     */
     public void updateRole(UUID groupId, User userThatChanges, User userToChange, Roles role) throws SQLException{
         Group group = getGroup(groupId);
         if (!group.changeRole(userThatChanges, userToChange, role)) {
@@ -72,6 +102,12 @@ public class GroupManager {
         repo.changeRole(groupId, userThatChanges,userToChange, role);
     }
 
+
+    /**
+     *
+     * @param user the user we want to get the groups for
+     * @return all the groups a user is a part of
+     */
     public HashMap<Group, String> getGroupsForUser(User user) {
         return repo.findGroupsByUser(user);
     }

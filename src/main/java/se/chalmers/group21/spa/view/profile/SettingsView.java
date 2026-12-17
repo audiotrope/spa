@@ -49,14 +49,25 @@ public class SettingsView extends VBox {
         );
     }
 
+    /**
+     * Gets the text from the text-field under change username.
+     * @return the text as a String
+     */
     public String getUsernameInput() {
         return usernameField.getText();
     }
 
+    /**
+     * gives feedback on change of username
+     * @param message what is displayed
+     */
     public void setFeedback(String message) {
         feedbackLabel.setText(message);
     }
 
+    /**
+     * updates the username field with the new username
+     */
     public void setUsername(String username) {
         usernameField.setText(username);
     }

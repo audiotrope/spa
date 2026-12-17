@@ -31,6 +31,14 @@ public class UserManager {
         repo.saveUser(user);
         return user;
     }
+
+    /**
+     * used to find a user from the repo, or create one if it does not exist.This method was created to solve the problem
+     * that when we create an authenticated user in Supabase, the user does not automatically get added to the user-table.
+     * This could be fixed by a trigger in the DB as well.
+     * @param id of the user we want to find or create
+     * @return the user.
+     */
     public User getOrCreateUser(UUID id, String defaultUsername) {
         User existing = repo.findUserById(id);
         if (existing != null) {
@@ -40,6 +48,13 @@ public class UserManager {
         repo.saveUser(user);
         return user;
     }
+
+    /**
+     *
+     * @param id of the person we want to change the name of
+     * @param newName the new name
+     * @return returns the user we change the username of.
+     */
     public User changeUsername(UUID id, String newName) {
         User user = repo.findUserById(id);
         if (user == null) {
@@ -56,6 +71,12 @@ public class UserManager {
         repo.updateUsername(id, trimmed);
         return repo.findUserById(id);
     }
+
+    /**
+     *
+     * @param username of the user we want to find
+     * @return the user found.
+     */
     public User findByUsername(String username){
         return repo.findByUsername(username);
     }
