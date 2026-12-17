@@ -23,7 +23,7 @@ import se.chalmers.group21.spa.model.group.Group;
 // AI-generated (Claude): builds the schedule tab for the group page and the user page,
 // and decides what happens when the user adds an event or books a meeting
 public class ScheduleController implements Controller {
-
+    private final IcsImporter icsImporter = new IcsImporter();
     private final ScheduleManager scheduleManager;
     private final UserScheduleManager userScheduleManager;
     private final GroupScheduleManager groupScheduleManager;
@@ -65,7 +65,13 @@ public class ScheduleController implements Controller {
         });
 
        
-        view.setOnIcsImport(link -> updatePersonalScheduleFromLink(userId, link));
+        view.setOnIcsImport(link -> {
+            ArrayList<Event> newEvents = icsImporter.fromUrl(link);
+            for (Event evt : newEvents) {
+                userScheduleManager.addUserEvent(userId, evt);
+            }
+            view.refresh(scheduleManager.getUserCalendar(userId));
+        });
 
         return new SectionView("My schedule", "Your own events", view.createView());
     }
@@ -73,14 +79,6 @@ public class ScheduleController implements Controller {
     public Node createGroupScheduleSection(Group group) {
         updateMembers(group);
         return createGroupScheduleSection(group.getGroupCode());
-    }
-    private void updatePersonalScheduleFromLink(UUID userId,String url){
-        UserSchedule sch = new UserSchedule(userId);
-        sch.addIcs(url);
-        userScheduleManager.addUserSchedule(sch);
-        
-
-
     }
 
     // AI-generated (Claude): schedule tab for a real user. The members of all the
