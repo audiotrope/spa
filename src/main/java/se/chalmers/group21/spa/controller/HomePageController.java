@@ -68,7 +68,9 @@ public class HomePageController implements Controller {
         updateView();
     }
 
-
+    /**
+     * @author Travis Mohlin
+     */
 
     private void createGroup(String name) {
         Task<Group> request = new Task<>() {
@@ -94,7 +96,7 @@ public class HomePageController implements Controller {
         updateView();
     }
 
-            void updateView(){
+    void updateView(){
         view.clearGroups();
         for(Group group : groupManager.getGroupsForUser(user).keySet()){
             view.addGroupRow(group.getGroupName(), () -> onGoTo.accept(group));
