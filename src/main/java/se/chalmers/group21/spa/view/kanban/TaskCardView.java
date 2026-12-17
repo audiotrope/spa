@@ -55,6 +55,10 @@ public class TaskCardView extends VBox {
         update(viewModel);
     }
 
+    /**
+     * Replaces old data with new data and display it for the user
+     * @param viewModel
+     */
     public void update(TaskCardViewModel viewModel) {
         getChildren().clear();
         getChildren().add(createTitle(viewModel));
@@ -66,10 +70,19 @@ public class TaskCardView extends VBox {
         }
     }
 
+    /**
+     * Sets what happens when a card is clicked
+     * @param onClicked
+     */
     public void setOnClicked(Consumer<UUID> onClicked) {
         this.onClicked = Objects.requireNonNull(onClicked);
     }
 
+    /**
+     * Creates the title of a task
+     * @param viewModel
+     * @return
+     */
     private Label createTitle(TaskCardViewModel viewModel) {
         Label title = new Label(viewModel.title());
         title.getStyleClass().add("task-card-title");
@@ -77,6 +90,11 @@ public class TaskCardView extends VBox {
         return title;
     }
 
+    /**
+     * Creates the description of a task
+     * @param viewModel
+     * @return Label
+     */
     private Label createDescription(TaskCardViewModel viewModel) {
         Label description = new Label(viewModel.description());
         description.getStyleClass().add("task-card-description");
@@ -85,6 +103,11 @@ public class TaskCardView extends VBox {
         return description;
     }
 
+    /**
+     * Creates the footer of a task where the assignments and deadline are
+     * @param viewModel
+     * @return HBox
+     */
     private HBox createFooter(TaskCardViewModel viewModel) {
         HBox footer = new HBox(8);
         footer.setAlignment(Pos.CENTER_LEFT);
@@ -103,18 +126,33 @@ public class TaskCardView extends VBox {
         return footer;
     }
 
+    /**
+     * Creates the label for the deadline of a task
+     * @param viewModel
+     * @return Label
+     */
     private Label createDeadlineBadge(TaskCardViewModel viewModel) {
         Label badge = new Label(DEADLINE_FORMAT.format(viewModel.deadline()));
         badge.getStyleClass().addAll("deadline-badge", styleClassFor(viewModel.deadlineState()));
         return badge;
     }
 
+    /**
+     * Creates the label for the assignments of a task
+     * @param viewModel
+     * @return Label
+     */
     private Label createAssigneeLabel(TaskCardViewModel viewModel) {
         Label assignees = new Label(viewModel.assigneeCount() + " assigned");
         assignees.getStyleClass().add("task-card-assignees");
         return assignees;
     }
 
+    /**
+     * Sets the style class for the deadline states
+     * @param state
+     * @return
+     */
     private String styleClassFor(DeadlineState state) {
         return switch (state) {
             case OVERDUE -> "deadline-overdue";
@@ -123,10 +161,20 @@ public class TaskCardView extends VBox {
         };
     }
 
+    /**
+     * Checks if there are footer content (deadline and assignments)
+     * @param viewModel
+     * @return boolean
+     */
     private boolean hasFooterContent(TaskCardViewModel viewModel) {
         return viewModel.deadlineState() != DeadlineState.NONE || viewModel.assigneeCount() > 0;
     }
 
+    /**
+     * Checks if there are any text written, for example a task cannot be saved without a title
+     * @param text
+     * @return boolean
+     */
     private boolean hasText(String text) {
         return text != null && !text.isBlank();
     }

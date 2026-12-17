@@ -41,11 +41,18 @@ public class BoardController implements Controller {
         view.setLists(listControllers.stream().map(TaskListController::getView).toList());
     }
 
+    /**
+     * Moves a task from one list to another list in the same board. Needs the task is and the target
+     * list id as UUIDs.
+     */
     private void moveTask(UUID taskId, UUID targetListId) {
         boardManager.moveTask(boardId, taskId, targetListId);
         listControllers.forEach(TaskListController::refresh);
     }
 
+    /**
+     * Returns the board view
+     */
     @Override
     public BoardView getView() {
         return view;

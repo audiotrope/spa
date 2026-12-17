@@ -53,11 +53,18 @@ public class TaskListView extends VBox {
         enableDropTarget();
     }
 
+    /**
+     * Replaces all the cards of a column
+     * @param cards
+     */
     public void setCards(List<TaskCardView> cards) {
         cardBox.getChildren().setAll(cards);
         updateState();
     }
 
+    /**
+     * Update the state of the list
+     */
     private void updateState() {
         int count = cardBox.getChildren().size();
         countLabel.setText(String.valueOf(count));
@@ -65,11 +72,20 @@ public class TaskListView extends VBox {
         scrollPane.setVisible(count > 0);
     }
 
+    /**
+     * Sets what happens when add nutton is clicked
+     * @param onAddClicked
+     */
     public void setOnAddClicked(Runnable onAddClicked) {
         Objects.requireNonNull(onAddClicked);
         addButton.setOnAction(event -> onAddClicked.run());
     }
 
+    /**
+     * Creates the header for a list
+     * @param viewModel
+     * @return HBox
+     */
     private HBox createHeader(TaskListViewModel viewModel) {
         Label title = new Label(viewModel.title());
         title.getStyleClass().add("list-title");
@@ -83,19 +99,31 @@ public class TaskListView extends VBox {
         return header;
     }
 
+    /**
+     * Sets a button visible for the user
+     * @param visible
+     */
     public void setAddButtonVisible(boolean visible) {
         addButton.setVisible(visible);
         addButton.setManaged(visible);
     }
 
+    /**
+     * Creates the add button
+     * @return Button
+     */
     private Button createAddButton() {
         addButton.getStyleClass().add("add-card");
         addButton.setMaxWidth(Double.MAX_VALUE);
         return addButton;
     }
 
+    /**
+     * Creates the area that shows the cards
+     * @return StackPane
+     */
     private StackPane createContent() {
-        cardBox.setPadding(new Insets(4));   // room for the cards' shadows
+        cardBox.setPadding(new Insets(4));
         scrollPane.getStyleClass().add("list-scroll");
         scrollPane.setFitToWidth(true);
         scrollPane.setHbarPolicy(ScrollPane.ScrollBarPolicy.NEVER);
@@ -107,11 +135,18 @@ public class TaskListView extends VBox {
         return content;
     }
 
+    /**
+     * Sets what happens when a task is dropped to a list
+     * @param onTaskDropped
+     */
     public void setOnTaskDropped(Consumer<UUID> onTaskDropped) {
         this.onTaskDropped = Objects.requireNonNull(onTaskDropped);
         this.dropEnabled = true;
     }
 
+    /**
+     * Enable the logic in the view that allows the drag-and-drop function
+     */
     private void enableDropTarget() {
         setOnDragOver(event -> {
             if (dropEnabled && event.getDragboard().hasString()) {
@@ -133,6 +168,11 @@ public class TaskListView extends VBox {
         });
     }
 
+    /**
+     * Reads the id of a task when dropped
+     * @param dragboard
+     * @return Optional<UUID>
+     */
     private Optional<UUID> readTaskId(Dragboard dragboard) {
         if (!dragboard.hasString()) {
             return Optional.empty();

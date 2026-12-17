@@ -32,13 +32,14 @@ public class TaskManager {
         this.boardRepository = boardRepository;
     }
 
-    // For future usage
-    public Task createPersonalTask(String title, String description, LocalDate deadline, UUID ownerId) {
-        Task task = Task.createPersonal(title, description, deadline, ownerId);
-        taskRepository.save(task);
-        return task;
-    }
 
+    /**
+     * Update a task with new information
+     * @param taskId
+     * @param title
+     * @param description
+     * @param deadline
+     */
     public void updateTask(UUID taskId, String title, String description, LocalDate deadline) {
         Task task = getTaskById(taskId);
         task.changeTitle(title);
@@ -47,11 +48,20 @@ public class TaskManager {
         taskRepository.save(task);
     }
 
+    /**
+     * Order by the deadline
+     */
     //AI
     private static final Comparator<Task> DEADLINE_ORDER =
             Comparator.comparing((Task task) -> task.getStatus() == Status.DONE)
                     .thenComparing(Task::getDeadline, Comparator.nullsLast(Comparator.naturalOrder()))
                     .thenComparing(Task::getTitle);
+
+    /**
+     * Find which tasks that belongs to a list by its id
+     * @param listId
+     * @return List<Task>
+     */
     //AI
     public List<Task> getTasksByListId(UUID listId) {
         return taskRepository.findByListId(listId).stream()
@@ -59,6 +69,16 @@ public class TaskManager {
                 .toList();
     }
 
+    /**
+     * Create a task for a group
+     * @param title
+     * @param description
+     * @param deadline
+     * @param boardId
+     * @param listId
+     * @param assignedUserIds
+     * @return Task
+     */
     //AI
     public Task createGroupTask(String title, String description, LocalDate deadline, UUID boardId, UUID listId, Set<UUID> assignedUserIds) {
         Board board = boardRepository.findById(boardId)
@@ -69,11 +89,20 @@ public class TaskManager {
         return task;
     }
 
+    /**
+     * Delete a task
+     * @param taskId
+     */
     public void deleteTask(UUID taskId) {
         getTaskById(taskId);
         taskRepository.delete(taskId);
     }
 
+    /**
+     * Find and return all assigned and personal tasks
+     * @param userId
+     * @return List<Task>
+     */
     //AI
     public List<Task> getPersonalTasks(UUID userId) {
         List<Task> tasks = new ArrayList<>();
@@ -83,13 +112,11 @@ public class TaskManager {
         return tasks;
     }
 
-    //AI
-    public List<Task> getPersonalTasks(UUID userId, Status status) {
-        return getPersonalTasks(userId).stream()
-                .filter(task -> task.getStatus() == status)
-                .toList();
-    }
-
+    /**
+     * Returns the task that has that id
+     * @param taskId
+     * @return Task
+     */
     //AI
     public Task getTaskById(UUID taskId) {
         return taskRepository.findById(taskId)
@@ -97,17 +124,40 @@ public class TaskManager {
                         new IllegalArgumentException("Task not found"));
     }
 
+    /**
+     * Assign a user to a task
+     * @param taskId
+     * @param userId
+     */
     public void assignUser(UUID taskId, UUID userId) {
         Task task = getTaskById(taskId);
         task.assignUser(userId);
         taskRepository.save(task);
     }
 
+    /**
+     * Unassign a user to a task
+     * @param taskId
+     * @param userId
+     */
     public void unassignUser(UUID taskId, UUID userId) {
         Task task = getTaskById(taskId);
         task.unassignUser(userId);
         taskRepository.save(task);
     }
 
+    // For future use
+    //AI
+    public List<Task> getPersonalTasks(UUID userId, Status status) {
+        return getPersonalTasks(userId).stream()
+                .filter(task -> task.getStatus() == status)
+                .toList();
+    }
+    // For future use
+    public Task createPersonalTask(String title, String description, LocalDate deadline, UUID ownerId) {
+        Task task = Task.createPersonal(title, description, deadline, ownerId);
+        taskRepository.save(task);
+        return task;
+    }
 }
 

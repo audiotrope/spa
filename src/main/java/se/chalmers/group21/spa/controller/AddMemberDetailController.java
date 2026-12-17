@@ -33,12 +33,22 @@ public class AddMemberDetailController {
         this.overlayHost = overlayHost;
     }
 
+    /**
+     * Opens the panel to add a member to a group
+     * @param group
+     */
     public void open(Group group) {
         AddMemberDetailView view = new AddMemberDetailView(new AddMemberDetailViewModel(group.getGroupName()));
         view.setOnAdd(username -> add(group, username));
         view.showIn(overlayHost);
     }
 
+    /**
+     * The functionality to the add button to add a member into a group
+     * @param group
+     * @param username
+     * @return Optional<String>
+     */
     private Optional<String> add(Group group, String username) {
         try {
             User user = userManager.findByUsername(username);

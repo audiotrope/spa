@@ -33,21 +33,37 @@ public class TaskListController implements Controller {
         refresh();
     }
 
+    /**
+     * This method sets the add button visible and gives it something to do. This is called when a list is created
+     * that should have an add button
+     * @param onAddClicked
+     */
     public void setOnAddClicked(Runnable onAddClicked) {
         view.setOnAddClicked(onAddClicked);
         view.setAddButtonVisible(true);
     }
 
+    /**
+     * This enables the drag-and-drop functionality and passes it to the view
+     * @param onTaskDropped
+     */
     public void setOnTaskDropped(Consumer<UUID> onTaskDropped) {
         view.setOnTaskDropped(onTaskDropped);
     }
 
+    /**
+     * refresh the view after a change
+     */
     public void refresh() {
         view.setCards(tasks.get().stream()
                 .map(task -> new TaskCardController(taskDetailController, task, this::refresh).getView())
                 .toList());
     }
 
+    /**
+     * returns the TaskListView
+     * @return TaskListView
+     */
     @Override
     public TaskListView getView() {
         return view;

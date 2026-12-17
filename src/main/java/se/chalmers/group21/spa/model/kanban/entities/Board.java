@@ -28,6 +28,11 @@ public class Board {
         this.taskLists = taskLists;
     }
 
+    /**
+     * Creates the board model with four task lists
+     * @param groupId
+     * @return Board
+     */
     //AI
     public static Board create(UUID groupId) {
         Board board = new Board(UUID.randomUUID(), groupId, new ArrayList<>());
@@ -38,6 +43,13 @@ public class Board {
         return board;
     }
 
+    /**
+     * Restores the board from the memory
+     * @param id
+     * @param groupId
+     * @param taskLists
+     * @return Board
+     */
     //AI
     public static Board restore(UUID id, UUID groupId, List<TaskList> taskLists) {
         ArrayList<TaskList> sorted = new ArrayList<>(taskLists);
@@ -45,28 +57,43 @@ public class Board {
         return new Board(id, groupId, sorted);
     }
 
+    /**
+     * Adds a tasklist to the board
+     * @param list
+     */
     public void addList(TaskList list){
         taskLists.add(list);
     }
 
-    // For future use with dynamic tasklists
-    public void removeList(UUID taskListId){
-        taskLists.removeIf(
-                list -> list.getId().equals(taskListId)
-        );
-    }
-
+    /**
+     * Returns the boards id
+     * @return UUID
+     */
     public UUID getId(){
         return id;
     }
 
+    /**
+     * Returns the id of the group the board belongs to
+     * @return UUID
+     */
     public UUID getGroupId(){
         return groupId;
     }
 
+    /**
+     * Returns the tasklists that belongs to the board
+     * @return List<TaskList>
+     */
     public List<TaskList> getTaskLists(){
         return List.copyOf(taskLists);
     }
+
+    /**
+     * Find a specific list in a board
+     * @param listId
+     * @return Optional<TaskList>
+     */
     //AI
     public Optional<TaskList> findList(UUID listId) {
         return taskLists.stream()
@@ -74,6 +101,15 @@ public class Board {
                 .findFirst();
     }
 
+    /**
+     * Creates a task that belongs to the board
+     * @param title
+     * @param description
+     * @param deadline
+     * @param listId
+     * @param assignedUserIds
+     * @return Task
+     */
     // AI
     public Task createTask(String title, String description, LocalDate deadline, UUID listId,
                            Set<UUID> assignedUserIds) {
@@ -82,6 +118,11 @@ public class Board {
         return Task.createGroup(title, description, deadline, id, listId, list.getStatus(), assignedUserIds);
     }
 
+    /**
+     * Logic to move a task between tasklists in the same board
+     * @param task
+     * @param targetListId
+     */
     //AI
     public void moveTask(Task task, UUID targetListId) {
         if (task == null) {
@@ -99,6 +140,11 @@ public class Board {
         task.moveToList(targetListId, target.getStatus());
     }
 
+    /**
+     * Checks if a list belongs to the board
+     * @param listId
+     * @return boolean
+     */
     public boolean containsList(UUID listId) {
         return findList(listId).isPresent();
     }
@@ -121,5 +167,12 @@ public class Board {
         for (int i = 0; i < taskLists.size(); i++) {
             taskLists.get(i).reorder(i);
         }
+    }
+
+    // For future use with dynamic tasklists
+    public void removeList(UUID taskListId){
+        taskLists.removeIf(
+                list -> list.getId().equals(taskListId)
+        );
     }
 }

@@ -39,6 +39,10 @@ public class TaskRepoAPI implements TaskRepository {
         this.supabase = supabase;
     }
 
+    /**
+     * Saves a task to the database
+     * @param task
+     */
     @Override
     public void save(Task task) {
         delete(TASKS + "?id=eq." + task.getId());
@@ -48,26 +52,50 @@ public class TaskRepoAPI implements TaskRepository {
         }
     }
 
+    /**
+     * Find and return the task through its id
+     * @param id
+     * @return Optional<Task>
+     */
     @Override
     public Optional<Task> findById(UUID id) {
         return queryTasks("id=eq." + id).stream().findFirst();
     }
 
+    /**
+     * Deletes a task
+     * @param id
+     */
     @Override
     public void delete(UUID id) {
         delete(TASKS + "?id=eq." + id);
     }
 
+    /**
+     * Find and return a tasks through list id
+     * @param listId
+     * @return List<Task>
+     */
     @Override
     public List<Task> findByListId(UUID listId) {
         return queryTasks("list_id=eq." + listId);
     }
 
+    /**
+     * Find and return all personal task for a user
+     * @param userId
+     * @return List<Task>
+     */
     @Override
     public List<Task> findPersonal(UUID userId) {
         return queryTasks("type=eq." + TaskType.PERSONAL.name() + "&owner_id=eq." + userId);
     }
 
+    /**
+     * Find and return all assigned task for a user
+     * @param userId
+     * @return List<Task>
+     */
     @Override
     public List<Task> findAssignedGroup(UUID userId) {
         String body = get(ASSIGNMENTS + "?user_id=eq." + userId + "&select=task_id");       List<String> taskIds = new ArrayList<>();
@@ -80,6 +108,11 @@ public class TaskRepoAPI implements TaskRepository {
         return queryTasks("id=in.(" + String.join(",", taskIds) + ")");
     }
 
+    /**
+     * Loads a task together with its assignments
+     * @param filter
+     * @return List<Task>
+     */
     private List<Task> queryTasks(String filter) {
         String body = get(TASKS + "?" + filter + "&" + SELECT_WITH_ASSIGNMENTS);        List<Task> tasks = new ArrayList<>();
         for (JsonElement row : JsonParser.parseString(body).getAsJsonArray()) {
@@ -88,6 +121,11 @@ public class TaskRepoAPI implements TaskRepository {
         return tasks;
     }
 
+    /**
+     * Converts a task to a row in the task table in the databasse
+     * @param task
+     * @return JsonObject
+     */
     private JsonObject toRow(Task task) {
         JsonObject row = new JsonObject();
         row.addProperty("id", task.getId().toString());
@@ -102,6 +140,11 @@ public class TaskRepoAPI implements TaskRepository {
         return row;
     }
 
+    /**
+     * Convert task assignments to a rows in the table task_assignment in the database
+     * @param task
+     * @return JsonArray
+     */
     private JsonArray toAssignmentRows(Task task) {
         JsonArray rows = new JsonArray();
         for (TaskAssignment assignment : task.getAssignments()) {
@@ -113,6 +156,11 @@ public class TaskRepoAPI implements TaskRepository {
         return rows;
     }
 
+    /**
+     * Converts a row to a task through task.restore() together with assignments
+     * @param row
+     * @return Task
+     */
     private Task toTask(JsonObject row) {
         Set<UUID> assignedUserIds = new HashSet<>();
         if (row.has(ASSIGNMENTS) && row.get(ASSIGNMENTS).isJsonArray()) {
@@ -134,6 +182,12 @@ public class TaskRepoAPI implements TaskRepository {
                 assignedUserIds);
     }
 
+    /**
+     * Reads a text column, and returns null if the column is missing or null in the row
+     * @param row
+     * @param key
+     * @return String
+     */
     private static String text(JsonObject row, String key) {
         if (!row.has(key) || row.get(key).isJsonNull()) {
             return null;
@@ -141,15 +195,31 @@ public class TaskRepoAPI implements TaskRepository {
         return row.get(key).getAsString();
     }
 
+    /**
+     * Reads a UUID column, and returns null if the column is missing or null in the row
+     * @param row
+     * @param key
+     * @return UUID
+     */
     private static UUID uuidOrNull(JsonObject row, String key) {
         String value = text(row, key);
         return value == null ? null : UUID.fromString(value);
     }
 
+    /**
+     * Converts a value to text, or returns null if the value is null
+     * @param value
+     * @return String
+     */
     private static String textOrNull(Object value) {
         return value == null ? null : value.toString();
     }
 
+    /**
+     * Sends GET request to supabase
+     * @param path
+     * @return
+     */
     private String get(String path) {
         try {
             return supabase.get(path);
@@ -161,6 +231,11 @@ public class TaskRepoAPI implements TaskRepository {
         }
     }
 
+    /**
+     * Sends POST request to supabase
+     * @param table
+     * @param json
+     */
     private void post(String table, String json) {
         try {
             supabase.post(table, json);
@@ -172,6 +247,10 @@ public class TaskRepoAPI implements TaskRepository {
         }
     }
 
+    /**
+     * Sends DELETE request to supabase
+     * @param path
+     */
     private void delete(String path) {
         try {
             supabase.delete(path);

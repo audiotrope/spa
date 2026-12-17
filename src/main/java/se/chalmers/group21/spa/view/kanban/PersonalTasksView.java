@@ -19,6 +19,10 @@ public class PersonalTasksView extends HBox {
         setMaxSize(Double.MAX_VALUE, Double.MAX_VALUE);
     }
 
+    /**
+     * Sets which columns the personal task overview should have
+     * @param columns
+     */
     public void setColumns(List<TaskListView> columns) {
         for (TaskListView column : columns) {
             column.setPrefWidth(300);
