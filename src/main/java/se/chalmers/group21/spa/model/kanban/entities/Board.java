@@ -36,7 +36,7 @@ public class Board {
     //AI
     public static Board create(UUID groupId) {
         Board board = new Board(UUID.randomUUID(), groupId, new ArrayList<>());
-        board.addList(new TaskList("Ongoing", 0, Status.DOING));
+        board.addList(new TaskList("Doing", 0, Status.DOING));
         board.addList(new TaskList("To do", 1, Status.TODO));
         board.addList(new TaskList("Done", 2, Status.DONE));
         board.addList(new TaskList("Backlog", 3, Status.TODO));
