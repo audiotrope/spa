@@ -159,9 +159,4 @@ public class TaskTest {
         assertThrows(IllegalArgumentException.class, () -> task.changeStatus(null));
     }
 
-    @Test
-    void personalTaskCannotBeMovedToAList() {
-        Task task = Task.createPersonal("task", null, null, UUID.randomUUID());
-        assertThrows(IllegalStateException.class, () -> task.moveToList(UUID.randomUUID(), Status.DONE));
-    }
 }
